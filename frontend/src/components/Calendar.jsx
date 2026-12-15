@@ -26,7 +26,7 @@ export function Calendar({ selected, onSelect, disabled, className, ...props }) 
         nav_button_next: 'absolute right-1',
         table: 'w-full border-collapse space-y-1',
         head_row: 'flex',
-        head_cell: 'text-slate-500 rounded-md w-9 font-normal text-[0.8rem]',
+        head_cell: 'text-ink-3 rounded-md w-9 font-normal text-[0.8rem]',
         row: 'flex w-full mt-2',
         cell: cn(
           'relative p-0 text-center text-sm focus-within:relative focus-within:z-20',
@@ -34,13 +34,13 @@ export function Calendar({ selected, onSelect, disabled, className, ...props }) 
         ),
         day: cn(
           'inline-flex items-center justify-center rounded-md text-sm font-normal',
-          'h-9 w-9 p-0 hover:bg-slate-100 hover:text-slate-900'
+          'h-9 w-9 p-0 hover:bg-hover hover:text-ink'
         ),
-        day_selected: 'bg-slate-900 text-slate-50 hover:bg-slate-900 hover:text-slate-50 focus:bg-slate-900 focus:text-slate-50',
-        day_today: 'bg-slate-100 text-slate-900',
-        day_outside: 'text-slate-400 opacity-50',
-        day_disabled: 'text-slate-400 opacity-50 cursor-not-allowed',
-        day_range_middle: 'aria-selected:bg-slate-100 aria-selected:text-slate-900',
+        day_selected: 'bg-surface text-ink hover:bg-surface hover:text-ink focus:bg-surface focus:text-ink',
+        day_today: 'bg-subtle text-ink',
+        day_outside: 'text-ink-3 opacity-50',
+        day_disabled: 'text-ink-3 opacity-50 cursor-not-allowed',
+        day_range_middle: 'aria-selected:bg-subtle aria-selected:text-ink',
         day_hidden: 'invisible',
       }}
       components={{

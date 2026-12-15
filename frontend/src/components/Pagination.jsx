@@ -67,16 +67,16 @@ const Pagination = ({
   };
 
   return (
-    <div className="flex items-center justify-between px-4 py-3 border-t border-gray-200 sm:px-6">
+    <div className="flex items-center justify-between px-4 py-3 border-t border-line sm:px-6">
       {/* Info de items */}
       <div className="flex-1 flex justify-between sm:hidden">
         <button
           onClick={handlePrevious}
           disabled={currentPage === 1}
-          className={`relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md ${
+          className={`relative inline-flex items-center px-4 py-2 border border-line-strong text-sm font-medium rounded-md ${
             currentPage === 1
-              ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-              : 'bg-white text-gray-700 hover:bg-gray-50'
+              ? 'bg-subtle text-ink-3 cursor-not-allowed'
+              : 'bg-surface text-ink-2 hover:bg-hover'
           }`}
         >
           Anterior
@@ -84,10 +84,10 @@ const Pagination = ({
         <button
           onClick={handleNext}
           disabled={currentPage === totalPages}
-          className={`ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md ${
+          className={`ml-3 relative inline-flex items-center px-4 py-2 border border-line-strong text-sm font-medium rounded-md ${
             currentPage === totalPages
-              ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-              : 'bg-white text-gray-700 hover:bg-gray-50'
+              ? 'bg-subtle text-ink-3 cursor-not-allowed'
+              : 'bg-surface text-ink-2 hover:bg-hover'
           }`}
         >
           Siguiente
@@ -97,7 +97,7 @@ const Pagination = ({
       {/* Versión desktop */}
       <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm text-gray-700">
+          <p className="text-sm text-ink-2">
             Mostrando <span className="font-medium">{startItem}</span> a{' '}
             <span className="font-medium">{endItem}</span> de{' '}
             <span className="font-medium">{totalItems}</span> resultados
@@ -109,10 +109,10 @@ const Pagination = ({
             <button
               onClick={handlePrevious}
               disabled={currentPage === 1}
-              className={`relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 text-sm font-medium ${
+              className={`relative inline-flex items-center px-2 py-2 rounded-l-md border border-line-strong text-sm font-medium ${
                 currentPage === 1
-                  ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                  : 'bg-white text-gray-500 hover:bg-gray-50'
+                  ? 'bg-subtle text-ink-3 cursor-not-allowed'
+                  : 'bg-surface text-ink-3 hover:bg-hover'
               }`}
             >
               <span className="sr-only">Anterior</span>
@@ -126,7 +126,7 @@ const Pagination = ({
               page === '...' ? (
                 <span
                   key={`ellipsis-${index}`}
-                  className="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700"
+                  className="relative inline-flex items-center px-4 py-2 border border-line-strong bg-surface text-sm font-medium text-ink-2"
                 >
                   ...
                 </span>
@@ -136,8 +136,8 @@ const Pagination = ({
                   onClick={() => onPageChange(page)}
                   className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ${
                     currentPage === page
-                      ? 'z-10 bg-blue-50 border-blue-500 text-blue-600'
-                      : 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50'
+                      ? 'z-10 bg-accent-soft border-accent text-accent-ink'
+                      : 'bg-surface border-line-strong text-ink-3 hover:bg-hover'
                   }`}
                 >
                   {page}
@@ -149,10 +149,10 @@ const Pagination = ({
             <button
               onClick={handleNext}
               disabled={currentPage === totalPages}
-              className={`relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 text-sm font-medium ${
+              className={`relative inline-flex items-center px-2 py-2 rounded-r-md border border-line-strong text-sm font-medium ${
                 currentPage === totalPages
-                  ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                  : 'bg-white text-gray-500 hover:bg-gray-50'
+                  ? 'bg-subtle text-ink-3 cursor-not-allowed'
+                  : 'bg-surface text-ink-3 hover:bg-hover'
               }`}
             >
               <span className="sr-only">Siguiente</span>

@@ -48,37 +48,37 @@ const ConfirmLogoutModal = ({ isOpen, onConfirm, onCancel }) => {
     <div
       ref={modalRef}
       onClick={handleBackdropClick}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 animate-fadeIn"
     >
-      <div className="bg-white rounded-xl shadow-2xl max-w-md w-full mx-4 transform transition-all animate-scaleIn">
+      <div className="bg-surface rounded-lg shadow-sm max-w-md w-full mx-4 transform transition-all animate-scaleIn">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-red-100 rounded-full">
-              <LogOut className="w-5 h-5 text-red-600" />
+            <div className="p-2 bg-danger-soft rounded-full">
+              <LogOut className="w-5 h-5 text-danger-ink" />
             </div>
-            <h3 className="text-lg font-semibold text-gray-900">Cerrar Sesión</h3>
+            <h3 className="text-lg font-semibold text-ink">Cerrar sesión</h3>
           </div>
           <button
             onClick={onCancel}
-            className="p-1 hover:bg-gray-100 rounded-full transition-colors"
+            className="p-1 hover:bg-hover rounded-full transition-colors"
           >
-            <X className="w-5 h-5 text-gray-500" />
+            <X className="w-5 h-5 text-ink-3" />
           </button>
         </div>
 
         {/* Content */}
         <div className="p-6">
-          <p className="text-gray-600 text-center">
+          <p className="text-ink-3 text-center">
             ¿Estás seguro de que deseas cerrar sesión?
           </p>
-          <p className="text-gray-500 text-sm text-center mt-2">
+          <p className="text-ink-3 text-sm text-center mt-2">
             Tendrás que volver a iniciar sesión para acceder a tu cuenta.
           </p>
         </div>
 
         {/* Actions */}
-        <div className="flex gap-3 p-4 border-t bg-gray-50 rounded-b-xl">
+        <div className="flex gap-3 p-4 border-t bg-subtle rounded-b-lg">
           <Button
             variant="secondary"
             className="flex-1"
@@ -88,11 +88,11 @@ const ConfirmLogoutModal = ({ isOpen, onConfirm, onCancel }) => {
           </Button>
           <Button
             variant="danger"
-            className="flex-1 bg-red-600 hover:bg-red-700 text-white"
+            className="flex-1 bg-danger hover:bg-danger-hover text-white"
             onClick={onConfirm}
           >
             <LogOut className="w-4 h-4 mr-2" />
-            Cerrar Sesión
+            Cerrar sesión
           </Button>
         </div>
       </div>

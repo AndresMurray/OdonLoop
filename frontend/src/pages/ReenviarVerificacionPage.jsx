@@ -52,33 +52,33 @@ const ReenviarVerificacionPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <div className="min-h-screen flex flex-col bg-accent-soft">
       <Navbar isLoggedIn={false} />
       
       <div className="flex-grow flex items-center justify-center p-4">
         <div className="max-w-md w-full">
           <Link
             to="/login"
-            className="inline-flex items-center text-blue-600 hover:text-blue-700 mb-6 transition-colors"
+            className="inline-flex items-center text-accent-ink hover:text-accent-ink mb-6 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Volver al login
           </Link>
 
-          <Card className="shadow-xl">
+          <Card className="shadow-sm">
             <CardContent className="p-8">
               {!emailEnviado ? (
                 <>
                   <div className="text-center mb-8">
                     <div className="flex justify-center mb-4">
-                      <div className="p-4 bg-blue-100 rounded-full">
-                        <Mail className="w-12 h-12 text-blue-700" />
+                      <div className="p-4 bg-accent-soft rounded-full">
+                        <Mail className="w-12 h-12 text-accent-ink" />
                       </div>
                     </div>
-                    <h2 className="text-3xl font-bold text-gray-900">
+                    <h2 className="text-3xl font-semibold text-ink">
                       Reenviar verificación
                     </h2>
-                    <p className="mt-2 text-sm text-gray-600">
+                    <p className="mt-2 text-sm text-ink-3">
                       Ingresa tu email y te enviaremos un nuevo enlace de verificación
                     </p>
                   </div>
@@ -118,15 +118,15 @@ const ReenviarVerificacionPage = () => {
               ) : (
                 <div className="text-center">
                   <div className="flex justify-center mb-6">
-                    <CheckCircle className="h-16 w-16 text-green-600" />
+                    <CheckCircle className="h-16 w-16 text-success-ink" />
                   </div>
-                  <h2 className="text-2xl font-bold text-gray-800 mb-4">
+                  <h2 className="text-2xl font-semibold text-ink mb-4">
                     Email enviado
                   </h2>
-                  <p className="text-gray-600 mb-6">
+                  <p className="text-ink-3 mb-6">
                     {alert.message}
                   </p>
-                  <p className="text-sm text-gray-600 mb-6">
+                  <p className="text-sm text-ink-3 mb-6">
                     Revisa tu bandeja de entrada y sigue las instrucciones. El enlace es válido por 48 horas.
                   </p>
                   <Link to="/login">
@@ -138,8 +138,8 @@ const ReenviarVerificacionPage = () => {
               )}
 
               <div className="mt-6 text-center text-sm">
-                <span className="text-gray-600">¿Ya tienes una cuenta verificada? </span>
-                <Link to="/login" className="text-blue-600 hover:text-blue-700 font-medium">
+                <span className="text-ink-3">¿Ya tienes una cuenta verificada? </span>
+                <Link to="/login" className="text-accent-ink hover:text-accent-ink font-medium">
                   Iniciar sesión
                 </Link>
               </div>

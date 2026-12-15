@@ -4,8 +4,8 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { getPlanes, crearDemo } from '../api/odontologoService';
 import {
-  CalendarCheck, ClipboardList, SmilePlus, FileDown, MessageCircle, Sparkles, Check, PlayCircle,
-  ShieldCheck, DatabaseBackup, Smartphone, HelpCircle, ChevronDown, Quote, Gift, BellRing, Users, Loader2,
+  CalendarCheck, ClipboardList, SmilePlus, FileDown, MessageCircle, Check, Minus, PlayCircle,
+  ShieldCheck, DatabaseBackup, Smartphone, ChevronDown, Quote, BellRing, Users, Loader2,
 } from 'lucide-react';
 import {
   DIAS_PRUEBA, OFERTA_FUNDADOR, TESTIMONIOS, FUNDADOR, YOUTUBE_DEMO_URL, INSTAGRAM_URL, CONTACT_EMAIL, linkWhatsAppVentas,
@@ -27,25 +27,25 @@ const DOLORES = [
 
 const FUNCIONES = [
   {
-    icon: CalendarCheck, color: 'text-blue-400', titulo: 'Gestión de Turnos',
+    icon: CalendarCheck, titulo: 'Agenda',
     bajada: 'Tu agenda ordenada y con menos faltazos.',
     items: ['Turnos del día: reservados y disponibles', 'Recordatorio automático por email el día anterior', 'Recordatorio por WhatsApp con un click, con el mensaje ya escrito', 'Tu propio link para que tus pacientes saquen turno solos, sin registrarse'],
-    imagenes: [{ src: '/landing/turnos.webp', alt: 'Gestión de Turnos en OdonLoop' }, { src: '/landing/recordatorio-email.webp', alt: 'Recordatorio de turno por email', chica: true }],
+    imagenes: [{ src: '/landing/turnos.webp', alt: 'Agenda en OdonLoop' }, { src: '/landing/recordatorio-email.webp', alt: 'Recordatorio de turno por email', chica: true }],
   },
   {
-    icon: ClipboardList, color: 'text-emerald-400', titulo: 'Seguimiento de pacientes',
+    icon: ClipboardList, titulo: 'Seguimiento de pacientes',
     bajada: 'Toda la historia de atención de cada paciente, a mano.',
-    items: ['Registro por fecha de cada atención', 'Fotos, radiografías y documentos adjuntos', 'Búsqueda y filtro por fecha', 'Tus pacientes y sus datos en Mis Pacientes'],
+    items: ['Registro por fecha de cada atención', 'Fotos, radiografías y documentos adjuntos', 'Búsqueda y filtro por fecha', 'Tus pacientes y sus datos en Pacientes'],
     imagenes: [{ src: '/landing/seguimiento.webp', alt: 'Seguimiento de un paciente en OdonLoop' }],
   },
   {
-    icon: SmilePlus, color: 'text-amber-400', titulo: 'Odontograma interactivo',
+    icon: SmilePlus, titulo: 'Odontograma interactivo',
     bajada: 'Marcá tratamientos en segundos, como en papel pero ordenado.',
     items: ['52 piezas con notación FDI (permanentes y temporales)', '5 caras por pieza: 1 click para el estado del tratamiento', 'Doble click para estados de la pieza: TC, corona, implante, ausente…', 'Puentes y prótesis, con autoguardado'],
     imagenes: [{ src: '/landing/odontograma.webp', alt: 'Odontograma interactivo de OdonLoop' }],
   },
   {
-    icon: FileDown, color: 'text-rose-400', titulo: 'Exportar a PDF',
+    icon: FileDown, titulo: 'Exportar a PDF',
     bajada: 'El seguimiento y el odontograma listos para imprimir o compartir.',
     items: ['Datos del paciente, odontograma y seguimientos', 'Un click desde la ficha del paciente', 'Tus datos siempre exportables'],
     imagenes: [{ src: '/landing/pdf.webp', alt: 'PDF de seguimiento generado por OdonLoop' }],
@@ -78,39 +78,37 @@ const Seccion = ({ id, children, className = '' }) => (
 
 const TituloSeccion = ({ kicker, titulo, bajada }) => (
   <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
-    {kicker && <p className="text-cyan-700 dark:text-cyan-300 text-xs font-bold uppercase tracking-widest">{kicker}</p>}
-    <h2 className="text-3xl md:text-4xl font-black text-white">{titulo}</h2>
-    {bajada && <p className="text-slate-300">{bajada}</p>}
+    {kicker && <p className="text-sm font-medium text-accent-ink">{kicker}</p>}
+    <h2 className="text-3xl font-semibold text-ink">{titulo}</h2>
+    {bajada && <p className="text-ink-2">{bajada}</p>}
   </div>
 );
 
 const Captura = ({ src, alt, className = '' }) => (
-  <img src={src} alt={alt} loading="lazy" className={`rounded-2xl border border-white/10 shadow-2xl shadow-black/50 ${className}`} />
+  <img src={src} alt={alt} loading="lazy" className={`rounded-lg border border-line shadow-sm ${className}`} />
 );
 
-// Los links con fondo usan text-slate-50 y no text-white: en modo claro, index.css oscurece los a.inline-flex.text-white
 const BotonesCTA = ({ origen, centrado = false, onDemo, cargandoDemo, errorDemo }) => (
   <div className={`space-y-3 ${centrado ? 'flex flex-col items-center' : ''}`}>
     <div className={`flex flex-wrap gap-3 ${centrado ? 'justify-center' : ''}`}>
       <Link
         to="/register/odontologo"
         onClick={() => trackEvent('cta_prueba', { origen })}
-        className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-slate-50 font-bold rounded-2xl px-6 py-4 shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-0.5"
+        className="inline-flex h-11 items-center rounded-md bg-accent px-5 font-medium text-white hover:bg-accent-hover transition-colors"
       >
-        <Gift className="w-5 h-5" />
         Probalo {DIAS_PRUEBA} días gratis
       </Link>
       <button
         onClick={onDemo}
         disabled={cargandoDemo}
-        className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold rounded-2xl px-6 py-4 transition-colors cursor-pointer disabled:opacity-60"
+        className="inline-flex h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-5 font-medium text-ink hover:bg-hover transition-colors cursor-pointer disabled:opacity-60"
       >
-        {cargandoDemo ? <Loader2 className="w-5 h-5 animate-spin" /> : <PlayCircle className="w-5 h-5" />}
+        {cargandoDemo ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <PlayCircle className="w-4 h-4" aria-hidden="true" />}
         Ver la demo
       </button>
     </div>
-    <p className="text-xs text-slate-400">Sin tarjeta · Sin instalar nada · Soporte directo por WhatsApp</p>
-    {errorDemo && <p className="text-sm text-amber-700 dark:text-amber-300">{errorDemo}</p>}
+    <p className="text-sm text-ink-3">Sin tarjeta · sin instalar nada · soporte directo por WhatsApp</p>
+    {errorDemo && <p className="text-sm text-warning-ink">{errorDemo}</p>}
   </div>
 );
 
@@ -151,26 +149,19 @@ const HomePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 flex flex-col relative overflow-hidden text-white">
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-500/15 blur-[120px] pointer-events-none"></div>
-      <div className="absolute top-[30%] right-[-10%] w-[600px] h-[600px] rounded-full bg-indigo-500/10 blur-[130px] pointer-events-none"></div>
+    <div className="min-h-screen bg-canvas flex flex-col text-ink">
       <Navbar />
 
-      <main className="flex-grow z-10 space-y-24 py-12 md:py-20">
+      <main className="flex-grow space-y-24 py-12 md:py-20">
         {/* ── Hero ── */}
         <Seccion className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-blue-700 dark:bg-blue-500/10 dark:border-blue-400/20 dark:text-blue-300 rounded-full px-3.5 py-1 text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
-              Software para odontólogos · Hecho en Argentina
-            </div>
-            <h1 className="text-4xl md:text-6xl font-black leading-[1.05] tracking-tight">
+            <p className="text-sm font-medium text-ink-3">Software para consultorios odontológicos · Hecho en Argentina</p>
+            <h1 className="text-4xl md:text-5xl font-semibold leading-[1.1] tracking-tight text-ink">
               Menos faltazos.{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-400">
-                Tu consultorio, ordenado.
-              </span>
+              <span className="text-accent-ink">Tu consultorio, ordenado.</span>
             </h1>
-            <p className="text-slate-300 text-lg leading-relaxed max-w-xl">
+            <p className="text-ink-2 text-lg leading-relaxed max-w-xl">
               Turnos online con tu propio link, recordatorios por WhatsApp y email, el seguimiento de cada paciente con fotos
               y radiografías, odontograma interactivo y PDF. Todo en un solo lugar, desde tu compu o tu celular.
             </p>
@@ -178,29 +169,28 @@ const HomePage = () => {
             {ofertaVigente && (
               <a
                 href="#planes"
-                className="inline-flex flex-wrap items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:border-emerald-400/30 dark:text-emerald-200 dark:hover:bg-emerald-500/20 rounded-xl px-4 py-2.5 text-sm transition-colors"
+                className="inline-flex flex-wrap items-center gap-2 border-l-2 border-accent pl-3 text-sm text-ink-2 hover:text-ink transition-colors"
               >
-                <Gift className="w-4 h-4 text-emerald-600 dark:text-emerald-300" />
-                <span><strong className="text-slate-900 dark:text-white">Precio Fundador:</strong> Premium a {OFERTA_FUNDADOR.precio} congelado · {textoDiasOferta}</span>
+                <span><strong className="font-semibold text-ink">Precio fundador:</strong> Premium a {OFERTA_FUNDADOR.precio} congelado · {textoDiasOferta}</span>
               </a>
             )}
           </div>
           <div className="relative">
-            <Captura src="/landing/odontograma.webp" alt="Odontograma interactivo de OdonLoop" className="w-full bg-white" />
+            <Captura src="/landing/odontograma.webp" alt="Odontograma interactivo de OdonLoop" className="w-full bg-surface" />
             <Captura src="/landing/menu-estado.webp" alt="Menú de estado del tratamiento" className="hidden sm:block absolute -bottom-16 right-4 w-36 md:w-40" />
           </div>
         </Seccion>
 
         {/* ── Dolores → solución ── */}
         <Seccion>
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-3 gap-8">
             {DOLORES.map(({ dolor, solucion, icon }) => {
               const Icon = icon;
               return (
-                <div key={dolor} className="bg-white border border-slate-200 shadow-sm dark:bg-slate-900/50 dark:border-white/5 dark:shadow-none rounded-2xl p-6 space-y-3">
-                  <Icon className="w-8 h-8 text-cyan-600 dark:text-cyan-300" />
-                  <p className="text-slate-400 line-through decoration-rose-400/70">{dolor}</p>
-                  <p className="font-bold text-white">{solucion}</p>
+                <div key={dolor} className="border-t border-line-strong pt-5 space-y-2">
+                  <Icon className="w-5 h-5 text-accent-ink" aria-hidden="true" />
+                  <p className="text-sm text-ink-3">{dolor}</p>
+                  <p className="font-medium text-ink">{solucion}</p>
                 </div>
               );
             })}
@@ -211,18 +201,18 @@ const HomePage = () => {
         <Seccion id="funciones">
           <TituloSeccion kicker="Cómo funciona" titulo="Todo lo que usás todos los días" bajada="Estas son pantallas reales de OdonLoop (con pacientes de ejemplo)." />
           <div className="space-y-20">
-            {FUNCIONES.map(({ icon, color, titulo, bajada, items, imagenes }, i) => {
+            {FUNCIONES.map(({ icon, titulo, bajada, items, imagenes }, i) => {
               const Icon = icon;
               return (
                 <div key={titulo} className="grid lg:grid-cols-2 gap-10 items-center">
                   <div className={`space-y-4 ${i % 2 ? 'lg:order-2' : ''}`}>
-                    <Icon className={`w-10 h-10 ${color}`} />
-                    <h3 className="text-2xl md:text-3xl font-black">{titulo}</h3>
-                    <p className="text-slate-300 text-lg">{bajada}</p>
+                    <Icon className="w-5 h-5 text-accent-ink" aria-hidden="true" />
+                    <h3 className="text-2xl font-semibold text-ink">{titulo}</h3>
+                    <p className="text-ink-2 text-lg">{bajada}</p>
                     <ul className="space-y-2">
                       {items.map((item) => (
-                        <li key={item} className="flex gap-2 text-slate-200">
-                          <Check className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                        <li key={item} className="flex gap-2 text-ink-2">
+                          <Check className="w-4 h-4 text-accent-ink shrink-0 mt-1" aria-hidden="true" />
                           {item}
                         </li>
                       ))}
@@ -245,14 +235,14 @@ const HomePage = () => {
         {/* ── Confianza ── */}
         <Seccion>
           <TituloSeccion kicker="Tranquilidad" titulo="Tus datos, cuidados" />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {CONFIANZA.map(({ icon, titulo, texto }) => {
               const Icon = icon;
               return (
-                <div key={titulo} className="bg-white border border-slate-200 shadow-sm dark:bg-slate-900/50 dark:border-white/5 dark:shadow-none rounded-2xl p-6 space-y-2">
-                  <Icon className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
-                  <p className="font-bold">{titulo}</p>
-                  <p className="text-sm text-slate-400">{texto}</p>
+                <div key={titulo} className="border-t border-line-strong pt-5 space-y-2">
+                  <Icon className="w-5 h-5 text-ink-3" aria-hidden="true" />
+                  <p className="font-medium text-ink">{titulo}</p>
+                  <p className="text-sm text-ink-3">{texto}</p>
                 </div>
               );
             })}
@@ -265,14 +255,14 @@ const HomePage = () => {
             <TituloSeccion kicker="Lo que dicen" titulo="Colegas que ya lo usan" />
             <div className="grid md:grid-cols-2 gap-6">
               {TESTIMONIOS.map((t) => (
-                <figure key={t.nombre} className="bg-white border border-slate-200 shadow-sm dark:bg-slate-900/50 dark:border-white/5 dark:shadow-none rounded-2xl p-6 space-y-4">
-                  <Quote className="w-8 h-8 text-blue-400" />
-                  <blockquote className="text-lg text-slate-200">“{t.texto}”</blockquote>
+                <figure key={t.nombre} className="bg-surface border border-line shadow-sm rounded-lg p-6 space-y-4">
+                  <Quote className="w-5 h-5 text-ink-4" aria-hidden="true" />
+                  <blockquote className="text-lg text-ink-2">“{t.texto}”</blockquote>
                   <figcaption className="flex items-center gap-3">
                     {t.foto && <img src={t.foto} alt={t.nombre} className="w-12 h-12 rounded-full object-cover" />}
                     <div>
-                      <p className="font-bold">{t.nombre}</p>
-                      {t.ciudad && <p className="text-sm text-slate-400">{t.ciudad}</p>}
+                      <p className="font-semibold">{t.nombre}</p>
+                      {t.ciudad && <p className="text-sm text-ink-3">{t.ciudad}</p>}
                     </div>
                   </figcaption>
                 </figure>
@@ -285,38 +275,37 @@ const HomePage = () => {
         <Seccion id="planes">
           <TituloSeccion kicker="Precios" titulo="Empezá gratis, pagá cuando te sirva" bajada={`Probás todo el plan Premium ${DIAS_PRUEBA} días sin cargar tarjeta.`} />
           {ofertaVigente && (
-            <div className="mb-8 rounded-3xl border-2 border-emerald-400/40 bg-emerald-500/10 p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="mb-8 rounded-lg border border-accent-line bg-accent-soft p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-2">
-                <p className="flex flex-wrap items-center gap-2 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-widest">
-                  Precio Fundador · hasta el {fechaFinOfertaTexto}
-                  <span className="normal-case tracking-normal bg-emerald-400 text-emerald-950 rounded-full px-2.5 py-0.5">{textoDiasOferta}</span>
+                <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-accent-ink">
+                  Precio fundador · hasta el {fechaFinOfertaTexto}
+                  <span className="text-ink-3">· {textoDiasOferta}</span>
                 </p>
-                <p className="text-2xl md:text-3xl font-black">
+                <p className="text-2xl font-semibold text-ink">
                   Premium a {OFERTA_FUNDADOR.precio}, congelado por {OFERTA_FUNDADOR.meses} meses
                 </p>
-                <p className="text-slate-300">
+                <p className="text-ink-2">
                   Registrate antes del {fechaFinOfertaTexto} y lo mantenés al terminar tu prueba gratis.
                   {precioPremium && <> Precio normal: <span className="line-through">{precioPremium}</span>.</>}
                 </p>
-                <p className="text-slate-300">Incluye capacitación y soporte directo por WhatsApp.</p>
+                <p className="text-ink-2">Incluye capacitación y soporte directo por WhatsApp.</p>
               </div>
               <div className="shrink-0 flex flex-col items-center gap-2">
                 <Link
                   to="/register/odontologo"
                   onClick={() => trackEvent('cta_prueba', { origen: 'precio_fundador' })}
-                  className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-slate-50 font-bold rounded-2xl px-6 py-4 transition-colors"
+                  className="inline-flex h-11 items-center justify-center rounded-md bg-accent px-5 font-medium text-white hover:bg-accent-hover transition-colors"
                 >
-                  <Gift className="w-5 h-5" />
-                  Registrarme con Precio Fundador
+                  Registrarme con precio fundador
                 </Link>
                 <a
                   href={linkWhatsAppVentas('Hola! Tengo una consulta sobre el Precio Fundador de OdonLoop.')}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('contact', { origen: 'precio_fundador' })}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800 dark:text-emerald-300 dark:hover:text-emerald-200"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-ink hover:underline"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   ¿Consultas? Escribinos
                 </a>
               </div>
@@ -328,23 +317,23 @@ const HomePage = () => {
               const incluye = [
                 ['Seguimiento de pacientes', true],
                 [`${plan.limite_almacenamiento_gb} GB para archivos`, true],
-                ['Gestión de Turnos y recordatorios', plan.tiene_turnos],
+                ['Agenda y recordatorios', plan.tiene_turnos],
                 ['Odontograma interactivo', plan.tiene_odontograma],
                 ['Exportar a PDF', plan.tiene_exportacion_pdf],
               ];
               return (
-                <div key={plan.plan_key} className={`relative rounded-2xl p-6 flex flex-col justify-between gap-6 ${premium ? 'bg-slate-900 border-2 border-blue-500 shadow-xl shadow-blue-500/15' : 'bg-white border border-slate-200 shadow-sm dark:bg-slate-900/70 dark:border-white/5 dark:shadow-none'}`}>
+                <div key={plan.plan_key} className={`relative rounded-lg p-6 flex flex-col justify-between gap-6 ${premium ? 'bg-surface border-2 border-accent' : 'bg-surface border border-line'}`}>
                   {premium && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">RECOMENDADO</span>
+                    <span className="absolute -top-3 left-6 bg-accent text-white text-xs font-medium px-2 py-0.5 rounded">Recomendado</span>
                   )}
                   <div className="space-y-3">
-                    <h3 className="text-lg font-bold">{plan.nombre}</h3>
-                    <p className="text-3xl font-black">{plan.precio}</p>
-                    <p className="text-slate-400 text-sm">{plan.descripcion}</p>
+                    <h3 className="text-lg font-semibold">{plan.nombre}</h3>
+                    <p className="text-3xl font-semibold">{plan.precio}</p>
+                    <p className="text-ink-3 text-sm">{plan.descripcion}</p>
                     <ul className="space-y-2 text-sm">
                       {incluye.map(([texto, ok]) => (
-                        <li key={texto} className={`flex gap-2 ${ok ? 'text-slate-200' : 'text-slate-500 line-through'}`}>
-                          <Check className={`w-4 h-4 shrink-0 mt-0.5 ${ok ? 'text-emerald-400' : 'text-slate-700'}`} />
+                        <li key={texto} className={`flex gap-2 ${ok ? 'text-ink-2' : 'text-ink-4'}`}>
+                          {ok ? <Check className="w-4 h-4 shrink-0 mt-0.5 text-accent-ink" aria-hidden="true" /> : <Minus className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />}
                           {texto}
                         </li>
                       ))}
@@ -353,7 +342,7 @@ const HomePage = () => {
                   <Link
                     to="/register/odontologo"
                     onClick={() => trackEvent('cta_prueba', { origen: `plan_${plan.plan_key}` })}
-                    className={`w-full py-3 rounded-xl text-sm font-bold text-center transition-colors ${premium ? 'bg-blue-500 hover:bg-blue-600 text-white' : 'bg-white/10 hover:bg-white/20'}`}
+                    className={`w-full h-10 inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors ${premium ? 'bg-accent hover:bg-accent-hover text-white' : 'border border-line-strong text-ink hover:bg-hover'}`}
                   >
                     Probar {DIAS_PRUEBA} días gratis
                   </Link>
@@ -366,14 +355,14 @@ const HomePage = () => {
         {/* ── Preguntas frecuentes ── */}
         <Seccion id="preguntas">
           <TituloSeccion kicker="Preguntas frecuentes" titulo="Lo que nos suelen preguntar" />
-          <div className="max-w-3xl mx-auto space-y-3">
+          <div className="max-w-3xl mx-auto border-t border-line">
             {PREGUNTAS.map(({ p, r }) => (
-              <details key={p} className="group bg-white border border-slate-200 shadow-sm dark:bg-slate-900/50 dark:border-white/5 dark:shadow-none rounded-2xl p-5 open:border-blue-300 dark:open:border-blue-500/30">
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-bold">
-                  <span className="flex items-center gap-2"><HelpCircle className="w-5 h-5 text-blue-400 shrink-0" />{p}</span>
-                  <ChevronDown className="w-5 h-5 text-slate-400 transition-transform group-open:rotate-180" />
+              <details key={p} className="group border-b border-line py-4">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
+                  <span className="font-medium text-ink">{p}</span>
+                  <ChevronDown className="w-5 h-5 text-ink-3 transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="mt-3 text-slate-300 leading-relaxed">{r}</p>
+                <p className="mt-3 text-ink-2 leading-relaxed">{r}</p>
               </details>
             ))}
           </div>
@@ -381,43 +370,43 @@ const HomePage = () => {
 
         {/* ── Quién está detrás ── */}
         <Seccion>
-          <div className="max-w-3xl mx-auto bg-slate-900/60 border border-white/10 rounded-3xl p-6 md:p-8 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+          <div className="max-w-3xl mx-auto bg-surface border border-line rounded-lg p-6 md:p-8 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
             {FUNDADOR.foto ? (
               <img src={FUNDADOR.foto} alt={FUNDADOR.nombre} className="w-24 h-24 rounded-full object-cover shrink-0" />
             ) : (
-              <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-3xl font-black shrink-0">
+              <div className="w-20 h-20 rounded-full bg-hover text-ink-2 flex items-center justify-center text-2xl font-semibold shrink-0">
                 {FUNDADOR.nombre.split(' ').map((p) => p[0]).slice(0, 2).join('')}
               </div>
             )}
             <div className="space-y-2">
-              <p className="text-cyan-700 dark:text-cyan-300 text-xs font-bold uppercase tracking-widest">Quién está detrás</p>
-              <p className="text-xl font-black">{FUNDADOR.nombre}</p>
-              <p className="text-slate-300">{FUNDADOR.texto}</p>
+              <p className="text-sm font-medium text-accent-ink">Quién está detrás</p>
+              <p className="text-xl font-semibold">{FUNDADOR.nombre}</p>
+              <p className="text-ink-2">{FUNDADOR.texto}</p>
             </div>
           </div>
         </Seccion>
 
         {/* ── CTA final ── */}
         <Seccion>
-          <div className="rounded-3xl bg-gradient-to-br from-blue-50 to-indigo-100 border border-blue-200 dark:from-blue-900/60 dark:to-indigo-950/60 dark:border-blue-500/30 p-8 md:p-12 text-center space-y-6">
-            <h2 className="text-3xl md:text-5xl font-black">Probalo en tu consultorio esta semana</h2>
-            <p className="text-slate-300 max-w-xl mx-auto">Registrate en 2 minutos y usá todo gratis durante {DIAS_PRUEBA} días. Si tenés dudas, te acompañamos por WhatsApp.</p>
+          <div className="rounded-lg bg-surface border border-line p-8 md:p-12 text-center space-y-6">
+            <h2 className="text-3xl font-semibold text-ink">Probalo en tu consultorio esta semana</h2>
+            <p className="text-ink-2 max-w-xl mx-auto">Registrate en 2 minutos y usá todo gratis durante {DIAS_PRUEBA} días. Si tenés dudas, te acompañamos por WhatsApp.</p>
             <BotonesCTA origen="final" centrado onDemo={probarDemo} cargandoDemo={cargandoDemo} errorDemo={errorDemo} />
           </div>
         </Seccion>
 
         {/* ── Pacientes y contacto ── */}
-        <Seccion className="text-center text-sm text-slate-400 space-y-2">
+        <Seccion className="text-center text-sm text-ink-3 space-y-2">
           <p className="flex items-center justify-center gap-2">
             <Users className="w-4 h-4" />
             ¿Sos paciente? Pedile a tu odontólogo su link para sacar turno online, sin registrarte.
           </p>
           <p>
-            <a href={YOUTUBE_DEMO_URL} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 dark:hover:text-white">Video de presentación</a>
+            <a href={YOUTUBE_DEMO_URL} target="_blank" rel="noopener noreferrer" className="hover:text-ink">Video de presentación</a>
             {' · '}
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 dark:hover:text-white">Instagram</a>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-ink">Instagram</a>
             {' · '}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-slate-900 dark:hover:text-white">{CONTACT_EMAIL}</a>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-ink">{CONTACT_EMAIL}</a>
           </p>
         </Seccion>
       </main>
@@ -429,9 +418,9 @@ const HomePage = () => {
         rel="noopener noreferrer"
         onClick={() => trackEvent('contact', { origen: 'whatsapp_flotante' })}
         aria-label="Escribinos por WhatsApp"
-        className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-slate-50 font-bold rounded-full shadow-xl shadow-emerald-900/40 px-4 py-3 transition-colors"
+        className="fixed bottom-5 right-5 z-50 inline-flex h-11 items-center gap-2 rounded-full bg-success px-4 font-medium text-white shadow-lg hover:bg-success-hover transition-colors"
       >
-        <MessageCircle className="w-6 h-6" />
+        <MessageCircle className="w-5 h-5" aria-hidden="true" />
         <span className="hidden sm:inline">¿Consultas? Escribinos</span>
       </a>
 

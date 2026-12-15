@@ -115,34 +115,31 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 flex flex-col relative overflow-hidden text-white">
-      {/* Background decorations / Glowing blobs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none z-0"></div>
-      <div className="absolute bottom-[-10%] left-[15%] w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none z-0"></div>
+    <div className="min-h-screen bg-canvas flex flex-col text-ink">
       
       <Navbar />
       <div className="flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="max-w-md mx-auto w-full">
         <Link
           to="/"
-          className="inline-flex items-center text-white hover:text-slate-200 mb-6 transition-colors"
+          className="inline-flex items-center text-ink hover:text-ink-2 mb-6 transition-colors"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Volver al inicio
         </Link>
 
-        <Card className="shadow-xl">
+        <Card className="shadow-sm">
           <CardContent className="p-8">
             <div className="text-center mb-8">
               <div className="flex justify-center mb-4">
-                <div className="p-4 bg-blue-500/10 rounded-full">
-                  <LogIn className="w-12 h-12 text-blue-400" />
+                <div className="p-4 bg-accent-soft rounded-full">
+                  <LogIn className="w-12 h-12 text-accent-ink" />
                 </div>
               </div>
-              <h2 className="text-3xl font-black text-white tracking-tight">
-                Iniciar Sesión
+              <h2 className="text-3xl font-semibold text-ink tracking-tight">
+                Iniciar sesión
               </h2>
-              <p className="mt-2 text-sm text-slate-400">
+              <p className="mt-2 text-sm text-ink-3">
                 Ingresa tus credenciales para acceder al sistema
               </p>
             </div>
@@ -159,7 +156,7 @@ const LoginPage = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('contact', { origen: 'login_suspendido' })}
-                className="mb-6 flex items-center justify-center gap-2 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-3 transition-colors"
+                className="mb-6 flex items-center justify-center gap-2 w-full bg-success hover:bg-success-hover text-white font-semibold rounded-lg py-3 transition-colors"
               >
                 <MessageCircle className="w-5 h-5" />
                 Activar mi suscripción por WhatsApp
@@ -195,7 +192,7 @@ const LoginPage = () => {
                 <Button
                   type="submit"
                   variant="primary"
-                  className="w-full py-3 bg-blue-700 hover:bg-blue-800"
+                  className="w-full py-3 bg-accent hover:bg-accent-hover"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? 'Iniciando sesión...' : 'Iniciar sesión'}
@@ -206,18 +203,18 @@ const LoginPage = () => {
             <div className="mt-4 text-center">
               <Link
                 to="/forgot-password"
-                className="text-sm text-blue-400 hover:text-blue-300 font-medium"
+                className="text-sm text-accent-ink hover:text-accent-ink font-medium"
               >
                 ¿Olvidaste tu contraseña?
               </Link>
             </div>
 
             <div className="mt-6 text-center">
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-ink-3">
                 ¿No tienes cuenta?{' '}
                 <Link
                   to="/"
-                  className="text-blue-400 hover:text-blue-300 font-medium"
+                  className="text-accent-ink hover:text-accent-ink font-medium"
                 >
                   Regístrate aquí
                 </Link>

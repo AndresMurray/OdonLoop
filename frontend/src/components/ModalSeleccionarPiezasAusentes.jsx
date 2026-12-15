@@ -10,19 +10,20 @@ const BotonPieza = ({ numero, isSeleccionada, onClick, esTemporal }) => (
   <button
     onClick={() => onClick(numero)}
     className={`
-      relative w-12 h-12 rounded-lg font-bold text-sm transition-all transform hover:scale-110
+      relative w-12 h-12 rounded-lg font-semibold text-sm transition-all transform
       ${isSeleccionada
         ? esTemporal
-          ? 'bg-purple-600 text-white shadow-lg ring-2 ring-purple-300'
-          : 'bg-blue-600 text-white shadow-lg ring-2 ring-blue-300'
-        : 'bg-gray-100 text-gray-400 hover:bg-gray-200 border border-gray-300'
+          ? 'bg-purple-600 text-white shadow-sm ring-2 ring-purple-300'
+          : 'bg-blue-600 text-white shadow-sm ring-2 ring-blue-300'
+        : 'bg-subtle text-ink-3 hover:bg-hover border border-line-strong'
       }
+    
     `}
   >
     {numero}
     {isSeleccionada && (
       <div className="absolute -top-1.5 -right-1.5 bg-red-500 rounded-full w-4 h-4 flex items-center justify-center">
-        <X size={10} className="text-white" strokeWidth={3} />
+        <X size={10} className="text-ink" strokeWidth={3} />
       </div>
     )}
   </button>
@@ -70,25 +71,25 @@ const ModalSeleccionarPiezasAusentes = ({ isOpen, onClose, onConfirm, cuadrantes
   const seleccionarTodas = () => setPiezasSeleccionadas([...todasLasPiezas]);
   const deseleccionarTodas = () => setPiezasSeleccionadas([]);
 
-  const borderColor = esTemporal ? 'border-purple-400' : 'border-gray-500';
+  const borderColor = esTemporal ? 'border-purple-400' : 'border-line-strong';
 
   return createPortal(
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
-      <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+      <div className="bg-surface rounded-lg shadow-sm max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
         {/* Header */}
         <div
-          className="text-white p-5 rounded-t-xl flex justify-between items-center"
+          className="text-ink p-5 rounded-t-lg flex justify-between items-center"
           style={{ backgroundColor: esTemporal ? '#9333ea' : '#2563eb' }}
         >
           <div>
-            <h2 className="text-xl font-bold">
+            <h2 className="text-xl font-semibold">
               Marcar {esTemporal ? 'Temporales' : 'Permanentes'} Ausentes
             </h2>
             <p className="text-sm mt-1 opacity-90">
               Deseleccioná las piezas que el paciente SÍ tiene
             </p>
           </div>
-          <button onClick={onClose} className="hover:bg-white/20 p-2 rounded-lg transition-colors">
+          <button onClick={onClose} className="hover:bg-subtle p-2 rounded-lg transition-colors">
             <X size={24} />
           </button>
         </div>
@@ -111,13 +112,13 @@ const ModalSeleccionarPiezasAusentes = ({ isOpen, onClose, onConfirm, cuadrantes
               </button>
               <button
                 onClick={deseleccionarTodas}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold bg-subtle text-ink-2 hover:bg-hover transition-all"
               >
                 <Square size={14} />
                 Ninguna
               </button>
             </div>
-            <div className="text-sm font-semibold text-gray-600">
+            <div className="text-sm font-semibold text-ink-3">
               <span style={{ color: esTemporal ? '#9333ea' : '#2563eb' }}>
                 {piezasSeleccionadas.length}
               </span>
@@ -126,16 +127,16 @@ const ModalSeleccionarPiezasAusentes = ({ isOpen, onClose, onConfirm, cuadrantes
           </div>
 
           {/* Odontograma mini - Estructura real */}
-          <div className="bg-gray-50 rounded-xl p-4 border-2 border-gray-200 overflow-x-auto">
+          <div className="bg-subtle rounded-lg p-4 border-2 border-line overflow-x-auto">
             {/* Indicador orientación */}
-            <div className="flex justify-between text-[11px] font-semibold text-gray-400 mb-3 px-2 min-w-max">
+            <div className="flex justify-between text-[11px] font-semibold text-ink-3 mb-3 px-2 min-w-max">
               <span>→ Der. paciente</span>
-              <span className="font-bold text-gray-600">{esTemporal ? 'TEMPORALES' : 'PERMANENTES'}</span>
+              <span className="font-semibold text-ink-3">{esTemporal ? 'TEMPORALES' : 'PERMANENTES'}</span>
               <span>Izq. paciente ←</span>
             </div>
 
             {/* Arcada Superior */}
-            <div className="text-center text-xs font-semibold text-gray-500 mb-2">ARCADA SUPERIOR</div>
+            <div className="text-center text-xs font-semibold text-ink-3 mb-2">ARCADA SUPERIOR</div>
             <div className="flex justify-center items-center mb-2 min-w-max">
               {/* Cuadrante Superior Derecho */}
               <div className={`flex gap-1 border-r-4 ${borderColor} pr-2 mr-2`}>
@@ -193,7 +194,7 @@ const ModalSeleccionarPiezasAusentes = ({ isOpen, onClose, onConfirm, cuadrantes
                 ))}
               </div>
             </div>
-            <div className="text-center text-xs font-semibold text-gray-500 mt-2">ARCADA INFERIOR</div>
+            <div className="text-center text-xs font-semibold text-ink-3 mt-2">ARCADA INFERIOR</div>
           </div>
 
           {/* Info */}
@@ -204,14 +205,14 @@ const ModalSeleccionarPiezasAusentes = ({ isOpen, onClose, onConfirm, cuadrantes
         </div>
 
         {/* Footer */}
-        <div className="bg-gray-50 px-5 py-4 rounded-b-xl flex justify-end gap-3 border-t">
+        <div className="bg-subtle px-5 py-4 rounded-b-lg flex justify-end gap-3 border-t">
           <Button variant="outline" onClick={onClose}>
             Cancelar
           </Button>
           <button
             onClick={handleConfirmar}
             disabled={piezasSeleccionadas.length === 0}
-            className={`px-5 py-2 rounded-lg font-semibold text-white transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed ${
+            className={`px-5 py-2 rounded-lg font-semibold text-ink transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed ${
               esTemporal
                 ? 'bg-purple-600 hover:bg-purple-700'
                 : 'bg-blue-600 hover:bg-blue-700'

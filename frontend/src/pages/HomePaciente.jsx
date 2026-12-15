@@ -72,22 +72,19 @@ const HomePaciente = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 flex flex-col relative overflow-hidden text-white">
-      {/* Background decorations / Glowing blobs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none z-0"></div>
-      <div className="absolute bottom-[-10%] left-[15%] w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none z-0"></div>
+    <div className="min-h-screen bg-canvas flex flex-col text-ink">
       
       <Navbar />
       
       {/* Header with User Info */}
-      <header className="bg-slate-900/40 border-b border-white/5 backdrop-blur-md sticky top-16 z-40 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <header className="px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8">
+        <div className="max-w-7xl mx-auto">
           <div className="flex justify-between items-center">
             <div>
-              <h1 className="text-3xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-400">
-                Panel de Paciente
+              <h1 className="text-2xl font-semibold text-ink">
+                Panel de paciente
               </h1>
-              <p className="text-slate-400 mt-1 text-sm font-semibold">
+              <p className="text-ink-3 mt-1 text-sm">
                 Bienvenido, {userData.first_name} {userData.last_name}
               </p>
             </div>
@@ -96,61 +93,61 @@ const HomePaciente = () => {
       </header>
 
       {/* Main Content */}
-      <main className="flex-grow relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Botón destacado de Solicitar Turno */}
+      <main className="flex-grow">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Botón destacado de Solicitar turno */}
         <div className="mb-8">
-          <Card className="bg-gradient-to-r from-blue-600 to-cyan-600 border-none">
+          <Card className="bg-accent border-none">
             <CardContent className="p-8">
-              <div className="flex flex-col md:flex-row items-center justify-between text-white">
+              <div className="flex flex-col md:flex-row items-center justify-between text-ink">
                 <div className="mb-4 md:mb-0">
-                  <h2 className="text-2xl font-bold mb-2">¿Necesitas un turno?</h2>
-                  <p className="text-blue-100">
+                  <h2 className="text-2xl font-semibold mb-2">¿Necesitas un turno?</h2>
+                  <p className="text-accent-ink">
                     Solicita tu turno de manera rápida y sencilla
                   </p>
                 </div>
                 <button 
-                  className="bg-white text-blue-600 hover:bg-slate-100 active:scale-95 transition-all duration-150 rounded-lg font-bold px-8 py-3 text-lg flex items-center justify-center shadow-md cursor-pointer"
+                  className="bg-surface text-accent-ink hover:bg-hover transition-all duration-150 rounded-lg font-semibold px-8 py-3 text-lg flex items-center justify-center shadow-sm cursor-pointer"
                   onClick={() => navigate('/solicitar-turno')}
                 >
                   <CalendarIcon className="w-5 h-5 mr-2" />
-                  Solicitar Turno
+                  Solicitar turno
                 </button>
               </div>
             </CardContent>
           </Card>
         </div>
 
-        {/* Próximo Turno */}
+        {/* Próximo turno */}
         <div className="mb-8">
-          <Card className="hover:shadow-lg transition-shadow duration-200">
+          <Card className="hover:shadow-sm transition-shadow duration-200">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
-                <div className="p-3 bg-blue-500/10 rounded-lg">
-                  <CalendarIcon className="w-8 h-8 text-blue-400" />
+                <div className="p-3 bg-accent-soft rounded-lg">
+                  <CalendarIcon className="w-8 h-8 text-accent-ink" />
                 </div>
               </div>
-              <h3 className="text-sm font-semibold text-slate-300 mb-1">Próximo Turno</h3>
+              <h3 className="text-sm font-semibold text-ink-2 mb-1">Próximo turno</h3>
               {loading ? (
                 <>
-                  <p className="text-3xl font-black text-white mb-1">-</p>
-                  <p className="text-sm text-slate-400">Cargando...</p>
+                  <p className="text-3xl font-semibold text-ink mb-1">-</p>
+                  <p className="text-sm text-ink-3">Cargando...</p>
                 </>
               ) : proximoTurno ? (
                 <>
-                  <p className="text-xl font-bold text-white mb-1">
+                  <p className="text-xl font-semibold text-ink mb-1">
                     {formatearFecha(proximoTurno.fecha_hora)}
                   </p>
                   {proximoTurno.odontologo && (
-                    <p className="text-sm text-slate-300 mb-1">
+                    <p className="text-sm text-ink-2 mb-1">
                       {proximoTurno.odontologo.nombre_completo}
                     </p>
                   )}
-                  <p className="text-sm text-slate-400">
+                  <p className="text-sm text-ink-3">
                     Duración: {proximoTurno.duracion_minutos} minutos
                   </p>
                   {proximoTurno.motivo && (
-                    <p className="text-sm text-slate-400 mt-2">
+                    <p className="text-sm text-ink-3 mt-2">
                       Motivo: {proximoTurno.motivo}
                     </p>
                   )}
@@ -165,8 +162,8 @@ const HomePaciente = () => {
                 </>
               ) : (
                 <>
-                  <p className="text-3xl font-black text-white mb-1">-</p>
-                  <p className="text-sm text-slate-400">No tienes turnos programados</p>
+                  <p className="text-3xl font-semibold text-ink mb-1">-</p>
+                  <p className="text-sm text-ink-3">No tienes turnos programados</p>
                   <div className="mt-4">
                     <Button 
                       size="sm"

@@ -73,34 +73,31 @@ const RegisterOdontologoPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 flex flex-col relative overflow-hidden text-white">
-      {/* Background decorations / Glowing blobs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none z-0"></div>
-      <div className="absolute bottom-[-10%] left-[15%] w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none z-0"></div>
+    <div className="min-h-screen bg-canvas flex flex-col text-ink">
       
       <Navbar />
       <div className="flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="max-w-2xl mx-auto w-full">
         <Link
           to="/"
-          className="inline-flex items-center text-white hover:text-slate-200 mb-6 transition-colors"
+          className="inline-flex items-center text-ink hover:text-ink-2 mb-6 transition-colors"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Volver al inicio
         </Link>
 
-        <Card className="shadow-xl">
+        <Card className="shadow-sm">
           <CardContent className="p-8">
             <div className="text-center mb-8">
               <div className="flex justify-center mb-4">
-                <div className="p-4 bg-blue-500/10 rounded-full">
-                  <Stethoscope className="w-12 h-12 text-blue-400" />
+                <div className="p-4 bg-accent-soft rounded-full">
+                  <Stethoscope className="w-12 h-12 text-accent-ink" />
                 </div>
               </div>
-              <h2 className="text-3xl font-black text-white tracking-tight">
-                Registro de Odontólogo
+              <h2 className="text-3xl font-semibold text-ink tracking-tight">
+                Registro de odontólogo
               </h2>
-              <p className="mt-2 text-sm text-slate-400">
+              <p className="mt-2 text-sm text-ink-3">
                 Completa el formulario para crear tu cuenta profesional
               </p>
             </div>
@@ -174,7 +171,7 @@ const RegisterOdontologoPage = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-sm font-semibold text-slate-300">
+                  <label className="block text-sm font-semibold text-ink-2">
                     Biografía profesional (opcional)
                   </label>
                   <textarea
@@ -183,13 +180,13 @@ const RegisterOdontologoPage = () => {
                     onChange={handleChange}
                     onBlur={handleBlur}
                     rows="3"
-                    className="w-full px-4 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white placeholder-slate-500 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition duration-200"
+                    className="w-full px-4 py-2 bg-surface border border-line rounded-lg text-ink placeholder-ink-4 focus:ring-1 focus:ring-accent focus:border-accent transition duration-200"
                     placeholder="Cuéntanos sobre tu experiencia y especialidades..."
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-sm font-semibold text-slate-300">
+                  <label className="block text-sm font-semibold text-ink-2">
                     Dirección del consultorio (opcional)
                   </label>
                   <textarea
@@ -198,10 +195,10 @@ const RegisterOdontologoPage = () => {
                     onChange={handleChange}
                     onBlur={handleBlur}
                     rows="2"
-                    className="w-full px-4 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white placeholder-slate-500 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition duration-200"
+                    className="w-full px-4 py-2 bg-surface border border-line rounded-lg text-ink placeholder-ink-4 focus:ring-1 focus:ring-accent focus:border-accent transition duration-200"
                     placeholder="Ej: Av. Corrientes 1234, Piso 3, CABA"
                   />
-                  <p className="text-xs text-slate-400">Se incluirá en los recordatorios de turnos de tus pacientes</p>
+                  <p className="text-xs text-ink-3">Se incluirá en los recordatorios de turnos de tus pacientes</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -233,7 +230,7 @@ const RegisterOdontologoPage = () => {
                 <Button
                   type="submit"
                   variant="primary"
-                  className="w-full py-3 bg-slate-700 hover:bg-slate-800"
+                  className="w-full py-3 bg-hover hover:bg-hover"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? 'Registrando...' : 'Crear cuenta profesional'}
@@ -242,11 +239,11 @@ const RegisterOdontologoPage = () => {
             </Form>
 
             <div className="mt-6 text-center">
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-ink-3">
                 ¿Ya tienes cuenta?{' '}
                 <Link
                   to="/login?tipo=odontologo"
-                  className="text-blue-400 hover:text-blue-300 font-semibold"
+                  className="text-accent-ink hover:text-accent-ink font-semibold"
                 >
                   Inicia sesión
                 </Link>

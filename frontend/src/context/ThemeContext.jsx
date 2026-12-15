@@ -3,17 +3,17 @@ import { createContext, useContext, useState, useEffect } from 'react';
 const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
-  // Por defecto 'dark' dado el diseño original de la app, o lo guardado por el usuario
+  // Por defecto claro. La clave cambió en el rediseño para que todos arranquen en claro (antes se guardaba 'dark' automáticamente)
   const [theme, setTheme] = useState(() => {
     try {
-      const savedTheme = localStorage.getItem('odonloop-theme');
+      const savedTheme = localStorage.getItem('odonloop-tema');
       if (savedTheme === 'light' || savedTheme === 'dark') {
         return savedTheme;
       }
     } catch {
       // Ignorar errores en entornos sin localStorage
     }
-    return 'dark';
+    return 'light';
   });
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export const ThemeProvider = ({ children }) => {
     }
 
     try {
-      localStorage.setItem('odonloop-theme', theme);
+      localStorage.setItem('odonloop-tema', theme);
     } catch {
       // Ignorar errores
     }

@@ -6,7 +6,6 @@ import LoginPage from '../pages/LoginPage';
 import ForgotPasswordPage from '../pages/ForgotPasswordPage';
 import ActivarCuentaPage from '../pages/ActivarCuentaPage';
 import ReenviarVerificacionPage from '../pages/ReenviarVerificacionPage';
-import App from '../App';
 import HomePage from '../pages/HomePage';
 import ProtectedRoute from '../components/ProtectedRoute';
 import GuestRoute from '../components/GuestRoute';

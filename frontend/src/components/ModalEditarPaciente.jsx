@@ -100,14 +100,14 @@ const ModalEditarPaciente = ({ isOpen, onClose, paciente, onGuardado }) => {
   if (!isOpen) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div className="bg-surface border border-line rounded-lg shadow-sm w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-slate-800 sticky top-0 bg-slate-900 z-10">
-          <h2 className="text-xl font-bold text-white">Editar Paciente</h2>
+        <div className="flex items-center justify-between p-6 border-b border-line sticky top-0 bg-surface z-10">
+          <h2 className="text-xl font-semibold text-ink">Editar paciente</h2>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white transition-colors"
+            className="text-ink-3 hover:text-ink transition-colors"
           >
             <X className="w-6 h-6" />
           </button>
@@ -116,7 +116,7 @@ const ModalEditarPaciente = ({ isOpen, onClose, paciente, onGuardado }) => {
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && (
-            <div className="bg-red-500/10 border border-red-500/20 text-red-200 px-4 py-3 rounded-lg text-sm">
+            <div className="bg-danger-soft border border-danger-line text-danger-ink px-4 py-3 rounded-lg text-sm">
               {error}
             </div>
           )}
@@ -124,8 +124,8 @@ const ModalEditarPaciente = ({ isOpen, onClose, paciente, onGuardado }) => {
           {/* Nombre y Apellido */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">
-                Nombre <span className="text-red-500">*</span>
+              <label className="block text-sm font-semibold text-ink mb-1">
+                Nombre <span className="text-danger-ink">*</span>
               </label>
               <Input
                 value={form.first_name}
@@ -134,8 +134,8 @@ const ModalEditarPaciente = ({ isOpen, onClose, paciente, onGuardado }) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">
-                Apellido <span className="text-red-500">*</span>
+              <label className="block text-sm font-semibold text-ink mb-1">
+                Apellido <span className="text-danger-ink">*</span>
               </label>
               <Input
                 value={form.last_name}
@@ -148,7 +148,7 @@ const ModalEditarPaciente = ({ isOpen, onClose, paciente, onGuardado }) => {
           {/* DNI y Teléfono */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">DNI</label>
+              <label className="block text-sm font-semibold text-ink mb-1">DNI</label>
               <Input
                 value={form.dni}
                 onChange={(e) => handleChange('dni', e.target.value)}
@@ -156,7 +156,7 @@ const ModalEditarPaciente = ({ isOpen, onClose, paciente, onGuardado }) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">Teléfono</label>
+              <label className="block text-sm font-semibold text-ink mb-1">Teléfono</label>
               <Input
                 value={form.telefono}
                 onChange={(e) => handleChange('telefono', e.target.value)}
@@ -168,7 +168,7 @@ const ModalEditarPaciente = ({ isOpen, onClose, paciente, onGuardado }) => {
           {/* Fecha de nacimiento y Dirección */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">Fecha de Nacimiento</label>
+              <label className="block text-sm font-semibold text-ink mb-1">Fecha de nacimiento</label>
               <Input
                 type="date"
                 value={form.fecha_nacimiento}
@@ -176,7 +176,7 @@ const ModalEditarPaciente = ({ isOpen, onClose, paciente, onGuardado }) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">Dirección</label>
+              <label className="block text-sm font-semibold text-ink mb-1">Dirección</label>
               <Input
                 value={form.direccion}
                 onChange={(e) => handleChange('direccion', e.target.value)}
@@ -185,13 +185,13 @@ const ModalEditarPaciente = ({ isOpen, onClose, paciente, onGuardado }) => {
             </div>
           </div>
 
-          {/* Obra Social */}
+          {/* Obra social */}
           <div className="mb-4">
-            <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">Obra Social</label>
+            <label className="block text-sm font-semibold text-ink mb-1">Obra social</label>
             <select
               value={form.obra_social}
               onChange={(e) => handleChange('obra_social', e.target.value)}
-              className="w-full px-4 py-2 border rounded-lg bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition duration-200 text-sm"
+              className="w-full px-4 py-2 border rounded-lg bg-canvas border-line text-ink placeholder-ink-4 focus:ring-1 focus:ring-accent focus:border-accent transition duration-200 text-sm"
             >
               <option value="">Sin obra social</option>
               {obrasSociales.map((os) => (
@@ -203,10 +203,10 @@ const ModalEditarPaciente = ({ isOpen, onClose, paciente, onGuardado }) => {
             </select>
           </div>
 
-          {/* Obra Social Otra */}
+          {/* Obra social Otra */}
           {form.obra_social === 'otra' && (
             <div>
-              <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">Especificar Obra Social</label>
+              <label className="block text-sm font-semibold text-ink mb-1">Especificar obra social</label>
               <Input
                 value={form.obra_social_otra}
                 onChange={(e) => handleChange('obra_social_otra', e.target.value)}
@@ -218,7 +218,7 @@ const ModalEditarPaciente = ({ isOpen, onClose, paciente, onGuardado }) => {
           {/* Número de Afiliado y Plan */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">N° de Afiliado</label>
+              <label className="block text-sm font-semibold text-ink mb-1">N° de afiliado</label>
               <Input
                 value={form.numero_afiliado}
                 onChange={(e) => handleChange('numero_afiliado', e.target.value)}
@@ -226,7 +226,7 @@ const ModalEditarPaciente = ({ isOpen, onClose, paciente, onGuardado }) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">Plan</label>
+              <label className="block text-sm font-semibold text-ink mb-1">Plan</label>
               <Input
                 value={form.plan}
                 onChange={(e) => handleChange('plan', e.target.value)}
@@ -237,30 +237,30 @@ const ModalEditarPaciente = ({ isOpen, onClose, paciente, onGuardado }) => {
 
           {/* Alergias */}
           <div className="mb-4">
-            <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">Alergias</label>
+            <label className="block text-sm font-semibold text-ink mb-1">Alergias</label>
             <textarea
               value={form.alergias}
               onChange={(e) => handleChange('alergias', e.target.value)}
               placeholder="Alergias conocidas..."
               rows={2}
-              className="w-full px-4 py-2 border rounded-lg bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition duration-200 text-sm resize-none"
+              className="w-full px-4 py-2 border rounded-lg bg-canvas border-line text-ink placeholder-ink-4 focus:ring-1 focus:ring-accent focus:border-accent transition duration-200 text-sm resize-none"
             />
           </div>
 
-          {/* Antecedentes Médicos */}
+          {/* Antecedentes médicos */}
           <div className="mb-4">
-            <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">Antecedentes Médicos</label>
+            <label className="block text-sm font-semibold text-ink mb-1">Antecedentes médicos</label>
             <textarea
               value={form.antecedentes_medicos}
               onChange={(e) => handleChange('antecedentes_medicos', e.target.value)}
               placeholder="Antecedentes médicos relevantes..."
               rows={2}
-              className="w-full px-4 py-2 border rounded-lg bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition duration-200 text-sm resize-none"
+              className="w-full px-4 py-2 border rounded-lg bg-canvas border-line text-ink placeholder-ink-4 focus:ring-1 focus:ring-accent focus:border-accent transition duration-200 text-sm resize-none"
             />
           </div>
 
           {/* Botones */}
-          <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
+          <div className="flex justify-end gap-3 pt-4 border-t border-line">
             <Button
               type="button"
               variant="outline"
@@ -282,7 +282,7 @@ const ModalEditarPaciente = ({ isOpen, onClose, paciente, onGuardado }) => {
               ) : (
                 <>
                   <Save className="w-4 h-4 mr-2" />
-                  Guardar Cambios
+                  Guardar cambios
                 </>
               )}
             </Button>

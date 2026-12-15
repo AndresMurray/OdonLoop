@@ -111,10 +111,7 @@ const ForgotPasswordPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 flex flex-col relative overflow-hidden text-white">
-      {/* Background decorations / Glowing blobs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none z-0"></div>
-      <div className="absolute bottom-[-10%] left-[15%] w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none z-0"></div>
+    <div className="min-h-screen bg-canvas flex flex-col text-ink">
       
       <Navbar />
 
@@ -123,12 +120,12 @@ const ForgotPasswordPage = () => {
           <Card>
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
-                <Link to="/login" className="text-slate-400 hover:text-white transition-colors">
+                <Link to="/login" className="text-ink-3 hover:text-ink transition-colors">
                   <ArrowLeft className="w-5 h-5" />
                 </Link>
-                <CardTitle className="text-2xl font-black text-white tracking-tight">Recuperar Contraseña</CardTitle>
+                <CardTitle className="text-2xl font-semibold text-ink tracking-tight">Recuperar contraseña</CardTitle>
               </div>
-              <p className="text-slate-400 text-sm font-semibold">
+              <p className="text-ink-3 text-sm font-semibold">
                 {step === 1 && 'Ingresa tu email para recibir un código de verificación'}
                 {step === 2 && 'Ingresa el código que enviamos a tu email'}
                 {step === 3 && 'Ingresa tu nueva contraseña'}
@@ -146,11 +143,11 @@ const ForgotPasswordPage = () => {
               {step === 1 && (
                 <form onSubmit={handleRequestCode} className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-ink-2 mb-2">
                       Email
                     </label>
                     <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                      <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink-3 w-5 h-5" />
                       <Input
                         type="email"
                         value={email}
@@ -172,7 +169,7 @@ const ForgotPasswordPage = () => {
                   </Button>
 
                   <div className="text-center text-sm">
-                    <Link to="/login" className="text-cyan-600 hover:text-cyan-800">
+                    <Link to="/login" className="text-accent-ink hover:text-accent-ink">
                       Volver al inicio de sesión
                     </Link>
                   </div>
@@ -183,11 +180,11 @@ const ForgotPasswordPage = () => {
               {step === 2 && (
                 <form onSubmit={handleVerifyCode} className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Código de Verificación
+                    <label className="block text-sm font-medium text-ink-2 mb-2">
+                      Código de verificación
                     </label>
                     <div className="relative">
-                      <Key className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                      <Key className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink-3 w-5 h-5" />
                       <Input
                         type="text"
                         value={code}
@@ -198,7 +195,7 @@ const ForgotPasswordPage = () => {
                         required
                       />
                     </div>
-                    <p className="text-xs text-gray-500 mt-1">
+                    <p className="text-xs text-ink-3 mt-1">
                       Revisa tu bandeja de entrada (y spam). El código expira en 15 minutos.
                     </p>
                   </div>
@@ -216,7 +213,7 @@ const ForgotPasswordPage = () => {
                     <button
                       type="button"
                       onClick={() => setStep(1)}
-                      className="text-sm text-cyan-600 hover:text-cyan-800"
+                      className="text-sm text-accent-ink hover:text-accent-ink"
                     >
                       Volver a enviar código
                     </button>
@@ -228,8 +225,8 @@ const ForgotPasswordPage = () => {
               {step === 3 && (
                 <form onSubmit={handleResetPassword} className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Nueva Contraseña
+                    <label className="block text-sm font-medium text-ink-2 mb-2">
+                      Nueva contraseña
                     </label>
                     <Input
                       type="password"
@@ -241,8 +238,8 @@ const ForgotPasswordPage = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Confirmar Contraseña
+                    <label className="block text-sm font-medium text-ink-2 mb-2">
+                      Confirmar contraseña
                     </label>
                     <Input
                       type="password"

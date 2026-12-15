@@ -86,7 +86,7 @@ const TratamientoMenu = ({
           </div>
 
           <div className="text-xs text-gray-600 mb-3 italic">
-            ✓ Puedes seleccionar múltiples estados
+            Podés seleccionar varios estados
           </div>
 
           <div className="space-y-2">
@@ -128,7 +128,7 @@ const TratamientoMenu = ({
               }}
               className="w-full px-4 py-2.5 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition-colors text-sm font-semibold border-2 border-red-200"
             >
-              🗑️ Limpiar todos
+              Limpiar todos
             </button>
           </div>
           </div>
@@ -155,7 +155,7 @@ const TratamientoMenu = ({
       >
       <div className="flex justify-between items-center mb-4 pb-3 border-b-2 border-gray-200">
         <h3 className="font-bold text-base text-gray-800">
-          🎨 Seleccionar Estado
+          Seleccionar estado
         </h3>
         <button 
           onClick={onClose}
@@ -171,21 +171,21 @@ const TratamientoMenu = ({
           onClick={() => handleEstadoSelect('pendiente')}
           className="w-full px-5 py-4 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all font-semibold text-base shadow-md hover:shadow-lg transform hover:scale-[1.02]"
         >
-          🔵 Pendiente (Azul)
+          Pendiente (Azul)
         </button>
         
         <button
           onClick={() => handleEstadoSelect('realizado')}
           className="w-full px-5 py-4 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-all font-semibold text-base shadow-md hover:shadow-lg transform hover:scale-[1.02]"
         >
-          🔴 Realizado (Rojo)
+          Realizado (Rojo)
         </button>
 
         <button
           onClick={() => handleEstadoSelect('realizado_filtrado')}
           className="w-full px-5 py-4 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-all font-semibold text-base shadow-md hover:shadow-lg transform hover:scale-[1.02] ring-4 ring-blue-500"
         >
-          🔴🔵 Realizado Filtrado (Rojo + Borde Azul)
+          🔴Realizado Filtrado (Rojo + Borde Azul)
         </button>
 
         <div className="mt-3 pt-3 border-t-2 border-gray-200">
@@ -198,7 +198,7 @@ const TratamientoMenu = ({
             }}
             className="w-full px-5 py-4 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition-all font-semibold text-base shadow-md hover:shadow-lg transform hover:scale-[1.02]"
           >
-            ⚠️ Absceso/Fístula
+            Absceso/Fístula
           </button>
         </div>
 
@@ -207,13 +207,13 @@ const TratamientoMenu = ({
             onClick={() => onSelect(null)}
             className="flex-1 px-4 py-2.5 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition-colors text-sm font-semibold border-2 border-red-200"
           >
-            🗑️ Limpiar
+            Limpiar
           </button>
           <button
             onClick={onClose}
             className="flex-1 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-sm font-semibold border-2 border-gray-200"
           >
-            ✕ Cancelar
+            Cancelar
           </button>
         </div>
       </div>

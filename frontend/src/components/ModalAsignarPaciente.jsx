@@ -190,16 +190,16 @@ const ModalAsignarPaciente = ({ isOpen, onClose, onSeleccionar, soloCrear = fals
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      <div className="bg-surface border border-line rounded-lg shadow-sm max-w-4xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-slate-800 sticky top-0 bg-slate-900 z-10">
-          <h2 className="text-2xl font-bold text-white">
-            {soloCrear ? 'Crear Nuevo Paciente' : 'Asignar Paciente al Turno'}
+        <div className="flex items-center justify-between p-6 border-b border-line sticky top-0 bg-surface z-10">
+          <h2 className="text-2xl font-semibold text-ink">
+            {soloCrear ? 'Crear Nuevo paciente' : 'Asignar Paciente al Turno'}
           </h2>
           <button
             onClick={handleClose}
-            className="text-slate-400 hover:text-white transition-colors"
+            className="text-ink-3 hover:text-ink transition-colors"
           >
             <X className="w-6 h-6" />
           </button>
@@ -207,26 +207,26 @@ const ModalAsignarPaciente = ({ isOpen, onClose, onSeleccionar, soloCrear = fals
 
         {/* Tabs */}
         {!soloCrear && (
-          <div className="flex border-b border-slate-800 bg-slate-950/40">
+          <div className="flex border-b border-line bg-subtle">
             <button
               onClick={() => setModo('buscar')}
               className={`flex-1 py-3 px-6 font-semibold transition-colors flex items-center justify-center gap-2 ${modo === 'buscar'
-                ? 'border-b-2 border-emerald-500 text-emerald-400 bg-slate-900/30'
-                : 'text-slate-400 hover:text-white'
+                ? 'border-b-2 border-success-line text-success-ink bg-surface'
+                : 'text-ink-3 hover:text-ink'
                 }`}
             >
               <Search className="w-5 h-5" />
-              Buscar Paciente
+              Buscar paciente
             </button>
             <button
               onClick={() => setModo('crear')}
               className={`flex-1 py-3 px-6 font-semibold transition-colors flex items-center justify-center gap-2 ${modo === 'crear'
-                ? 'border-b-2 border-emerald-500 text-emerald-400 bg-slate-900/30'
-                : 'text-slate-400 hover:text-white'
+                ? 'border-b-2 border-success-line text-success-ink bg-surface'
+                : 'text-ink-3 hover:text-ink'
                 }`}
             >
               <UserPlus className="w-5 h-5" />
-              Crear Nuevo Paciente
+              Crear nuevo paciente
             </button>
           </div>
         )}
@@ -244,38 +244,38 @@ const ModalAsignarPaciente = ({ isOpen, onClose, onSeleccionar, soloCrear = fals
             <>
               {/* Búsqueda en tiempo real */}
               <div className="mb-6">
-                <p className="text-sm text-slate-400 mb-3">
+                <p className="text-sm text-ink-3 mb-3">
                   Buscá entre tus pacientes vinculados por nombre o DNI.
                 </p>
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-3" />
                   <input
                     type="text"
                     placeholder="Empezá a escribir nombre o DNI..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     autoFocus
-                    className="w-full pl-10 pr-4 py-3 border rounded-lg bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:ring-1 focus:ring-emerald-500 focus:border-transparent text-base"
+                    className="w-full pl-10 pr-4 py-3 border rounded-lg bg-canvas border-line text-ink placeholder-ink-4 focus:ring-1 focus:ring-success-line focus:border-transparent text-base"
                   />
                 </div>
               </div>
 
               {loading ? (
                 <div className="text-center py-8">
-                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500 mx-auto"></div>
-                  <p className="mt-4 text-slate-400">Cargando pacientes...</p>
+                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-success-line mx-auto"></div>
+                  <p className="mt-4 text-ink-3">Cargando pacientes...</p>
                 </div>
               ) : !searchTerm.trim() ? (
                 <div className="text-center py-8">
-                  <Search className="w-16 h-16 text-slate-700 mx-auto mb-4" />
-                  <p className="text-slate-400">Empezá a escribir para buscar</p>
+                  <Search className="w-16 h-16 text-ink-2 mx-auto mb-4" />
+                  <p className="text-ink-3">Empezá a escribir para buscar</p>
                 </div>
               ) : pacientesFiltrados.length === 0 ? (
                 <div className="text-center py-8">
-                  <User className="w-16 h-16 text-slate-600 mx-auto mb-4" />
-                  <p className="text-slate-300 font-medium">No se encontró el paciente en tu lista</p>
-                  <p className="text-sm text-slate-500 mt-2">
-                    Si es un paciente nuevo, podés crearlo desde la pestaña &quot;Crear Nuevo Paciente&quot;.
+                  <User className="w-16 h-16 text-ink-3 mx-auto mb-4" />
+                  <p className="text-ink-2 font-medium">No se encontró el paciente en tu lista</p>
+                  <p className="text-sm text-ink-3 mt-2">
+                    Si es un paciente nuevo, podés crearlo desde la pestaña &quot;Crear Nuevo paciente&quot;.
                   </p>
                   <Button
                     variant="secondary"
@@ -283,7 +283,7 @@ const ModalAsignarPaciente = ({ isOpen, onClose, onSeleccionar, soloCrear = fals
                     onClick={() => { setModo('crear'); setSearchTerm(''); }}
                   >
                     <UserPlus className="w-4 h-4 mr-2" />
-                    Crear Nuevo Paciente
+                    Crear nuevo paciente
                   </Button>
                 </div>
               ) : (
@@ -291,7 +291,7 @@ const ModalAsignarPaciente = ({ isOpen, onClose, onSeleccionar, soloCrear = fals
                   {pacientesFiltrados.map((paciente) => (
                     <Card
                       key={paciente.id}
-                      className="cursor-pointer hover:shadow-md transition-shadow border-slate-800 bg-slate-950/40 hover:bg-slate-900/60"
+                      className="cursor-pointer hover:shadow-sm transition-shadow border-line bg-subtle hover:bg-surface"
                       onClick={() => {
                         onSeleccionar(paciente);
                         handleClose();
@@ -300,12 +300,12 @@ const ModalAsignarPaciente = ({ isOpen, onClose, onSeleccionar, soloCrear = fals
                       <CardContent className="p-4">
                         <div className="flex items-center justify-between">
                           <div>
-                            <h3 className="font-semibold text-lg text-white">
+                            <h3 className="font-semibold text-lg text-ink">
                               {paciente.nombre_completo}
                             </h3>
-                            <div className="flex items-center gap-4 text-sm text-slate-400 mt-1">
+                            <div className="flex items-center gap-4 text-sm text-ink-3 mt-1">
                               {paciente.dni && <span>DNI: {paciente.dni}</span>}
-                              {paciente.telefono && <span>📱 {paciente.telefono}</span>}
+                              {paciente.telefono && <span>{paciente.telefono}</span>}
                             </div>
                           </div>
                           <Button variant="outline" size="sm">
@@ -322,28 +322,28 @@ const ModalAsignarPaciente = ({ isOpen, onClose, onSeleccionar, soloCrear = fals
             <>
               {/* Paciente existente detectado */}
               {pacienteExistente && (
-                <div className="mb-6 border border-amber-300 bg-amber-50 dark:border-amber-500/30 dark:bg-amber-500/10 rounded-xl p-5 text-amber-900 dark:text-amber-200">
+                <div className="mb-6 border border-warning-line bg-warning-soft rounded-lg p-5 text-warning-ink">
                   <div className="flex items-start gap-3 mb-3">
-                    <AlertCircle className="w-6 h-6 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                    <AlertCircle className="w-6 h-6 text-warning-ink shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="font-bold text-amber-800 dark:text-amber-300 text-lg">
+                      <h3 className="font-semibold text-warning-ink text-lg">
                         Ya tenés un paciente con este DNI
                       </h3>
-                      <p className="text-sm text-amber-700 dark:text-amber-400/90 mt-1">
+                      <p className="text-sm text-warning-ink mt-1">
                         Está en tu lista de pacientes. Podés usar esa ficha.
                       </p>
                     </div>
                   </div>
-                  <div className="bg-white border border-slate-200 dark:bg-slate-950 dark:border-slate-800 rounded-lg p-4 mb-4 text-slate-900 dark:text-white">
+                  <div className="bg-surface border border-line rounded-lg p-4 mb-4 text-ink">
                     <div className="flex items-center gap-3">
-                      <div className="bg-emerald-500/10 border border-emerald-500/25 p-2 rounded-full">
-                        <User className="w-5 h-5 text-emerald-400" />
+                      <div className="bg-success-soft border border-success-line p-2 rounded-full">
+                        <User className="w-5 h-5 text-success-ink" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-slate-900 dark:text-white text-lg">
+                        <h4 className="font-semibold text-ink text-lg">
                           {pacienteExistente.nombre_completo}
                         </h4>
-                        <div className="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        <div className="flex items-center gap-4 text-sm text-ink-3 mt-1">
                           <span>DNI: {pacienteExistente.dni}</span>
                           {pacienteExistente.telefono && <span>Tel: {pacienteExistente.telefono}</span>}
                           {pacienteExistente.obra_social_detalle && (
@@ -404,7 +404,7 @@ const ModalAsignarPaciente = ({ isOpen, onClose, onSeleccionar, soloCrear = fals
 
                   <div className="grid grid-cols-2 gap-4">
                     <Input
-                      label="Fecha de Nacimiento"
+                      label="Fecha de nacimiento"
                       type="date"
                       name="fecha_nacimiento"
                       value={nuevoPaciente.fecha_nacimiento}
@@ -420,14 +420,14 @@ const ModalAsignarPaciente = ({ isOpen, onClose, onSeleccionar, soloCrear = fals
                   </div>
 
                   <div>
-                    <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">
-                      Obra Social
+                    <label className="block text-sm font-semibold text-ink mb-1">
+                      Obra social
                     </label>
                     <select
                       name="obra_social"
                       value={nuevoPaciente.obra_social}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border rounded-lg bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition duration-200 text-sm"
+                      className="w-full px-4 py-2 border rounded-lg bg-canvas border-line text-ink placeholder-ink-4 focus:ring-1 focus:ring-accent focus:border-accent transition duration-200 text-sm"
                     >
                       <option value="">Sin obra social</option>
                       {obrasSociales.map(os => (
@@ -442,7 +442,7 @@ const ModalAsignarPaciente = ({ isOpen, onClose, onSeleccionar, soloCrear = fals
                   {nuevoPaciente.obra_social === 'otra' && (
                     <div>
                       <Input
-                        label="Especificar Obra Social"
+                        label="Especificar obra social"
                         name="obra_social_otra"
                         value={nuevoPaciente.obra_social_otra}
                         onChange={handleInputChange}
@@ -469,7 +469,7 @@ const ModalAsignarPaciente = ({ isOpen, onClose, onSeleccionar, soloCrear = fals
                   </div>
 
                   <div>
-                    <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">
+                    <label className="block text-sm font-semibold text-ink mb-1">
                       Alergias
                     </label>
                     <textarea
@@ -478,13 +478,13 @@ const ModalAsignarPaciente = ({ isOpen, onClose, onSeleccionar, soloCrear = fals
                       onChange={handleInputChange}
                       placeholder="Alergias conocidas..."
                       rows={2}
-                      className="w-full px-4 py-2 border rounded-lg bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition duration-200 text-sm resize-none"
+                      className="w-full px-4 py-2 border rounded-lg bg-canvas border-line text-ink placeholder-ink-4 focus:ring-1 focus:ring-accent focus:border-accent transition duration-200 text-sm resize-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-bold text-black dark:text-slate-200 mb-1">
-                      Antecedentes Médicos
+                    <label className="block text-sm font-semibold text-ink mb-1">
+                      Antecedentes médicos
                     </label>
                     <textarea
                       name="antecedentes_medicos"
@@ -492,11 +492,11 @@ const ModalAsignarPaciente = ({ isOpen, onClose, onSeleccionar, soloCrear = fals
                       onChange={handleInputChange}
                       placeholder="Antecedentes médicos relevantes..."
                       rows={2}
-                      className="w-full px-4 py-2 border rounded-lg bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition duration-200 text-sm resize-none"
+                      className="w-full px-4 py-2 border rounded-lg bg-canvas border-line text-ink placeholder-ink-4 focus:ring-1 focus:ring-accent focus:border-accent transition duration-200 text-sm resize-none"
                     />
                   </div>
 
-                  <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
+                  <div className="flex justify-end gap-3 pt-4 border-t border-line">
                     <Button
                       type="button"
                       variant="outline"
@@ -520,7 +520,7 @@ const ModalAsignarPaciente = ({ isOpen, onClose, onSeleccionar, soloCrear = fals
                 <div className="mt-4 text-center">
                   <button
                     onClick={() => setPacienteExistente(null)}
-                    className="text-sm text-slate-400 hover:text-white underline"
+                    className="text-sm text-ink-3 hover:text-ink underline"
                   >
                     Volver al formulario
                   </button>

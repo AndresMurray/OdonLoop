@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { CalendarDays } from 'lucide-react';
 import { getToday } from '../utils/dateUtils';
 
 const TurnoCalendar = ({
@@ -8,9 +9,11 @@ const TurnoCalendar = ({
     highlightColor = 'blue',
     label = 'turnos',
     totalLabel = 'Total de turnos',
-    showTotal = true
+    showTotal = true,
+    inline = false
 }) => {
-    const [isOpen, setIsOpen] = useState(false);
+    const [abierto, setIsOpen] = useState(false);
+    const isOpen = inline || abierto;
     const [mesActual, setMesActual] = useState(() => {
         if (fechaSeleccionada) {
             const [y, m] = fechaSeleccionada.split('-');
@@ -21,24 +24,24 @@ const TurnoCalendar = ({
 
     const colorConfig = {
         blue: {
-            bg: 'bg-blue-500',
-            bgLight: 'bg-blue-50',
-            bgHover: 'hover:bg-blue-100',
-            text: 'text-blue-700',
-            badge: 'bg-blue-600 text-white',
-            ring: 'ring-blue-400',
-            totalBg: 'bg-blue-600',
-            dot: 'bg-blue-500'
+            bg: 'bg-accent',
+            bgLight: 'bg-accent-soft',
+            bgHover: 'hover:bg-accent-soft',
+            text: 'text-accent-ink',
+            badge: 'bg-accent text-white',
+            ring: 'ring-accent',
+            totalBg: 'bg-accent',
+            dot: 'bg-accent'
         },
         green: {
-            bg: 'bg-green-500',
-            bgLight: 'bg-green-50',
-            bgHover: 'hover:bg-green-100',
-            text: 'text-green-700',
-            badge: 'bg-green-600 text-white',
-            ring: 'ring-green-400',
-            totalBg: 'bg-green-600',
-            dot: 'bg-green-500'
+            bg: 'bg-success',
+            bgLight: 'bg-success-soft',
+            bgHover: 'hover:bg-success-soft',
+            text: 'text-success-ink',
+            badge: 'bg-success text-white',
+            ring: 'ring-success-line',
+            totalBg: 'bg-success',
+            dot: 'bg-success'
         }
     };
 
@@ -115,19 +118,22 @@ const TurnoCalendar = ({
 
     const hoyStr = getToday();
 
-    const nombreMes = mesActual.toLocaleDateString('es-AR', { month: 'long', year: 'numeric' });
+    const nombreMes = (() => {
+        const t = mesActual.toLocaleDateString('es-AR', { month: 'long', year: 'numeric' }).replace(' de ', ' ');
+        return t.charAt(0).toUpperCase() + t.slice(1);
+    })();
 
     const diasSemana = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 
     return (
-        <div className="mb-4">
+        <div className={inline ? '' : 'mb-4'}>
             {/* Botón toggle + total */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-3">
+            {!inline && (<div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-3">
                 <button
                     onClick={() => setIsOpen(!isOpen)}
-                    className="flex items-center gap-2 px-4 py-2 bg-white rounded-lg shadow-sm border border-gray-200 hover:bg-gray-50 transition-colors text-sm font-medium text-gray-700"
+                    className="flex items-center gap-2 px-4 py-2 bg-surface rounded-lg shadow-sm border border-line hover:bg-hover transition-colors text-sm font-medium text-ink-2"
                 >
-                    <span>📅</span>
+                    <CalendarDays className="w-4 h-4" aria-hidden="true" />
                     <span>{isOpen ? 'Cerrar Calendario' : 'Ver Calendario'}</span>
                     <svg
                         className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
@@ -140,28 +146,30 @@ const TurnoCalendar = ({
                 {showTotal && totalTurnos > 0 && totalLabel && (
                     <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-white text-sm font-medium ${colors.totalBg}`}>
                         <span>{totalLabel}:</span>
-                        <span className="bg-white/20 px-2 py-0.5 rounded-full font-bold">{totalTurnos}</span>
+                        <span className="bg-subtle px-2 py-0.5 rounded-full font-semibold">{totalTurnos}</span>
                     </div>
                 )}
-            </div>
+            </div>)}
 
             {/* Calendario */}
             {isOpen && (
-                <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-4 animate-fadeIn max-w-sm">
+                <div className={inline ? '' : 'bg-surface rounded-lg shadow-sm border border-line p-4 animate-fadeIn max-w-sm'}>
                     {/* Header del mes */}
                     <div className="flex items-center justify-between mb-4">
                         <button
                             onClick={mesAnterior}
-                            className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors text-gray-600"
+                            aria-label="Mes anterior"
+                            className="p-1.5 rounded-lg hover:bg-hover transition-colors text-ink-3"
                         >
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                             </svg>
                         </button>
-                        <h3 className="text-base font-semibold text-gray-800 capitalize">{nombreMes}</h3>
+                        <h3 className="text-sm font-semibold text-ink">{nombreMes}</h3>
                         <button
                             onClick={mesSiguiente}
-                            className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors text-gray-600"
+                            aria-label="Mes siguiente"
+                            className="p-1.5 rounded-lg hover:bg-hover transition-colors text-ink-3"
                         >
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -172,7 +180,7 @@ const TurnoCalendar = ({
                     {/* Días de la semana */}
                     <div className="grid grid-cols-7 gap-1 mb-2">
                         {diasSemana.map(dia => (
-                            <div key={dia} className="text-center text-xs font-medium text-gray-500 py-1">
+                            <div key={dia} className="text-center text-xs font-medium text-ink-3 py-1">
                                 {dia}
                             </div>
                         ))}
@@ -188,7 +196,7 @@ const TurnoCalendar = ({
                             if (!dia.isCurrentMonth) {
                                 return (
                                     <div key={idx} className="aspect-square flex items-center justify-center">
-                                        <span className="text-xs text-gray-300">{dia.day}</span>
+                                        <span className="text-xs text-ink-4">{dia.day}</span>
                                     </div>
                                 );
                             }
@@ -198,15 +206,16 @@ const TurnoCalendar = ({
                                     key={idx}
                                     onClick={() => handleSelectDia(dia.date)}
                                     className={`
-                    aspect-square flex flex-col items-center justify-center rounded-lg text-sm relative transition-all
+                    aspect-square flex flex-col items-center justify-center rounded-md text-sm relative transition-colors cursor-pointer
                     ${isSelected
-                                            ? `${colors.bg} text-white shadow-md ring-2 ${colors.ring} ring-offset-1`
+                                            ? `${colors.bg} text-white font-semibold`
                                             : hasTurnos
-                                                ? `${colors.bgLight} ${colors.text} ${colors.bgHover} font-semibold`
+                                                ? `text-ink font-medium hover:bg-hover`
                                                 : isToday
-                                                    ? 'bg-gray-100 text-gray-900 hover:bg-gray-200 font-semibold'
-                                                    : 'text-gray-700 hover:bg-gray-50'
+                                                    ? 'bg-subtle text-ink hover:bg-hover font-semibold'
+                                                    : 'text-ink-2 hover:bg-hover'
                                         }
+                  
                   `}
                                 >
                                     <span className="text-xs leading-none">{dia.day}</span>
@@ -214,7 +223,7 @@ const TurnoCalendar = ({
                                         <span className={`w-1.5 h-1.5 rounded-full ${colors.dot} mt-0.5`}></span>
                                     )}
                                     {hasTurnos && isSelected && (
-                                        <span className="text-[10px] font-bold leading-none mt-0.5 bg-white/30 px-1 rounded">
+                                        <span className="text-[10px] font-medium leading-none mt-0.5 opacity-90">
                                             {dia.turnos}
                                         </span>
                                     )}
@@ -224,13 +233,13 @@ const TurnoCalendar = ({
                     </div>
 
                     {/* Leyenda */}
-                    <div className="flex items-center gap-4 mt-3 pt-3 border-t border-gray-100 text-xs text-gray-500">
+                    <div className="flex items-center gap-4 mt-3 pt-3 border-t border-line text-xs text-ink-3">
                         <div className="flex items-center gap-1.5">
                             <span className={`w-2 h-2 rounded-full ${colors.dot}`}></span>
                             <span>Con {label}</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-gray-300"></span>
+                            <span className="w-2 h-2 rounded-full bg-hover"></span>
                             <span>Sin {label}</span>
                         </div>
                     </div>

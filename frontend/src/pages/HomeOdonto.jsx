@@ -1,18 +1,15 @@
-import { useState, useEffect, useMemo } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/Card';
+import { useState, useEffect } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import Button from '../components/Button';
-import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, Users, HardDrive, Lock, MessageCircle, PartyPopper } from 'lucide-react';
+import EstadoTurno from '../components/EstadoTurno';
+import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, Users, Lock, MessageCircle } from 'lucide-react';
 import { authService } from '../api/authService';
 import { userService } from '../api/userService';
 import { getMisTurnos } from '../api/turnoService';
 import { getMiStorage } from '../api/odontologoService';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import Pagination from '../components/Pagination';
-import TurnoCalendar from '../components/TurnoCalendar';
 import { PlanModal } from '../components';
-import SnakeGame from '../components/SnakeGame';
 import LinkTurnos from '../components/LinkTurnos';
 import { getToday } from '../utils/dateUtils';
 import { linkRecordatorioTurno, nombrePacienteTurno } from '../utils/whatsapp';
@@ -31,28 +28,8 @@ const HomeOdonto = () => {
     return getToday();
   });
 
-  // Estados de paginación
-  const [paginaReservados, setPaginaReservados] = useState(1);
-  const [paginaDisponibles, setPaginaDisponibles] = useState(1);
-  const ITEMS_POR_PAGINA = 3;
-
   // Storage
   const [storageInfo, setStorageInfo] = useState(null);
-
-  // Calcular turnos activos de hoy en adelante
-  const turnosActivosPorDia = useMemo(() => {
-    const mapa = {};
-    const hoy = getToday();
-    turnos.forEach(t => {
-      if (['disponible', 'reservado', 'confirmado'].includes(t.estado)) {
-        const [fechaStr] = t.fecha_hora.split('T');
-        if (fechaStr >= hoy) {
-          mapa[fechaStr] = (mapa[fechaStr] || 0) + 1;
-        }
-      }
-    });
-    return mapa;
-  }, [turnos]);
 
   useEffect(() => {
     if (!userData) {
@@ -96,7 +73,7 @@ const HomeOdonto = () => {
     try {
       const data = await getMiStorage();
       setStorageInfo(data);
-    } catch (err) {
+    } catch {
       // Silencioso - no es crítico
     }
   };
@@ -113,22 +90,16 @@ const HomeOdonto = () => {
     const fecha = new Date(fechaSeleccionada + 'T00:00:00');
     fecha.setDate(fecha.getDate() - 1);
     setFechaSeleccionada(fecha.toISOString().split('T')[0]);
-    setPaginaReservados(1);
-    setPaginaDisponibles(1);
   };
 
   const avanzarDia = () => {
     const fecha = new Date(fechaSeleccionada + 'T00:00:00');
     fecha.setDate(fecha.getDate() + 1);
     setFechaSeleccionada(fecha.toISOString().split('T')[0]);
-    setPaginaReservados(1);
-    setPaginaDisponibles(1);
   };
 
   const irHoy = () => {
     setFechaSeleccionada(getToday());
-    setPaginaReservados(1);
-    setPaginaDisponibles(1);
   };
 
   const formatearFechaLarga = (fechaStr) => {
@@ -147,432 +118,191 @@ const HomeOdonto = () => {
     return `${hh}:${mm} hs`;
   };
 
-  const getTurnosPorFechaYEstado = (estado) => {
-    return turnos.filter(t => {
-      const cumpleEstado = estado === 'reservados'
-        ? (t.estado === 'reservado' || t.estado === 'confirmado')
-        : t.estado === 'disponible';
-
-      if (!cumpleEstado) return false;
-
-      const fechaTurno = t.fecha_hora.split('T')[0];
-      return fechaTurno === fechaSeleccionada;
-    });
-  };
-
-  const getTurnosPaginados = (estado, pagina) => {
-    const turnosFiltrados = getTurnosPorFechaYEstado(estado);
-    const inicio = (pagina - 1) * ITEMS_POR_PAGINA;
-    const fin = inicio + ITEMS_POR_PAGINA;
-    return turnosFiltrados.slice(inicio, fin);
-  };
-
-  const getTotalPaginas = (estado) => {
-    const turnosFiltrados = getTurnosPorFechaYEstado(estado);
-    return Math.ceil(turnosFiltrados.length / ITEMS_POR_PAGINA);
-  };
-
-  const getEstadoColor = (estado) => {
-    const colores = {
-      disponible: 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20',
-      reservado: 'bg-blue-500/10 text-blue-400 border border-blue-500/20',
-      confirmado: 'bg-purple-500/10 text-purple-400 border border-purple-500/20',
-      completado: 'bg-slate-800 text-slate-400 border border-slate-700',
-      cancelado: 'bg-red-500/10 text-red-400 border border-red-500/20'
-    };
-    return colores[estado] || 'bg-slate-800 text-slate-400 border border-slate-700';
-  };
-
   if (!userData) {
     return null;
   }
 
+  const turnosDelDia = turnos
+    .filter(t => ['disponible', 'reservado', 'confirmado', 'completado'].includes(t.estado) && t.fecha_hora.split('T')[0] === fechaSeleccionada)
+    .sort((a, b) => a.fecha_hora.localeCompare(b.fecha_hora));
+  const citados = turnosDelDia.filter(t => t.estado === 'reservado' || t.estado === 'confirmado' || t.estado === 'completado');
+  const libres = turnosDelDia.filter(t => t.estado === 'disponible');
+  const esHoy = fechaSeleccionada === getToday();
+  const tieneTurnos = Boolean(userData?.plan?.tiene_turnos);
+  const usoStorage = storageInfo ? storageInfo.storage_used / storageInfo.storage_limit : 0;
+  const tituloFecha = (() => {
+    const t = formatearFechaLarga(fechaSeleccionada);
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  })();
+
   return (
-    <div className="min-h-screen bg-slate-950 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 flex flex-col relative overflow-hidden text-white">
-      {/* Background decorations / Glowing blobs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none z-0"></div>
-      <div className="absolute bottom-[-10%] left-[15%] w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none z-0"></div>
-      
+    <div className="min-h-screen bg-canvas flex flex-col text-ink">
       <Navbar />
 
-      {/* Header with User Info */}
-      <header className="bg-slate-900/40 border-b border-white/5 backdrop-blur-md sticky top-16 z-40 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex justify-between items-center">
-            <div>
-              <h1 className="text-3xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-400">
-                Panel de Odontólogo
-              </h1>
-              <p className="text-slate-400 mt-1 text-sm font-semibold">
-                ¡Hola, {userData.first_name}!
-              </p>
-            </div>
-          </div>
-        </div>
-      </header>
+      <main className="flex-grow px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <div className="mx-auto max-w-7xl space-y-6">
+          <header>
+            <p className="text-xs font-medium text-ink-3">Inicio</p>
+            <h1 className="mt-1 text-2xl font-semibold text-ink">Hola, {userData.first_name}</h1>
+          </header>
 
-      {/* Main Content */}
-      <main className="flex-grow relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Bienvenida al empezar la prueba gratis */}
           {mostrarBienvenida && (
-            <div className="mb-8 animate-fadeIn rounded-2xl border border-emerald-300 bg-emerald-50 text-slate-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-white p-6">
+            <section className="rounded-lg border border-line bg-surface p-5">
               <div className="flex items-start justify-between gap-4">
-                <h2 className="text-xl font-black flex items-center gap-2">
-                  <PartyPopper className="w-6 h-6 text-emerald-600 dark:text-emerald-300" />
-                  ¡Listo! Tu prueba gratis de 30 días ya empezó
-                </h2>
-                <button onClick={() => setMostrarBienvenida(false)} className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white text-sm cursor-pointer">Cerrar</button>
+                <div>
+                  <h2 className="text-base font-semibold text-ink">Tu prueba gratis de 30 días ya empezó</h2>
+                  <p className="mt-1 text-sm text-ink-3">Tres pasos para empezar a usar OdonLoop en el consultorio:</p>
+                </div>
+                <button type="button" onClick={() => setMostrarBienvenida(false)} className="text-sm text-ink-3 hover:text-ink cursor-pointer">Cerrar</button>
               </div>
-              <ol className="mt-4 grid gap-2 sm:grid-cols-3 text-sm text-slate-700 dark:text-slate-200">
-                <li className="bg-white border border-emerald-100 dark:bg-slate-950/40 dark:border-transparent rounded-xl p-3"><strong>1.</strong> Cargá tus pacientes en <strong>Mis Pacientes</strong>.</li>
-                <li className="bg-white border border-emerald-100 dark:bg-slate-950/40 dark:border-transparent rounded-xl p-3"><strong>2.</strong> Creá tus turnos en <strong>Gestión de Turnos</strong>.</li>
-                <li className="bg-white border border-emerald-100 dark:bg-slate-950/40 dark:border-transparent rounded-xl p-3"><strong>3.</strong> Recordale el turno a cada paciente por <strong>WhatsApp</strong> con un click.</li>
+              <ol className="mt-4 grid gap-3 text-sm text-ink-2 sm:grid-cols-3">
+                <li className="rounded-md border border-line px-3 py-2.5"><span className="font-medium text-ink">1. Pacientes.</span> Cargalos en <Link to="/mis-pacientes" className="text-accent-ink hover:underline">Pacientes</Link>.</li>
+                <li className="rounded-md border border-line px-3 py-2.5"><span className="font-medium text-ink">2. Horarios.</span> Generalos en la <Link to="/gestion-turnos" className="text-accent-ink hover:underline">Agenda</Link>.</li>
+                <li className="rounded-md border border-line px-3 py-2.5"><span className="font-medium text-ink">3. Recordatorios.</span> Mandalos por WhatsApp con un click.</li>
               </ol>
               <a
                 href={linkWhatsAppVentas(`Hola! Empecé la prueba de OdonLoop (${userData?.email}) y tengo una consulta para empezar.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('contact', { origen: 'bienvenida' })}
-                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-emerald-700 hover:text-emerald-800 dark:text-emerald-300 dark:hover:text-emerald-200"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent-ink hover:underline"
               >
-                <MessageCircle className="w-4 h-4" />
-                ¿Tenés dudas para empezar? Escribinos por WhatsApp
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                ¿Dudas para empezar? Escribinos por WhatsApp
               </a>
-            </div>
+            </section>
           )}
 
-          <div className="mb-8">
-            <LinkTurnos userData={userData} />
-          </div>
-
-          {/* Botón destacado de Gestión de Turnos */}
-          <div className="mb-8 animate-fadeIn">
-            <Card className="bg-gradient-to-r from-blue-900/80 to-indigo-950/80 border border-blue-500/30">
-              <CardContent className="p-6 sm:p-8">
-                <div className="flex flex-col md:flex-row items-center justify-between text-white gap-4">
-                  <div className="text-center md:text-left">
-                    <div className="flex items-center justify-center md:justify-start gap-2 mb-2">
-                      <h2 className="text-xl sm:text-2xl font-bold">Gestión de Turnos</h2>
-                      {!userData?.plan?.tiene_turnos && (
-                        <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                          <Lock className="w-3 h-3" />
-                          Plan Medio / Premium
-                        </span>
-                      )}
+          <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+            {/* Turnos del día */}
+            <section className="min-w-0 flex-1 rounded-lg border border-line bg-surface">
+              {tieneTurnos ? (
+                <>
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
+                    <div>
+                      <h2 className="text-base font-semibold text-ink">{esHoy ? 'Turnos de hoy' : tituloFecha}</h2>
+                      <p className="text-xs text-ink-3">
+                        {esHoy && <>{tituloFecha} · </>}{citados.length} {citados.length === 1 ? 'paciente citado' : 'pacientes citados'} · {libres.length} {libres.length === 1 ? 'horario libre' : 'horarios libres'}
+                      </p>
                     </div>
-                    <p className="text-blue-200 text-sm sm:text-base">
-                      {userData?.plan?.tiene_turnos 
-                        ? 'Administra, crea y visualiza todos tus turnos de manera eficiente'
-                        : 'Agenda de turnos y recordatorios automáticos por email. Disponible en Plan Medio y Premium.'}
-                    </p>
+                    <div className="flex items-center gap-2">
+                      <div className="inline-flex h-8 overflow-hidden rounded-md border border-line-strong bg-surface">
+                        <button type="button" onClick={retrocederDia} aria-label="Día anterior" className="px-2 text-ink-2 hover:bg-hover cursor-pointer"><ChevronLeft className="w-4 h-4" /></button>
+                        <button type="button" onClick={irHoy} disabled={esHoy} className="border-x border-line-strong px-2.5 text-xs font-medium text-ink hover:bg-hover disabled:text-ink-3 disabled:hover:bg-transparent cursor-pointer disabled:cursor-default">Hoy</button>
+                        <button type="button" onClick={avanzarDia} aria-label="Día siguiente" className="px-2 text-ink-2 hover:bg-hover cursor-pointer"><ChevronRight className="w-4 h-4" /></button>
+                      </div>
+                      <Link to="/gestion-turnos" className="inline-flex h-8 items-center rounded-md px-2.5 text-sm font-medium text-accent-ink hover:bg-accent-soft">
+                        Ir a la agenda
+                      </Link>
+                    </div>
                   </div>
-                  <Button
-                    variant="primary"
-                    className="px-6 sm:px-8 py-2.5 sm:py-3 text-sm font-bold whitespace-nowrap w-full md:w-auto flex items-center justify-center gap-2"
-                    onClick={() => {
-                      if (userData?.plan?.tiene_turnos) {
-                        navigate('/gestion-turnos');
-                      } else {
-                        setPlanesModalOpen(true);
-                      }
-                    }}
-                  >
-                    {userData?.plan?.tiene_turnos ? (
-                      <>
-                        <CalendarIcon className="w-4 h-4" />
-                        Ir a Gestión
-                      </>
-                    ) : (
-                      <>
-                        <Lock className="w-4 h-4" />
-                        Ver Planes
-                      </>
-                    )}
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
 
-          {/* Botón destacado de Mis Pacientes */}
-          <div className="mb-8">
-            <Card className="bg-gradient-to-r from-emerald-950/80 to-teal-950/80 border border-emerald-500/30">
-              <CardContent className="p-6 sm:p-8">
-                <div className="flex flex-col md:flex-row items-center justify-between text-white gap-4">
-                  <div className="text-center md:text-left">
-                    <h2 className="text-xl sm:text-2xl font-bold mb-2">Mis Pacientes</h2>
-                    <p className="text-emerald-200 text-sm sm:text-base">
-                      Accede al seguimiento de tus pacientes y su historial clínico
-                    </p>
+                  {loading && !turnos.length ? (
+                    <p className="px-4 py-12 text-center text-sm text-ink-3">Cargando turnos…</p>
+                  ) : turnosDelDia.length === 0 ? (
+                    <div className="px-6 py-12 text-center">
+                      <p className="text-sm font-medium text-ink">No hay turnos para este día.</p>
+                      <p className="mt-1 text-sm text-ink-3">
+                        Generá horarios libres desde la <Link to="/gestion-turnos" className="text-accent-ink hover:underline">Agenda</Link>.
+                      </p>
+                    </div>
+                  ) : (
+                    <ul className="divide-y divide-line">
+                      {turnosDelDia.map(turno => {
+                        const libre = turno.estado === 'disponible';
+                        return (
+                          <li key={turno.id} className="flex items-center gap-4 px-4 py-3">
+                            <span className={`w-12 shrink-0 font-mono text-[13px] ${libre ? 'text-ink-3' : 'text-ink'}`}>{formatearFecha(turno.fecha_hora).replace(' hs', '')}</span>
+                            <div className="min-w-0 flex-1">
+                              {libre ? (
+                                <p className="text-sm text-ink-3">Horario libre{!turno.visible && ' · oculto en el link'}</p>
+                              ) : (
+                                <>
+                                  <p className="truncate text-sm font-medium text-ink">{nombrePacienteTurno(turno) || 'Paciente sin nombre'}</p>
+                                  <p className="truncate text-xs text-ink-3">{[turno.motivo, `${turno.duracion_minutos} min`].filter(Boolean).join(' · ')}</p>
+                                </>
+                              )}
+                            </div>
+                            <EstadoTurno estado={turno.estado} />
+                            {!libre && turno.estado !== 'completado' && (
+                              <a
+                                href={linkRecordatorioTurno(turno, userData)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => trackEvent('recordatorio_whatsapp')}
+                                title="Enviar recordatorio por WhatsApp"
+                                className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-md border border-line-strong px-2.5 text-xs font-medium text-ink hover:bg-hover"
+                              >
+                                <MessageCircle className="w-3.5 h-3.5 text-success-ink" aria-hidden="true" />
+                                Recordar
+                              </a>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </>
+              ) : (
+                <div className="px-6 py-10">
+                  <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
+                    <Lock className="w-4 h-4 text-ink-3" aria-hidden="true" />
+                    La agenda de turnos está en el Plan Medio y Premium
+                  </h2>
+                  <p className="mt-2 max-w-xl text-sm text-ink-3">
+                    Con la agenda tus pacientes sacan turno online y reciben recordatorios automáticos por email 24 horas antes.
+                  </p>
+                  <Button className="mt-4" onClick={() => setPlanesModalOpen(true)}>Ver planes</Button>
+                </div>
+              )}
+            </section>
+
+            {/* Columna lateral */}
+            <aside className="flex w-full flex-col gap-6 xl:w-80 xl:shrink-0">
+              <nav aria-label="Accesos" className="rounded-lg border border-line bg-surface">
+                <Link to="/mis-pacientes" className="flex items-center gap-3 border-b border-line px-4 py-3 hover:bg-subtle">
+                  <Users className="w-4 h-4 text-ink-3" aria-hidden="true" />
+                  <span className="flex-1">
+                    <span className="block text-sm font-medium text-ink">Pacientes</span>
+                    <span className="block text-xs text-ink-3">Fichas, seguimientos y odontogramas</span>
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-ink-4" aria-hidden="true" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => (tieneTurnos ? navigate('/gestion-turnos') : setPlanesModalOpen(true))}
+                  className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-subtle cursor-pointer"
+                >
+                  <CalendarIcon className="w-4 h-4 text-ink-3" aria-hidden="true" />
+                  <span className="flex-1">
+                    <span className="block text-sm font-medium text-ink">Agenda</span>
+                    <span className="block text-xs text-ink-3">{tieneTurnos ? 'Turnos, horarios libres y recordatorios' : 'Disponible en Plan Medio y Premium'}</span>
+                  </span>
+                  {tieneTurnos ? <ChevronRight className="w-4 h-4 text-ink-4" aria-hidden="true" /> : <Lock className="w-4 h-4 text-ink-4" aria-hidden="true" />}
+                </button>
+              </nav>
+
+              <LinkTurnos userData={userData} compacto />
+
+              {storageInfo && (
+                <section className="rounded-lg border border-line bg-surface p-4">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h2 className="text-sm font-semibold text-ink">Almacenamiento</h2>
+                    <span className="text-xs text-ink-3 tabular">{Math.round(usoStorage * 100)}%</span>
                   </div>
-                  <Button
-                    variant="primary"
-                    className="bg-emerald-600 hover:bg-emerald-500 text-white border-none px-6 sm:px-8 py-2.5 sm:py-3 text-sm font-bold whitespace-nowrap w-full md:w-auto flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/10"
-                    onClick={() => navigate('/mis-pacientes')}
-                  >
-                    <Users className="w-4 h-4" />
-                    Ver Pacientes
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Barra de almacenamiento */}
-          {storageInfo && (
-            <div className="mb-8">
-              <Card className="p-6 bg-slate-900/60 backdrop-blur-xl border border-slate-800">
-                <div className="flex items-center gap-3 mb-3">
-                  <HardDrive className="w-5 h-5 text-blue-400" />
-                  <h3 className="text-base font-bold text-white">Almacenamiento</h3>
-                </div>
-                <div className="w-full bg-slate-950/80 rounded-full h-4 overflow-hidden border border-slate-800">
-                  <div
-                    className={`h-4 rounded-full transition-all duration-500 ${
-                      (storageInfo.storage_used / storageInfo.storage_limit) > 0.9
-                        ? 'bg-red-500'
-                        : (storageInfo.storage_used / storageInfo.storage_limit) > 0.7
-                          ? 'bg-yellow-500'
-                          : 'bg-blue-500'
-                    }`}
-                    style={{ width: `${Math.min(100, (storageInfo.storage_used / storageInfo.storage_limit) * 100)}%` }}
-                  />
-                </div>
-                <div className="flex justify-between mt-2 text-xs text-slate-400">
-                  <span>{formatBytes(storageInfo.storage_used)} usado</span>
-                  <span>{formatBytes(storageInfo.storage_available)} disponible de {formatBytes(storageInfo.storage_limit)}</span>
-                </div>
-              </Card>
-            </div>
-          )}
-
-          {/* Selector de Fecha / Calendario condicionado */}
-          {userData?.plan?.tiene_turnos ? (
-            <>
-              <div className="mb-6">
-                <Card className="p-6 sm:p-8">
-                  <div className="mb-4">
-                    <h3 className="text-xl font-bold text-white mb-4">
-                      Seleccionar Fecha
-                    </h3>
-
-                    {/* Calendario */}
-                    <TurnoCalendar
-                      turnosPorDia={turnosActivosPorDia}
-                      fechaSeleccionada={fechaSeleccionada}
-                      onSelectFecha={(fecha) => {
-                        setFechaSeleccionada(fecha);
-                        setPaginaReservados(1);
-                        setPaginaDisponibles(1);
-                      }}
-                      highlightColor="blue"
-                      label="turnos activos"
-                      showTotal={false}
+                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-hover" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(usoStorage * 100)} aria-label="Espacio usado">
+                    <div
+                      className={`h-full rounded-full ${usoStorage > 0.9 ? 'bg-danger' : usoStorage > 0.7 ? 'bg-warning' : 'bg-accent'}`}
+                      style={{ width: `${Math.min(100, usoStorage * 100)}%` }}
                     />
                   </div>
-
-                  <div className="flex justify-between items-center mt-6">
-                    <div className="flex gap-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={retrocederDia}
-                        className="flex items-center"
-                      >
-                        <ChevronLeft className="w-4 h-4 mr-1" />
-                        Día anterior
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={irHoy}
-                      >
-                        Hoy
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={avanzarDia}
-                        className="flex items-center"
-                      >
-                        Día siguiente
-                        <ChevronRight className="w-4 h-4 ml-1" />
-                      </Button>
-                    </div>
-                    <span className="text-sm font-semibold text-slate-350 bg-slate-950/80 border border-slate-800 px-3 py-1 rounded-md">
-                      {formatearFechaLarga(fechaSeleccionada)}
-                    </span>
-                  </div>
-                </Card>
-              </div>
-
-              {/* Listados de Turnos */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-                {/* Reservados y Confirmados */}
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-lg font-bold text-white flex items-center justify-between">
-                      <span>Turnos Agendados</span>
-                      <span className="text-xs bg-blue-500/10 text-blue-400 border border-blue-500/25 px-2 py-0.5 rounded-full font-bold">
-                        {getTurnosPorFechaYEstado('reservados').length}
-                      </span>
-                    </CardTitle>
-                    <CardDescription>Pacientes citados para esta fecha</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    {getTurnosPorFechaYEstado('reservados').length === 0 ? (
-                      <div className="text-center py-8 text-slate-500">
-                        No hay turnos agendados para este día.
-                      </div>
-                    ) : (
-                      <>
-                        <div className="space-y-4">
-                          {getTurnosPaginados('reservados', paginaReservados).map((turno) => (
-                            <div
-                              key={turno.id}
-                              className="border border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-950/40 dark:hover:border-slate-700 rounded-lg p-4 transition-colors"
-                            >
-                              <div className="flex justify-between items-start gap-3">
-                                <div>
-                                  <h4 className="font-bold text-white">
-                                    {nombrePacienteTurno(turno) || 'Paciente no registrado'}
-                                  </h4>
-                                  <p className="text-sm text-slate-400 mt-1">
-                                    🕒 {formatearFecha(turno.fecha_hora)}
-                                  </p>
-                                  <p className="text-xs text-slate-500">
-                                    Duración: {turno.duracion_minutos} min
-                                  </p>
-                                  {turno.motivo && (
-                                    <p className="text-xs text-slate-350 mt-2 bg-slate-900 border border-slate-800 p-2 rounded italic">
-                                      "{turno.motivo}"
-                                    </p>
-                                  )}
-                                </div>
-                                <div className="flex flex-col items-end gap-2">
-                                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${getEstadoColor(turno.estado)}`}>
-                                    {turno.estado}
-                                  </span>
-                                  <a
-                                    href={linkRecordatorioTurno(turno, userData)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => trackEvent('recordatorio_whatsapp')}
-                                    title="Enviar recordatorio por WhatsApp"
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-slate-50 transition-colors"
-                                  >
-                                    <MessageCircle className="w-3.5 h-3.5" />
-                                    Recordar
-                                  </a>
-                                </div>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-
-                        {getTotalPaginas('reservados') > 1 && (
-                          <Pagination
-                            currentPage={paginaReservados}
-                            totalPages={getTotalPaginas('reservados')}
-                            onPageChange={setPaginaReservados}
-                            itemsPerPage={ITEMS_POR_PAGINA}
-                            totalItems={getTurnosPorFechaYEstado('reservados').length}
-                          />
-                        )}
-                      </>
-                    )}
-                  </CardContent>
-                </Card>
-
-                {/* Disponibles */}
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-lg font-bold text-white flex items-center justify-between">
-                      <span>Turnos Disponibles</span>
-                      <span className="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 px-2 py-0.5 rounded-full font-bold">
-                        {getTurnosPorFechaYEstado('disponibles').length}
-                      </span>
-                    </CardTitle>
-                    <CardDescription>Horarios libres para reserva online</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    {getTurnosPorFechaYEstado('disponibles').length === 0 ? (
-                      <div className="text-center py-8 text-slate-500">
-                        No hay horarios disponibles creados para este día.
-                      </div>
-                    ) : (
-                      <>
-                        <div className="space-y-4">
-                          {getTurnosPaginados('disponibles', paginaDisponibles).map((turno) => (
-                            <div
-                              key={turno.id}
-                              className="border border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-950/40 dark:hover:border-slate-700 rounded-lg p-4 transition-colors"
-                            >
-                              <div className="flex justify-between items-center">
-                                <div>
-                                  <p className="font-bold text-white">
-                                    🕒 {formatearFecha(turno.fecha_hora)}
-                                  </p>
-                                  <div className="flex gap-2 items-center mt-1">
-                                    {!turno.visible && (
-                                      <span className="text-[10px] bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 px-2 py-0.5 rounded-full font-bold">
-                                        🚫 Oculto
-                                      </span>
-                                    )}
-                                  </div>
-                                  <p className="text-xs text-slate-500 mt-1">
-                                    Duración: {turno.duracion_minutos} min
-                                  </p>
-                                </div>
-                                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${getEstadoColor(turno.estado)}`}>
-                                  {turno.estado}
-                                </span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-
-                        {getTotalPaginas('disponibles') > 1 && (
-                          <Pagination
-                            currentPage={paginaDisponibles}
-                            totalPages={getTotalPaginas('disponibles')}
-                            onPageChange={setPaginaDisponibles}
-                            itemsPerPage={ITEMS_POR_PAGINA}
-                            totalItems={getTurnosPorFechaYEstado('disponibles').length}
-                          />
-                        )}
-                      </>
-                    )}
-                  </CardContent>
-                </Card>
-              </div>
-            </>
-          ) : (
-            <div className="mt-8 bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-white relative overflow-hidden shadow-2xl">
-              {/* Decorative glows */}
-              <div className="absolute -top-20 -left-20 w-40 h-40 bg-blue-500/10 rounded-full blur-2xl"></div>
-              <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-purple-500/10 rounded-full blur-2xl"></div>
-              
-              <h3 className="text-2xl font-bold mb-3 flex items-center justify-center gap-2">
-                <Lock className="w-6 h-6 text-amber-400" />
-                Automatizá tu agenda con el Plan Medio
-              </h3>
-              <p className="text-slate-400 max-w-xl mx-auto mb-6 text-sm leading-relaxed">
-                Habilitá la agenda interactiva de turnos y permití que tus pacientes agenden de forma online. Recibirán confirmaciones y recordatorios automáticos de turnos por email 24 horas antes de su cita.
-              </p>
-              <Button
-                onClick={() => setPlanesModalOpen(true)}
-                className="bg-blue-600 hover:bg-blue-505 border-none text-white px-6 py-2.5 font-bold rounded-xl active:scale-95 transition-all shadow-md shadow-blue-500/15"
-              >
-                Conocé los planes de suscripción
-              </Button>
-            </div>
-          )}
-
-          {/* Mini-juego Snake para relax entre consultas */}
-          <div className="mt-8">
-            <SnakeGame />
+                  <p className="mt-2 text-xs text-ink-3 tabular">
+                    {formatBytes(storageInfo.storage_used)} de {formatBytes(storageInfo.storage_limit)} · {formatBytes(storageInfo.storage_available)} libres
+                  </p>
+                </section>
+              )}
+            </aside>
           </div>
         </div>
       </main>

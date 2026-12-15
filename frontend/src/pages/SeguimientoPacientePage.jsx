@@ -574,20 +574,17 @@ const SeguimientoPacientePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 flex flex-col relative overflow-hidden text-white text-white">
-      {/* Background decorations / Glowing blobs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none z-0"></div>
-      <div className="absolute bottom-[-10%] left-[15%] w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none z-0"></div>
+    <div className="min-h-screen bg-canvas flex flex-col text-ink">
 
       <Navbar />
 
       {/* Header */}
-      <header className="bg-slate-900/40 border-b border-white/5 backdrop-blur-md sticky top-16 z-40 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <header className="px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8">
+        <div className="max-w-7xl mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-3">
               <Button
-                variant="outline"
+                variant="ghost"
                 size="sm"
                 onClick={() => navigate('/mis-pacientes')}
                 className="shrink-0"
@@ -596,10 +593,10 @@ const SeguimientoPacientePage = () => {
                 Volver
               </Button>
               <div className="min-w-0">
-                <h1 className="text-xl sm:text-3xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-400 leading-tight">
-                  {loadingPaciente ? 'Cargando...' : `Seguimiento de ${paciente?.nombre_completo}`}
+                <h1 className="text-2xl font-semibold text-ink">
+                  {loadingPaciente ? 'Cargando…' : paciente ? `Seguimiento de ${paciente.nombre_completo}` : 'Seguimiento'}
                 </h1>
-                <p className="text-slate-400 mt-0.5 text-sm sm:text-base font-semibold">
+                <p className="text-ink-3 mt-1 text-sm">
                   Historial y nuevo registro de seguimiento
                 </p>
               </div>
@@ -619,7 +616,7 @@ const SeguimientoPacientePage = () => {
               >
                 {exportando ? (
                   <>
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-gray-600 mr-2"></div>
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-line-strong mr-2"></div>
                     Exportando...
                   </>
                 ) : (
@@ -627,7 +624,7 @@ const SeguimientoPacientePage = () => {
                     {userData?.plan?.tiene_exportacion_pdf ? (
                       <FileDown className="w-4 h-4" />
                     ) : (
-                      <Lock className="w-3.5 h-3.5 text-amber-500" />
+                      <Lock className="w-3.5 h-3.5 text-warning-ink" />
                     )}
                     Exportar PDF {!userData?.plan?.tiene_exportacion_pdf && '(Premium)'}
                   </>
@@ -647,7 +644,7 @@ const SeguimientoPacientePage = () => {
                 {userData?.plan?.tiene_odontograma ? (
                   <Smile className="w-4 h-4" />
                 ) : (
-                  <Lock className="w-3.5 h-3.5 text-amber-500" />
+                  <Lock className="w-3.5 h-3.5 text-warning-ink" />
                 )}
                 Odontograma {!userData?.plan?.tiene_odontograma && '(Premium)'}
               </Button>
@@ -657,7 +654,7 @@ const SeguimientoPacientePage = () => {
                 className="text-sm"
               >
                 <Plus className="w-4 h-4 mr-1" />
-                {mostrarFormulario ? 'Cancelar' : 'Nuevo Seguimiento'}
+                {mostrarFormulario ? 'Cancelar' : 'Nuevo seguimiento'}
               </Button>
             </div>
           </div>
@@ -665,8 +662,8 @@ const SeguimientoPacientePage = () => {
       </header>
 
       {/* Main Content */}
-      <main className="flex-grow relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="flex-grow">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
           <Alert
             type={alert.type}
@@ -680,17 +677,17 @@ const SeguimientoPacientePage = () => {
             <Card className="mb-6">
               <CardContent className="p-6">
                 <div className="flex items-start gap-4">
-                  <div className="bg-emerald-500/10 p-4 rounded-full">
-                    <User className="w-10 h-10 text-emerald-400" />
+                  <div className="bg-hover p-3 rounded-full">
+                    <User className="w-6 h-6 text-ink-3" />
                   </div>
                   <div className="flex-grow">
-                    <h2 className="text-2xl font-black text-white">{paciente.nombre_completo}</h2>
+                    <h2 className="text-2xl font-semibold text-ink">{paciente.nombre_completo}</h2>
                     
                     {/* Datos de contacto */}
-                    <div className="flex flex-wrap items-center gap-4 mt-2 text-sm text-slate-400">
+                    <div className="flex flex-wrap items-center gap-4 mt-2 text-sm text-ink-3">
                       {paciente.dni && <span>DNI: {paciente.dni}</span>}
-                      {paciente.email && <span>📧 {paciente.email}</span>}
-                      {paciente.telefono && <span>📱 {paciente.telefono}</span>}
+                      {paciente.email && <span>{paciente.email}</span>}
+                      {paciente.telefono && <span>{paciente.telefono}</span>}
                       {paciente.fecha_nacimiento && (
                         <span>Nac: {(() => {
                           const [a, m, d] = paciente.fecha_nacimiento.split('-').map(Number);
@@ -701,15 +698,15 @@ const SeguimientoPacientePage = () => {
 
                     {/* Dirección */}
                     {paciente.direccion && (
-                      <div className="mt-2 text-sm text-slate-400">
-                        <span className="font-semibold text-slate-350">Dirección:</span> {paciente.direccion}
+                      <div className="mt-2 text-sm text-ink-3">
+                        <span className="font-semibold text-ink-2">Dirección:</span> {paciente.direccion}
                       </div>
                     )}
 
-                    {/* Obra Social */}
+                    {/* Obra social */}
                     {(paciente.obra_social_detalle || paciente.obra_social_otra) && (
-                      <div className="mt-2 text-sm text-slate-400">
-                        <span className="font-semibold text-slate-350">Obra Social:</span>{' '}
+                      <div className="mt-2 text-sm text-ink-3">
+                        <span className="font-semibold text-ink-2">Obra social:</span>{' '}
                         {paciente.obra_social_otra
                           ? paciente.obra_social_otra
                           : paciente.obra_social_detalle?.sigla
@@ -719,31 +716,31 @@ const SeguimientoPacientePage = () => {
                       </div>
                     )}
 
-                    {/* Nro Afiliado y Plan */}
+                    {/* N.º de afiliado y Plan */}
                     {(paciente.numero_afiliado || paciente.plan) && (
-                      <div className="mt-1 text-sm text-slate-400 flex gap-4">
+                      <div className="mt-1 text-sm text-ink-3 flex gap-4">
                         {paciente.numero_afiliado && (
-                          <span><span className="font-semibold text-slate-350">Nro Afiliado:</span> {paciente.numero_afiliado}</span>
+                          <span><span className="font-semibold text-ink-2">N.º de afiliado:</span> {paciente.numero_afiliado}</span>
                         )}
                         {paciente.plan && (
-                          <span><span className="font-semibold text-slate-350">Plan:</span> {paciente.plan}</span>
+                          <span><span className="font-semibold text-ink-2">Plan:</span> {paciente.plan}</span>
                         )}
                       </div>
                     )}
 
                     {/* Información médica */}
                     {(paciente.antecedentes_medicos || paciente.alergias) && (
-                      <div className="mt-3 p-3 bg-slate-950/50 border border-slate-800 rounded-lg text-sm">
+                      <div className="mt-3 p-3 bg-subtle border border-line rounded-lg text-sm">
                         {paciente.antecedentes_medicos && (
                           <div className="mb-2">
-                            <span className="font-semibold text-slate-350">Antecedentes:</span>{' '}
-                            <span className="text-slate-400">{paciente.antecedentes_medicos}</span>
+                            <span className="font-semibold text-ink-2">Antecedentes:</span>{' '}
+                            <span className="text-ink-3">{paciente.antecedentes_medicos}</span>
                           </div>
                         )}
                         {paciente.alergias && (
                           <div>
-                            <span className="font-semibold text-red-400">Alergias:</span>{' '}
-                            <span className="text-red-300">{paciente.alergias}</span>
+                            <span className="font-semibold text-danger-ink">Alergias:</span>{' '}
+                            <span className="text-danger-ink">{paciente.alergias}</span>
                           </div>
                         )}
                       </div>
@@ -753,7 +750,7 @@ const SeguimientoPacientePage = () => {
                     variant="outline"
                     size="sm"
                     onClick={() => setMostrarEditarPaciente(true)}
-                    className="text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/10 shrink-0"
+                    className="text-success-ink border-success-line hover:bg-success-soft shrink-0"
                   >
                     <Pencil className="w-4 h-4 mr-2" />
                     Editar
@@ -766,9 +763,9 @@ const SeguimientoPacientePage = () => {
           {/* Formulario de nuevo seguimiento */}
           {mostrarFormulario && (
             <div ref={formularioRef} className="scroll-mt-24">
-              <Card className="mb-6 border-2 border-emerald-500">
+              <Card className="mb-6 border-2 border-success-line">
                 <CardHeader>
-                  <CardTitle className="text-emerald-700">Nuevo Seguimiento</CardTitle>
+                  <CardTitle className="text-success-ink">Nuevo seguimiento</CardTitle>
                 </CardHeader>
                 <CardContent className="p-6">
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -782,23 +779,23 @@ const SeguimientoPacientePage = () => {
                   />
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Descripción del Seguimiento *
+                    <label className="block text-sm font-medium text-ink-2 mb-2">
+                      Descripción del seguimiento *
                     </label>
                     <textarea
                       name="descripcion"
                       value={formData.descripcion}
                       onChange={handleInputChange}
                       rows={6}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-line-strong rounded-lg focus:ring-2 focus:ring-success-line focus:border-transparent"
                       placeholder="Describe el tratamiento, observaciones, diagnóstico, etc..."
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Archivos e Imágenes (Opcional)
+                    <label className="block text-sm font-medium text-ink-2 mb-2">
+                      Archivos e imágenes (opcional)
                     </label>
                     <div className="space-y-3">
                       <input
@@ -813,19 +810,19 @@ const SeguimientoPacientePage = () => {
                         type="button"
                         onClick={handleFileUpload}
                         disabled={subiendoArchivo}
-                        className="w-full border-2 border-dashed border-emerald-300 rounded-lg p-4 hover:border-emerald-500 hover:bg-emerald-50 transition-all duration-200 flex flex-col items-center justify-center gap-2 text-emerald-600 hover:text-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full border-2 border-dashed border-success-line rounded-lg p-4 hover:border-success-line hover:bg-success-soft transition-all duration-200 flex flex-col items-center justify-center gap-2 text-success-ink hover:text-success-ink disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {subiendoArchivo ? (
                           <>
-                            <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+                            <div className="w-6 h-6 border-2 border-success-line border-t-transparent rounded-full animate-spin" />
                             <span className="text-sm font-medium">Subiendo archivos...</span>
                           </>
                         ) : (
                           <>
                             <Plus className="w-6 h-6" />
-                            <span className="text-sm font-medium">Agregar Archivos o Imágenes</span>
-                            <span className="text-xs text-gray-400">JPG, PNG, PDF, DOC, DOCX, TXT</span>
-                            <span className="text-xs text-amber-600 font-medium flex items-center gap-1">
+                            <span className="text-sm font-medium">Agregar archivos o imágenes</span>
+                            <span className="text-xs text-ink-3">JPG, PNG, PDF, DOC, DOCX, TXT</span>
+                            <span className="text-xs text-warning-ink font-medium flex items-center gap-1">
                               <AlertTriangle className="w-3 h-3" />
                               Máximo 10 MB por archivo
                             </span>
@@ -835,7 +832,7 @@ const SeguimientoPacientePage = () => {
 
                       {/* Error de tamaño inline - formulario nuevo seguimiento */}
                       {errorArchivoTamano && (
-                        <div className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700">
+                        <div className="rounded-lg border border-danger-line bg-danger-soft p-3 text-sm text-danger-ink">
                           <p className="font-semibold mb-1 flex items-center gap-1">
                             <AlertTriangle className="w-4 h-4 shrink-0" />
                             {errorArchivoTamano.split('\n').length === 1
@@ -843,15 +840,15 @@ const SeguimientoPacientePage = () => {
                               : 'Los siguientes archivos superan el límite de 10 MB:'}
                           </p>
                           <p className="whitespace-pre-wrap mb-2">{errorArchivoTamano}</p>
-                          <p className="font-semibold mt-2">💡 ¿Qué podés hacer?</p>
+                          <p className="font-semibold mt-2">¿Qué podés hacer?</p>
                           <ul className="list-none mt-1 space-y-1">
                             <li>• Comprimí el PDF en{' '}
-                              <a href="https://www.ilovepdf.com/es/comprimir_pdf" target="_blank" rel="noopener noreferrer" className="underline font-medium text-red-800 hover:text-red-900">
+                              <a href="https://www.ilovepdf.com/es/comprimir_pdf" target="_blank" rel="noopener noreferrer" className="underline font-medium text-danger-ink hover:text-danger-ink">
                                 ilovepdf.com → “Comprimir PDF”
                               </a>
                             </li>
                             <li>• O dividílo en partes de menos de 10 MB usando{' '}
-                              <a href="https://www.ilovepdf.com/es/dividir_pdf" target="_blank" rel="noopener noreferrer" className="underline font-medium text-red-800 hover:text-red-900">
+                              <a href="https://www.ilovepdf.com/es/dividir_pdf" target="_blank" rel="noopener noreferrer" className="underline font-medium text-danger-ink hover:text-danger-ink">
                                 ilovepdf.com → “Dividir PDF”
                               </a>
                               {' '}y subí cada parte por separado.
@@ -860,7 +857,7 @@ const SeguimientoPacientePage = () => {
                           <button
                             type="button"
                             onClick={() => setErrorArchivoTamano(null)}
-                            className="mt-2 text-xs underline text-red-600 hover:text-red-800"
+                            className="mt-2 text-xs underline text-danger-ink hover:text-danger-ink"
                           >
                             Cerrar aviso
                           </button>
@@ -876,10 +873,10 @@ const SeguimientoPacientePage = () => {
                             return (
                               <div
                                 key={index}
-                                className="relative border-2 border-gray-200 rounded-xl p-3 bg-white hover:shadow-lg transition-all duration-200 group"
+                                className="relative border-2 border-line rounded-lg p-3 bg-surface hover:shadow-sm transition-all duration-200 group"
                               >
                                 {esImg ? (
-                                  <div className="relative w-full h-32 mb-2 rounded-lg overflow-hidden bg-gray-100">
+                                  <div className="relative w-full h-32 mb-2 rounded-lg overflow-hidden bg-subtle">
                                     <img
                                       src={archivo.url}
                                       alt={archivo.nombre_original}
@@ -887,9 +884,9 @@ const SeguimientoPacientePage = () => {
                                     />
                                   </div>
                                 ) : (
-                                  <div className="w-full h-32 bg-gradient-to-br from-red-50 to-red-100 rounded-lg mb-2 flex flex-col items-center justify-center border border-red-200">
-                                    <FileText className="w-10 h-10 text-red-500 mb-2" />
-                                    <span className="text-sm text-red-600 font-bold px-3 py-1 bg-white rounded-full shadow-sm">
+                                  <div className="w-full h-32 bg-danger-soft rounded-lg mb-2 flex flex-col items-center justify-center border border-danger-line">
+                                    <FileText className="w-10 h-10 text-danger-ink mb-2" />
+                                    <span className="text-sm text-danger-ink font-semibold px-3 py-1 bg-surface rounded-full shadow-sm">
                                       {(() => {
                                         const extension = archivo.nombre_original?.split('.').pop()?.toUpperCase();
                                         if (extension === 'PDF') return 'PDF';
@@ -900,13 +897,13 @@ const SeguimientoPacientePage = () => {
                                     </span>
                                   </div>
                                 )}
-                                <p className="text-xs font-medium text-gray-700 truncate px-1" title={archivo.nombre_original}>
+                                <p className="text-xs font-medium text-ink-2 truncate px-1" title={archivo.nombre_original}>
                                   {archivo.nombre_original}
                                 </p>
                                 <button
                                   type="button"
                                   onClick={() => eliminarArchivo(index)}
-                                  className="absolute -top-2 -right-2 bg-red-500 hover:bg-red-600 text-white rounded-full p-1.5 shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-200 transform hover:scale-110"
+                                  className="absolute -top-2 -right-2 bg-danger hover:bg-danger-hover text-white rounded-full p-1.5 shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-200 transform"
                                   title="Eliminar archivo"
                                 >
                                   <X className="w-4 h-4" />
@@ -954,10 +951,10 @@ const SeguimientoPacientePage = () => {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="flex items-center gap-2">
-                    <FileText className="w-6 h-6 text-emerald-600" />
-                    Historial de Seguimientos
+                    <FileText className="w-6 h-6 text-success-ink" />
+                    Historial de seguimientos
                     {(fechaDesde || fechaHasta) && (
-                      <span className="text-sm font-normal text-gray-500">
+                      <span className="text-sm font-normal text-ink-3">
                         ({totalSeguimientos} resultados)
                       </span>
                     )}
@@ -968,13 +965,13 @@ const SeguimientoPacientePage = () => {
                     onClick={() => setMostrarFiltros(!mostrarFiltros)}
                   >
                     <Filter className="w-4 h-4 mr-2" />
-                    {mostrarFiltros ? 'Ocultar Filtros' : 'Filtrar por Fecha'}
+                    {mostrarFiltros ? 'Ocultar Filtros' : 'Filtrar por fecha'}
                   </Button>
                 </div>
 
                 {/* Panel de filtros */}
                 {mostrarFiltros && (
-                  <div className="mt-4 p-4 bg-gray-50 rounded-lg">
+                  <div className="mt-4 p-4 bg-subtle rounded-lg">
                     <div className="flex flex-wrap items-end gap-4">
                       <div className="flex-1 min-w-[200px]">
                         <Input
@@ -1008,7 +1005,7 @@ const SeguimientoPacientePage = () => {
                       </Button>
                     </div>
                     {(fechaDesde || fechaHasta) && (
-                      <div className="mt-3 text-sm text-gray-600">
+                      <div className="mt-3 text-sm text-ink-3">
                         Mostrando seguimientos {fechaDesde && `desde el ${formatearFecha(fechaDesde)}`} {fechaHasta && `hasta el ${formatearFecha(fechaHasta)}`}
                       </div>
                     )}
@@ -1018,14 +1015,14 @@ const SeguimientoPacientePage = () => {
               <CardContent className="p-6">
                 {loading && seguimientos.length === 0 ? (
                   <div className="text-center py-8">
-                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600 mx-auto"></div>
-                    <p className="mt-4 text-gray-600">Cargando seguimientos...</p>
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-success-line mx-auto"></div>
+                    <p className="mt-4 text-ink-3">Cargando seguimientos...</p>
                   </div>
                 ) : seguimientos.length === 0 ? (
                   <div className="text-center py-8">
-                    <FileText className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                    <p className="text-xl text-gray-600">No hay seguimientos registrados</p>
-                    <p className="text-gray-500 mt-2">
+                    <FileText className="w-16 h-16 text-ink-3 mx-auto mb-4" />
+                    <p className="text-xl text-ink-3">No hay seguimientos registrados</p>
+                    <p className="text-ink-3 mt-2">
                       Comienza creando el primer seguimiento para este paciente
                     </p>
                   </div>
@@ -1034,26 +1031,26 @@ const SeguimientoPacientePage = () => {
                     {seguimientos.map((seguimiento) => (
                       <div
                         key={seguimiento.id}
-                        className="border border-slate-800 rounded-lg p-4 bg-slate-900/60 hover:shadow-md transition-shadow"
+                        className="border border-line rounded-lg p-4 bg-surface hover:shadow-sm transition-shadow"
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex-1">
                             <div className="flex items-center gap-3 mb-2">
-                              <Calendar className="w-5 h-5 text-emerald-400" />
-                              <span className="font-bold text-lg text-white">
+                              <Calendar className="w-5 h-5 text-success-ink" />
+                              <span className="font-semibold text-lg text-ink">
                                 {formatearFecha(seguimiento.fecha_atencion)}
                               </span>
                               {(seguimiento.archivos?.length > 0 || seguimiento.imagen_url) && (
-                                <span className="inline-flex items-center gap-1 px-2 py-1 bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs rounded-full">
+                                <span className="inline-flex items-center gap-1 px-2 py-1 bg-accent-soft text-accent-ink border border-accent-line text-xs rounded-full">
                                   <ImageIcon className="w-3 h-3" />
                                   {seguimiento.archivos?.length || 1} archivo(s)
                                 </span>
                               )}
                             </div>
-                            <p className="text-gray-600 text-sm line-clamp-2 mb-2">
+                            <p className="text-ink-3 text-sm line-clamp-2 mb-2">
                               {seguimiento.descripcion}
                             </p>
-                            <div className="flex items-center gap-4 text-xs text-gray-500">
+                            <div className="flex items-center gap-4 text-xs text-ink-3">
                               <span>Registrado: {new Date(seguimiento.fecha_creacion).toLocaleDateString('es-AR')}</span>
                               <span>Por: {seguimiento.odontologo_nombre}</span>
                             </div>
@@ -1064,18 +1061,18 @@ const SeguimientoPacientePage = () => {
                               size="sm"
                               onClick={() => verDetalles(seguimiento)}
                             >
-                              Ver Detalles
+                              Ver detalle
                             </Button>
                             <button
                               onClick={() => abrirEdicion(seguimiento)}
-                              className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                              className="p-2 text-accent-ink hover:bg-accent-soft rounded-lg transition-colors"
                               title="Editar seguimiento"
                             >
                               <Pencil className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => setConfirmandoEliminar(seguimiento)}
-                              className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                              className="p-2 text-danger-ink hover:bg-danger-soft rounded-lg transition-colors"
                               title="Eliminar seguimiento"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -1108,15 +1105,15 @@ const SeguimientoPacientePage = () => {
 
       {/* Modal de detalles del seguimiento */}
       {mostrarDetalles && seguimientoSeleccionado && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto text-white">
-            <div className="sticky top-0 bg-slate-900 border-b border-slate-850 px-6 py-4 flex items-center justify-between">
-              <h3 className="text-2xl font-bold text-white">
-                Detalles del Seguimiento
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-surface border border-line rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto text-ink">
+            <div className="sticky top-0 bg-surface border-b border-line px-6 py-4 flex items-center justify-between">
+              <h3 className="text-2xl font-semibold text-ink">
+                Detalles del seguimiento
               </h3>
               <button
                 onClick={cerrarDetalles}
-                className="text-slate-400 hover:text-white transition-colors"
+                className="text-ink-3 hover:text-ink transition-colors"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -1125,16 +1122,16 @@ const SeguimientoPacientePage = () => {
             <div className="p-6">
               {/* Fecha */}
               <div className="flex items-center gap-2 mb-4">
-                <Calendar className="w-6 h-6 text-emerald-400" />
-                <span className="font-semibold text-xl text-white">
+                <Calendar className="w-6 h-6 text-success-ink" />
+                <span className="font-semibold text-xl text-ink">
                   {formatearFecha(seguimientoSeleccionado.fecha_atencion)}
                 </span>
               </div>
 
               {/* Descripción */}
-              <div className="bg-slate-950/60 border border-slate-800 p-4 rounded-lg mb-4">
-                <h4 className="font-semibold text-slate-300 mb-2">Descripción:</h4>
-                <p className="text-slate-200 whitespace-pre-wrap">
+              <div className="bg-subtle border border-line p-4 rounded-lg mb-4">
+                <h4 className="font-semibold text-ink-2 mb-2">Descripción:</h4>
+                <p className="text-ink-2 whitespace-pre-wrap">
                   {seguimientoSeleccionado.descripcion}
                 </p>
               </div>
@@ -1142,8 +1139,8 @@ const SeguimientoPacientePage = () => {
               {/* Archivos e imágenes */}
               {seguimientoSeleccionado.archivos && seguimientoSeleccionado.archivos.length > 0 && (
                 <div className="mb-4">
-                  <h4 className="font-semibold text-slate-300 mb-3 flex items-center gap-2">
-                    <FileText className="w-5 h-5 text-emerald-400" />
+                  <h4 className="font-semibold text-ink-2 mb-3 flex items-center gap-2">
+                    <FileText className="w-5 h-5 text-success-ink" />
                     Archivos adjuntos ({seguimientoSeleccionado.archivos.length})
                   </h4>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -1191,36 +1188,36 @@ const SeguimientoPacientePage = () => {
                       return (
                         <div
                           key={archivo.id}
-                          className="group border-2 border-gray-200 rounded-xl overflow-hidden hover:shadow-xl hover:border-emerald-400 transition-all duration-200 cursor-pointer"
+                          className="group border-2 border-line rounded-lg overflow-hidden hover:shadow-sm hover:border-success-line transition-all duration-200 cursor-pointer"
                           onClick={handleOpenFile}
                         >
                           {esImagen ? (
-                            <div className="relative w-full h-48 bg-gray-100">
+                            <div className="relative w-full h-48 bg-subtle">
                               <img
                                 src={archivo.url}
                                 alt={archivo.nombre_original || 'Imagen'}
                                 className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
                               />
                               <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-200 flex items-center justify-center">
-                                <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white rounded-full p-2 shadow-lg">
-                                  <Download className="w-5 h-5 text-emerald-600" />
+                                <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-surface rounded-full p-2 shadow-sm">
+                                  <Download className="w-5 h-5 text-success-ink" />
                                 </div>
                               </div>
                             </div>
                           ) : (
-                            <div className="w-full h-48 bg-gradient-to-br from-red-50 to-red-100 flex flex-col items-center justify-center p-4 group-hover:from-red-100 group-hover:to-red-200 transition-all duration-200">
-                              <FileText className="w-14 h-14 text-red-500 mb-3 group-hover:scale-110 transition-transform duration-200" />
-                              <span className="text-sm font-bold text-red-600 uppercase mb-2 px-3 py-1 bg-white rounded-full shadow-sm">
+                            <div className="w-full h-48 bg-danger-soft flex flex-col items-center justify-center p-4 group-hover:bg-danger-hover transition-all duration-200">
+                              <FileText className="w-14 h-14 text-danger-ink mb-3 transition-transform duration-200" />
+                              <span className="text-sm font-semibold text-danger-ink uppercase mb-2 px-3 py-1 bg-surface rounded-full shadow-sm">
                                 {esPDF ? 'PDF' : 'DOC'}
                               </span>
-                              <div className="flex items-center gap-2 mt-2 text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                              <div className="flex items-center gap-2 mt-2 text-success-ink opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                                 <Download className="w-4 h-4" />
                                 <span className="text-xs font-semibold">Abrir/Descargar</span>
                               </div>
                             </div>
                           )}
-                          <div className="p-2 bg-white border-t border-gray-200">
-                            <p className="text-xs font-medium text-gray-700 truncate" title={archivo.nombre_original}>
+                          <div className="p-2 bg-surface border-t border-line">
+                            <p className="text-xs font-medium text-ink-2 truncate" title={archivo.nombre_original}>
                               {archivo.nombre_original || 'Documento'}
                             </p>
                           </div>
@@ -1234,23 +1231,23 @@ const SeguimientoPacientePage = () => {
               {/* Imagen legacy (para seguimientos antiguos) */}
               {seguimientoSeleccionado.imagen_url && (!seguimientoSeleccionado.archivos || seguimientoSeleccionado.archivos.length === 0) && (
                 <div className="mb-4">
-                  <h4 className="font-medium text-gray-700 mb-3">Imagen:</h4>
+                  <h4 className="font-medium text-ink-2 mb-3">Imagen:</h4>
                   <img
                     src={seguimientoSeleccionado.imagen_url}
                     alt="Imagen del seguimiento"
-                    className="max-w-full rounded-lg shadow-md cursor-pointer hover:opacity-90 transition-opacity"
+                    className="max-w-full rounded-lg shadow-sm cursor-pointer hover:opacity-90 transition-opacity"
                     onClick={() => window.open(seguimientoSeleccionado.imagen_url, '_blank')}
                   />
                 </div>
               )}
 
               {/* Información adicional */}
-              <div className="border-t border-gray-200 pt-4 space-y-2">
-                <div className="flex items-center gap-2 text-sm text-gray-600">
+              <div className="border-t border-line pt-4 space-y-2">
+                <div className="flex items-center gap-2 text-sm text-ink-3">
                   <User className="w-4 h-4" />
                   <span>Atendido por: <span className="font-medium">{seguimientoSeleccionado.odontologo_nombre}</span></span>
                 </div>
-                <div className="text-sm text-gray-500">
+                <div className="text-sm text-ink-3">
                   Registrado: {new Date(seguimientoSeleccionado.fecha_creacion).toLocaleString('es-AR', { hour12: false })}
                 </div>
               </div>
@@ -1272,7 +1269,7 @@ const SeguimientoPacientePage = () => {
       {/* Lightbox de previsualización de imagen */}
       {imagenPreview && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-[60] p-4 cursor-zoom-out"
+          className="fixed inset-0 bg-black/50 bg-opacity-80 flex items-center justify-center z-[60] p-4 cursor-zoom-out"
           onClick={() => setImagenPreview(null)}
         >
           <div className="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
@@ -1281,26 +1278,26 @@ const SeguimientoPacientePage = () => {
                 href={imagenPreview.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 bg-white rounded-full shadow-lg hover:bg-gray-100 transition-colors"
+                className="p-2 bg-surface rounded-full shadow-sm hover:bg-hover transition-colors"
                 title="Abrir en nueva pestaña"
                 onClick={(e) => e.stopPropagation()}
               >
-                <Download className="w-5 h-5 text-gray-700" />
+                <Download className="w-5 h-5 text-ink-2" />
               </a>
               <button
                 onClick={() => setImagenPreview(null)}
-                className="p-2 bg-white rounded-full shadow-lg hover:bg-gray-100 transition-colors"
+                className="p-2 bg-surface rounded-full shadow-sm hover:bg-hover transition-colors"
                 title="Cerrar"
               >
-                <X className="w-5 h-5 text-gray-700" />
+                <X className="w-5 h-5 text-ink-2" />
               </button>
             </div>
             <img
               src={imagenPreview.url}
               alt={imagenPreview.nombre_original || 'Imagen'}
-              className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
+              className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-sm"
             />
-            <p className="mt-3 text-white text-sm font-medium bg-black bg-opacity-50 px-4 py-2 rounded-full">
+            <p className="mt-3 text-white text-sm font-medium bg-black px-4 py-2 rounded-full">
               {imagenPreview.nombre_original || 'Imagen'}
             </p>
           </div>
@@ -1309,16 +1306,16 @@ const SeguimientoPacientePage = () => {
 
       {/* Modal de edición de seguimiento */}
       {editandoSeguimiento && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto text-white">
-            <div className="sticky top-0 bg-slate-900 border-b border-slate-850 px-6 py-4 flex items-center justify-between">
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <Pencil className="w-5 h-5 text-blue-400" />
-                Editar Seguimiento
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-surface border border-line rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto text-ink">
+            <div className="sticky top-0 bg-surface border-b border-line px-6 py-4 flex items-center justify-between">
+              <h3 className="text-xl font-semibold text-ink flex items-center gap-2">
+                <Pencil className="w-5 h-5 text-accent-ink" />
+                Editar seguimiento
               </h3>
               <button
                 onClick={cerrarEdicion}
-                className="text-slate-400 hover:text-white transition-colors"
+                className="text-ink-3 hover:text-ink transition-colors"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -1333,15 +1330,15 @@ const SeguimientoPacientePage = () => {
                 required
               />
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Descripción del Seguimiento *
+                <label className="block text-sm font-medium text-ink-2 mb-2">
+                  Descripción del seguimiento *
                 </label>
                 <textarea
                   name="descripcion"
                   value={editFormData.descripcion}
                   onChange={handleEditInputChange}
                   rows={6}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-2 border border-line-strong rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
                   placeholder="Describe el tratamiento, observaciones, diagnóstico..."
                   required
                 />
@@ -1349,24 +1346,24 @@ const SeguimientoPacientePage = () => {
 
               {/* Archivos existentes */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-ink-2 mb-2">
                   Archivos
                 </label>
                 {editArchivosExistentes.length > 0 && (
                   <div className="space-y-2 mb-3">
                     {editArchivosExistentes.map((archivo, index) => (
-                      <div key={`existente-${archivo.id}`} className="flex items-center justify-between bg-gray-50 p-3 rounded-lg border">
+                      <div key={`existente-${archivo.id}`} className="flex items-center justify-between bg-subtle p-3 rounded-lg border">
                         <div className="flex items-center gap-2 flex-1 min-w-0">
                           {archivo.tipo === 'imagen' ? (
-                            <ImageIcon className="w-4 h-4 text-blue-500 shrink-0" />
+                            <ImageIcon className="w-4 h-4 text-accent-ink shrink-0" />
                           ) : (
-                            <File className="w-4 h-4 text-gray-500 shrink-0" />
+                            <File className="w-4 h-4 text-ink-3 shrink-0" />
                           )}
                           <a
                             href={archivo.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-sm text-blue-600 hover:underline truncate"
+                            className="text-sm text-accent-ink hover:underline truncate"
                           >
                             {archivo.nombre_original}
                           </a>
@@ -1374,7 +1371,7 @@ const SeguimientoPacientePage = () => {
                         <button
                           type="button"
                           onClick={() => eliminarArchivoExistente(index)}
-                          className="p-1 text-red-500 hover:bg-red-50 rounded transition-colors shrink-0 ml-2"
+                          className="p-1 text-danger-ink hover:bg-danger-soft rounded transition-colors shrink-0 ml-2"
                           title="Quitar archivo"
                         >
                           <X className="w-4 h-4" />
@@ -1388,20 +1385,20 @@ const SeguimientoPacientePage = () => {
                 {editArchivosNuevos.length > 0 && (
                   <div className="space-y-2 mb-3">
                     {editArchivosNuevos.map((archivo, index) => (
-                      <div key={`nuevo-${index}`} className="flex items-center justify-between bg-green-50 p-3 rounded-lg border border-green-200">
+                      <div key={`nuevo-${index}`} className="flex items-center justify-between bg-success-soft p-3 rounded-lg border border-success-line">
                         <div className="flex items-center gap-2 flex-1 min-w-0">
                           {archivo.tipo === 'imagen' ? (
-                            <ImageIcon className="w-4 h-4 text-blue-500 shrink-0" />
+                            <ImageIcon className="w-4 h-4 text-accent-ink shrink-0" />
                           ) : (
-                            <File className="w-4 h-4 text-gray-500 shrink-0" />
+                            <File className="w-4 h-4 text-ink-3 shrink-0" />
                           )}
-                          <span className="text-sm text-gray-700 truncate">{archivo.nombre_original}</span>
-                          <span className="text-xs text-green-600 font-medium shrink-0">(nuevo)</span>
+                          <span className="text-sm text-ink-2 truncate">{archivo.nombre_original}</span>
+                          <span className="text-xs text-success-ink font-medium shrink-0">(nuevo)</span>
                         </div>
                         <button
                           type="button"
                           onClick={() => eliminarArchivoNuevo(index)}
-                          className="p-1 text-red-500 hover:bg-red-50 rounded transition-colors shrink-0 ml-2"
+                          className="p-1 text-danger-ink hover:bg-danger-soft rounded transition-colors shrink-0 ml-2"
                           title="Quitar archivo"
                         >
                           <X className="w-4 h-4" />
@@ -1412,7 +1409,7 @@ const SeguimientoPacientePage = () => {
                 )}
 
                 {editArchivosExistentes.length === 0 && editArchivosNuevos.length === 0 && (
-                  <p className="text-sm text-gray-400 italic mb-3">Sin archivos adjuntos</p>
+                  <p className="text-sm text-ink-3 italic mb-3">Sin archivos adjuntos</p>
                 )}
 
                 <input
@@ -1434,14 +1431,14 @@ const SeguimientoPacientePage = () => {
                     <Plus className="w-4 h-4 mr-2" />
                     {subiendoArchivoEdit ? 'Subiendo...' : 'Agregar Archivos'}
                   </Button>
-                  <p className="text-xs text-amber-600 font-medium flex items-center gap-1 justify-center">
+                  <p className="text-xs text-warning-ink font-medium flex items-center gap-1 justify-center">
                     <AlertTriangle className="w-3 h-3" />
                     Máximo 10 MB por archivo
                   </p>
 
                   {/* Error de tamaño inline - modal edición */}
                   {errorArchivoTamanoEdit && (
-                    <div className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700">
+                    <div className="rounded-lg border border-danger-line bg-danger-soft p-3 text-sm text-danger-ink">
                       <p className="font-semibold mb-1 flex items-center gap-1">
                         <AlertTriangle className="w-4 h-4 shrink-0" />
                         {errorArchivoTamanoEdit.split('\n').length === 1
@@ -1449,15 +1446,15 @@ const SeguimientoPacientePage = () => {
                           : 'Los siguientes archivos superan el límite de 10 MB:'}
                       </p>
                       <p className="whitespace-pre-wrap mb-2">{errorArchivoTamanoEdit}</p>
-                      <p className="font-semibold mt-2">💡 ¿Qué podés hacer?</p>
+                      <p className="font-semibold mt-2">¿Qué podés hacer?</p>
                       <ul className="list-none mt-1 space-y-1">
                         <li>• Comprimí el PDF en{' '}
-                          <a href="https://www.ilovepdf.com/es/comprimir_pdf" target="_blank" rel="noopener noreferrer" className="underline font-medium text-red-800 hover:text-red-900">
+                          <a href="https://www.ilovepdf.com/es/comprimir_pdf" target="_blank" rel="noopener noreferrer" className="underline font-medium text-danger-ink hover:text-danger-ink">
                             ilovepdf.com → "Comprimir PDF"
                           </a>
                         </li>
                         <li>• O dividílo en partes de menos de 10 MB usando{' '}
-                          <a href="https://www.ilovepdf.com/es/dividir_pdf" target="_blank" rel="noopener noreferrer" className="underline font-medium text-red-800 hover:text-red-900">
+                          <a href="https://www.ilovepdf.com/es/dividir_pdf" target="_blank" rel="noopener noreferrer" className="underline font-medium text-danger-ink hover:text-danger-ink">
                             ilovepdf.com → "Dividir PDF"
                           </a>
                           {' '}y subí cada parte por separado.
@@ -1466,7 +1463,7 @@ const SeguimientoPacientePage = () => {
                       <button
                         type="button"
                         onClick={() => setErrorArchivoTamanoEdit(null)}
-                        className="mt-2 text-xs underline text-red-600 hover:text-red-800"
+                        className="mt-2 text-xs underline text-danger-ink hover:text-danger-ink"
                       >
                         Cerrar aviso
                       </button>
@@ -1480,7 +1477,7 @@ const SeguimientoPacientePage = () => {
                   Cancelar
                 </Button>
                 <Button type="submit" variant="primary" disabled={guardandoEdicion || subiendoArchivoEdit}>
-                  {guardandoEdicion ? 'Guardando...' : 'Guardar Cambios'}
+                  {guardandoEdicion ? 'Guardando...' : 'Guardar cambios'}
                 </Button>
               </div>
             </form>
@@ -1490,26 +1487,26 @@ const SeguimientoPacientePage = () => {
 
       {/* Modal de confirmación de eliminación */}
       {confirmandoEliminar && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg max-w-md w-full p-6">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-surface rounded-lg max-w-md w-full p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="bg-red-100 p-3 rounded-full">
-                <Trash2 className="w-6 h-6 text-red-600" />
+              <div className="bg-danger-soft p-3 rounded-full">
+                <Trash2 className="w-6 h-6 text-danger-ink" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-gray-900">Eliminar Seguimiento</h3>
-                <p className="text-sm text-gray-500">Esta acción no se puede deshacer</p>
+                <h3 className="text-lg font-semibold text-ink">Eliminar seguimiento</h3>
+                <p className="text-sm text-ink-3">Esta acción no se puede deshacer</p>
               </div>
             </div>
-            <div className="bg-gray-50 rounded-lg p-3 mb-4">
-              <p className="text-sm text-gray-700">
+            <div className="bg-subtle rounded-lg p-3 mb-4">
+              <p className="text-sm text-ink-2">
                 <span className="font-semibold">Fecha:</span> {formatearFecha(confirmandoEliminar.fecha_atencion)}
               </p>
-              <p className="text-sm text-gray-600 mt-1 line-clamp-2">
+              <p className="text-sm text-ink-3 mt-1 line-clamp-2">
                 {confirmandoEliminar.descripcion}
               </p>
             </div>
-            <p className="text-sm text-gray-600 mb-6">
+            <p className="text-sm text-ink-3 mb-6">
               ¿Estás seguro de que deseas eliminar este seguimiento?
             </p>
             <div className="flex justify-end gap-3">
@@ -1523,7 +1520,7 @@ const SeguimientoPacientePage = () => {
               <button
                 onClick={handleEliminarSeguimiento}
                 disabled={eliminando}
-                className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-semibold disabled:opacity-50"
+                className="px-4 py-2 bg-danger text-white rounded-lg hover:bg-danger-hover transition-colors font-semibold disabled:opacity-50"
               >
                 {eliminando ? 'Eliminando...' : 'Eliminar'}
               </button>
@@ -1573,7 +1570,7 @@ const SeguimientoPacientePage = () => {
         document.body
       )}
 
-      {/* Modal Editar Paciente */}
+      {/* Modal Editar paciente */}
       <ModalEditarPaciente
         isOpen={mostrarEditarPaciente}
         onClose={() => setMostrarEditarPaciente(false)}

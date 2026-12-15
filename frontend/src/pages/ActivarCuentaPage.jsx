@@ -9,8 +9,8 @@ import Footer from '../components/Footer';
 import TerminosContenido from '../components/TerminosContenido';
 import { RESUMEN_TERMINOS, TERMINOS_ACTUALIZACION } from '../config/terminos';
 
-const FONDO = 'min-h-screen bg-slate-950 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 flex flex-col text-white';
-const TARJETA = 'rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-slate-900/60 dark:shadow-none';
+const FONDO = 'min-h-screen bg-canvas flex flex-col text-ink';
+const TARJETA = 'rounded-lg border border-line bg-surface shadow-sm';
 const ICONOS_RESUMEN = [Gift, ShieldCheck, FileText, DoorOpen];
 
 const Pantalla = ({ children }) => (
@@ -104,25 +104,25 @@ const ActivarCuentaPage = () => {
     return (
       <Pantalla>
         <div className="text-center mb-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-cyan-300">Último paso</p>
-          <h1 className="mt-2 text-3xl font-black text-slate-900 dark:text-white">Aceptá los términos y empezá</h1>
-          <p className="mt-2 text-slate-600 dark:text-slate-300">Tu prueba gratis de {DIAS_PRUEBA} días arranca apenas aceptes.</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-accent-ink">Último paso</p>
+          <h1 className="mt-2 text-3xl font-semibold text-ink">Aceptá los términos y empezá</h1>
+          <p className="mt-2 text-ink-3">Tu prueba gratis de {DIAS_PRUEBA} días arranca apenas aceptes.</p>
         </div>
 
         <div className={`${TARJETA} p-6 md:p-8 space-y-6`}>
           <div>
-            <h2 className="text-lg font-black text-slate-900 dark:text-white mb-4">Lo importante, en simple</h2>
+            <h2 className="text-lg font-semibold text-ink mb-4">Lo importante, en simple</h2>
             <ul className="grid sm:grid-cols-2 gap-4">
               {RESUMEN_TERMINOS.map(({ titulo, texto }, i) => {
                 const Icono = ICONOS_RESUMEN[i];
                 return (
                   <li key={titulo} className="flex gap-3">
-                    <span className="shrink-0 w-9 h-9 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300 flex items-center justify-center">
+                    <span className="shrink-0 w-9 h-9 rounded-lg bg-accent-soft text-accent-ink flex items-center justify-center">
                       <Icono className="w-5 h-5" />
                     </span>
                     <span>
-                      <span className="block font-bold text-slate-900 dark:text-white text-sm">{titulo}</span>
-                      <span className="block text-sm text-slate-600 dark:text-slate-300">{texto}</span>
+                      <span className="block font-semibold text-ink text-sm">{titulo}</span>
+                      <span className="block text-sm text-ink-3">{texto}</span>
                     </span>
                   </li>
                 );
@@ -132,25 +132,25 @@ const ActivarCuentaPage = () => {
 
           <div>
             <div className="flex items-center justify-between gap-3 mb-2">
-              <h2 className="font-bold text-slate-900 dark:text-white">Texto completo</h2>
-              <Link to="/terminos" target="_blank" className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 dark:text-blue-300 hover:underline shrink-0">
+              <h2 className="font-semibold text-ink">Texto completo</h2>
+              <Link to="/terminos" target="_blank" className="inline-flex items-center gap-1 text-sm font-semibold text-accent-ink hover:underline shrink-0">
                 Abrir en otra pestaña <ExternalLink className="w-3.5 h-3.5" />
               </Link>
             </div>
-            <div className="max-h-72 overflow-y-auto rounded-2xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-slate-950/50 p-5">
+            <div className="max-h-72 overflow-y-auto rounded-lg border border-line bg-subtle p-5">
               <TerminosContenido />
             </div>
-            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Última actualización: {TERMINOS_ACTUALIZACION}</p>
+            <p className="mt-2 text-xs text-ink-3">Última actualización: {TERMINOS_ACTUALIZACION}</p>
           </div>
 
-          <label className="flex items-start gap-3 cursor-pointer rounded-2xl border border-slate-200 dark:border-white/10 p-4 hover:bg-slate-50 dark:hover:bg-white/5">
+          <label className="flex items-start gap-3 cursor-pointer rounded-lg border border-line p-4 hover:bg-hover">
             <input
               type="checkbox"
               checked={acepta}
               onChange={(e) => setAcepta(e.target.checked)}
               className="mt-0.5 w-5 h-5 accent-blue-600 cursor-pointer"
             />
-            <span className="text-sm text-slate-700 dark:text-slate-200">
+            <span className="text-sm text-ink-2">
               Leí y acepto los <strong>Términos y Condiciones</strong>, incluida la aclaración sobre la Historia Clínica y el tratamiento de los datos de mis pacientes.
             </span>
           </label>
@@ -159,12 +159,12 @@ const ActivarCuentaPage = () => {
             <button
               onClick={aceptarYContinuar}
               disabled={!acepta || isSubmitting}
-              className="w-full inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-slate-50 font-bold rounded-2xl py-4 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg py-4 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {isSubmitting && <Loader2 className="w-5 h-5 animate-spin" />}
               {isSubmitting ? 'Activando tu cuenta...' : 'Aceptar y empezar mi prueba gratis'}
             </button>
-            <Link to="/home" className="block text-center text-sm text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+            <Link to="/home" className="block text-center text-sm text-ink-3 hover:text-ink-2">
               Ahora no
             </Link>
           </div>
@@ -177,14 +177,14 @@ const ActivarCuentaPage = () => {
     return (
       <Pantalla>
         <div className={`${TARJETA} p-8 text-center space-y-4 max-w-md mx-auto`}>
-          <XCircle className="h-14 w-14 text-rose-500 mx-auto" />
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white">No pudimos activar tu cuenta</h1>
-          <p className="text-slate-600 dark:text-slate-300">{message}</p>
+          <XCircle className="h-14 w-14 text-danger-ink mx-auto" />
+          <h1 className="text-2xl font-semibold text-ink">No pudimos activar tu cuenta</h1>
+          <p className="text-ink-3">{message}</p>
           <div className="space-y-3 pt-2">
-            <button onClick={() => navigate('/login')} className="w-full bg-blue-600 hover:bg-blue-700 text-slate-50 font-bold rounded-xl py-3 cursor-pointer">
+            <button onClick={() => navigate('/login')} className="w-full bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg py-3 cursor-pointer">
               Ir a iniciar sesión
             </button>
-            <Link to="/reenviar-verificacion" className="block text-sm font-semibold text-blue-700 dark:text-blue-300 hover:underline">
+            <Link to="/reenviar-verificacion" className="block text-sm font-semibold text-accent-ink hover:underline">
               Pedir un nuevo link de activación
             </Link>
           </div>
@@ -197,9 +197,9 @@ const ActivarCuentaPage = () => {
     return (
       <Pantalla>
         <div className={`${TARJETA} p-8 text-center max-w-md mx-auto`}>
-          <Loader2 className="h-14 w-14 text-blue-500 animate-spin mx-auto mb-4" />
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white mb-2">Verificando tu email...</h1>
-          <p className="text-slate-600 dark:text-slate-300">Esperá un momento.</p>
+          <Loader2 className="h-14 w-14 text-accent-ink animate-spin mx-auto mb-4" />
+          <h1 className="text-2xl font-semibold text-ink mb-2">Verificando tu email...</h1>
+          <p className="text-ink-3">Esperá un momento.</p>
         </div>
       </Pantalla>
     );
@@ -208,10 +208,10 @@ const ActivarCuentaPage = () => {
   return (
     <Pantalla>
       <div className={`${TARJETA} p-8 text-center space-y-4 max-w-md mx-auto`}>
-        <CheckCircle2 className="h-14 w-14 text-emerald-500 mx-auto" />
-        <h1 className="text-2xl font-black text-slate-900 dark:text-white">¡Email verificado!</h1>
-        <p className="text-slate-600 dark:text-slate-300">{message}</p>
-        <button onClick={() => navigate('/login')} className="w-full bg-blue-600 hover:bg-blue-700 text-slate-50 font-bold rounded-xl py-3 cursor-pointer">
+        <CheckCircle2 className="h-14 w-14 text-success-ink mx-auto" />
+        <h1 className="text-2xl font-semibold text-ink">¡Email verificado!</h1>
+        <p className="text-ink-3">{message}</p>
+        <button onClick={() => navigate('/login')} className="w-full bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg py-3 cursor-pointer">
           Iniciar sesión
         </button>
       </div>

@@ -52,17 +52,14 @@ export default function TurnosPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 flex flex-col relative overflow-hidden text-white">
-      {/* Background decorations / Glowing blobs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none z-0"></div>
-      <div className="absolute bottom-[-10%] left-[15%] w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none z-0"></div>
+    <div className="min-h-screen bg-canvas flex flex-col text-ink">
       
       <Navbar />
       <div className="flex-grow p-6 relative z-10">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-3xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-400 mb-2">Reservar Turno</h1>
-          <p className="text-slate-400 font-semibold text-sm">Selecciona un odontólogo, fecha y horario para tu consulta</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-ink mb-2">Reservar turno</h1>
+          <p className="text-ink-3 font-semibold text-sm">Selecciona un odontólogo, fecha y horario para tu consulta</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -86,12 +83,12 @@ export default function TurnosPage() {
                     }}
                     className={`w-full text-left p-4 rounded-lg border-2 transition-all ${
                       selectedOdontologo === odontologo.id
-                        ? 'border-slate-900 bg-slate-50'
-                        : 'border-slate-200 hover:border-slate-300'
+                        ? 'border-line bg-subtle'
+                        : 'border-line hover:border-line-strong'
                     }`}
                   >
-                    <div className="font-semibold text-slate-900">{odontologo.nombre}</div>
-                    <div className="text-sm text-slate-600">{odontologo.especialidad}</div>
+                    <div className="font-semibold text-ink">{odontologo.nombre}</div>
+                    <div className="text-sm text-ink-3">{odontologo.especialidad}</div>
                   </button>
                 ))}
               </div>
@@ -118,7 +115,7 @@ export default function TurnosPage() {
                 className="rounded-md border"
               />
               {selectedDate && (
-                <p className="mt-4 text-sm text-slate-600 text-center">
+                <p className="mt-4 text-sm text-ink-3 text-center">
                   Fecha seleccionada: <span className="font-semibold">
                     {format(selectedDate, "EEEE, dd 'de' MMMM", { locale: es })}
                   </span>
@@ -138,7 +135,7 @@ export default function TurnosPage() {
             </CardHeader>
             <CardContent>
               {!selectedOdontologo || !selectedDate ? (
-                <p className="text-sm text-slate-500 text-center py-8">
+                <p className="text-sm text-ink-3 text-center py-8">
                   Primero selecciona un odontólogo y una fecha
                 </p>
               ) : (
@@ -149,8 +146,8 @@ export default function TurnosPage() {
                       onClick={() => setSelectedHorario(horario)}
                       className={`p-3 rounded-lg border-2 transition-all font-medium ${
                         selectedHorario === horario
-                          ? 'border-slate-900 bg-slate-900 text-white'
-                          : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                          ? 'border-line bg-surface text-ink'
+                          : 'border-line hover:border-line-strong hover:bg-hover'
                       }`}
                     >
                       {horario}
@@ -164,12 +161,12 @@ export default function TurnosPage() {
 
         {/* Resumen y botón de reserva */}
         {selectedOdontologo && selectedDate && selectedHorario && (
-          <Card className="mt-6 bg-slate-900 text-white border-slate-900">
+          <Card className="mt-6 bg-surface text-ink border-line">
             <CardContent className="p-6">
               <div className="flex flex-col md:flex-row justify-between items-center gap-4">
                 <div className="text-center md:text-left">
-                  <h3 className="font-semibold text-lg mb-2">Resumen del Turno</h3>
-                  <div className="text-slate-300 space-y-1">
+                  <h3 className="font-semibold text-lg mb-2">Resumen del turno</h3>
+                  <div className="text-ink-2 space-y-1">
                     <p><span className="font-medium">Odontólogo:</span> {odontologos.find(o => o.id === selectedOdontologo)?.nombre}</p>
                     <p><span className="font-medium">Fecha:</span> {format(selectedDate, "dd/MM/yyyy")}</p>
                     <p><span className="font-medium">Horario:</span> {selectedHorario}</p>
@@ -177,9 +174,9 @@ export default function TurnosPage() {
                 </div>
                 <button
                   onClick={handleReservar}
-                  className="px-8 py-3 bg-white text-slate-900 rounded-lg font-semibold hover:bg-slate-100 transition-colors"
+                  className="px-8 py-3 bg-surface text-ink rounded-lg font-semibold hover:bg-hover transition-colors"
                 >
-                  Confirmar Reserva
+                  Confirmar reserva
                 </button>
               </div>
             </CardContent>

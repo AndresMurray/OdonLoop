@@ -24,46 +24,46 @@ const ModalStorageError = ({ isOpen, storageData, onClose }) => {
   const { usado, disponible, limite, intentando } = storageData;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl animate-fadeIn">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      <div className="bg-surface rounded-lg max-w-lg w-full p-6 shadow-sm animate-fadeIn">
         {/* Header */}
         <div className="flex items-center gap-3 mb-4">
-          <div className="bg-red-100 p-3 rounded-full">
-            <HardDrive className="w-7 h-7 text-red-600" />
+          <div className="bg-danger-soft p-3 rounded-full">
+            <HardDrive className="w-7 h-7 text-danger-ink" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-gray-900">Sin Espacio Suficiente</h3>
-            <p className="text-sm text-gray-500">No podés subir estos archivos</p>
+            <h3 className="text-xl font-semibold text-ink">Sin espacio suficiente</h3>
+            <p className="text-sm text-ink-3">No podés subir estos archivos</p>
           </div>
         </div>
         
         {/* Información del error */}
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
-          <p className="text-base text-red-900 font-medium mb-3">
-            Intentás subir <span className="font-bold">{formatBytes(intentando)}</span> pero solo tenés{' '}
-            <span className="font-bold">{formatBytes(disponible)}</span> disponible.
+        <div className="bg-danger-soft border border-danger-line rounded-lg p-4 mb-4">
+          <p className="text-base text-danger-ink font-medium mb-3">
+            Intentás subir <span className="font-semibold">{formatBytes(intentando)}</span> pero solo tenés{' '}
+            <span className="font-semibold">{formatBytes(disponible)}</span> disponible.
           </p>
           
-          <div className="space-y-2 text-sm text-gray-700">
+          <div className="space-y-2 text-sm text-ink-2">
             <div className="flex justify-between items-center">
-              <span className="text-gray-600">Espacio usado:</span>
-              <span className="font-semibold text-gray-900">{formatBytes(usado)}</span>
+              <span className="text-ink-3">Espacio usado:</span>
+              <span className="font-semibold text-ink">{formatBytes(usado)}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-gray-600">Espacio disponible:</span>
-              <span className="font-semibold text-emerald-600">{formatBytes(disponible)}</span>
+              <span className="text-ink-3">Espacio disponible:</span>
+              <span className="font-semibold text-success-ink">{formatBytes(disponible)}</span>
             </div>
-            <div className="flex justify-between items-center pt-2 border-t border-red-200">
-              <span className="text-gray-600">Límite total:</span>
-              <span className="font-bold text-gray-900">{formatBytes(limite)}</span>
+            <div className="flex justify-between items-center pt-2 border-t border-danger-line">
+              <span className="text-ink-3">Límite total:</span>
+              <span className="font-semibold text-ink">{formatBytes(limite)}</span>
             </div>
           </div>
         </div>
 
         {/* Sugerencia */}
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-5">
-          <p className="text-sm text-blue-900">
-            <span className="font-semibold">💡 Sugerencia:</span> Eliminá archivos innecesarios para liberar espacio o solicitá una ampliación al administrador.
+        <div className="bg-accent-soft border border-accent-line rounded-lg p-3 mb-5">
+          <p className="text-sm text-accent-ink">
+            <span className="font-semibold">Sugerencia:</span> Eliminá archivos innecesarios para liberar espacio o solicitá una ampliación al administrador.
           </p>
         </div>
 
@@ -72,7 +72,7 @@ const ModalStorageError = ({ isOpen, storageData, onClose }) => {
           <Button
             variant="primary"
             onClick={onClose}
-            className="px-6 bg-red-600 hover:bg-red-700"
+            className="px-6 bg-danger hover:bg-danger-hover"
           >
             Entendido
           </Button>

@@ -1,302 +1,218 @@
-@import "tailwindcss"; 
+@import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-sans: 'Outfit', 'Inter', sans-serif;
+/*
+  Sistema de diseño de OdonLoop.
+  Los colores son tokens semánticos: cada uno tiene un valor para modo claro y otro
+  para modo oscuro, así ninguna pantalla necesita clases `dark:`.
+  Usá siempre estos nombres (bg-surface, text-ink-3, border-line, bg-accent…)
+  en lugar de colores sueltos de Tailwind (slate-900, blue-600…).
+*/
+@theme inline {
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-success: var(--success);
+  --color-success-hover: var(--success-hover);
+  --color-success-soft: var(--success-soft);
+  --color-success-line: var(--success-line);
+  --color-success-ink: var(--success-ink);
+
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-line: var(--danger-line);
+  --color-danger-ink: var(--danger-ink);
+
+  --color-warning: var(--warning);
+  --color-warning-hover: var(--warning-hover);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-line: var(--warning-line);
+  --color-warning-ink: var(--warning-ink);
+
+  --color-info-soft: var(--info-soft);
+  --color-info-line: var(--info-line);
+  --color-info-ink: var(--info-ink);
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
+
+  --canvas: #f4f5f7;
+  --surface: #ffffff;
+  --subtle: #f8f9fa;
+  --hover: #eef0f3;
+  --line: #e3e6ea;
+  --line-strong: #cdd3da;
+
+  --ink: #16202a;
+  --ink-2: #3b4651;
+  --ink-3: #5b6672;
+  --ink-4: #8a939c;
+
+  --accent: #0e5e6f;
+  --accent-hover: #0a4652;
+  --accent-soft: #e8f1f3;
+  --accent-line: #b9d3d9;
+  --accent-ink: #0e5e6f;
+
+  --success: #1f7a4d;
+  --success-hover: #18623d;
+  --success-soft: #e3f1ea;
+  --success-line: #b5d9c4;
+  --success-ink: #1e5b3a;
+
+  --danger: #b42318;
+  --danger-hover: #912018;
+  --danger-soft: #fbeaea;
+  --danger-line: #f1c2c2;
+  --danger-ink: #8a2626;
+
+  --warning: #b26b00;
+  --warning-hover: #8f5600;
+  --warning-soft: #fdf3dc;
+  --warning-line: #f0d9a4;
+  --warning-ink: #7a4a00;
+
+  --info-soft: #e6eef8;
+  --info-line: #bfd1ea;
+  --info-ink: #1f4b7a;
 }
 
 html.dark {
   color-scheme: dark;
+
+  --canvas: #111417;
+  --surface: #181c20;
+  --subtle: #1d2226;
+  --hover: #252b30;
+  --line: #2a3036;
+  --line-strong: #3a424a;
+
+  --ink: #e8ecef;
+  --ink-2: #c2c9cf;
+  --ink-3: #9aa3ab;
+  --ink-4: #6b747d;
+
+  --accent: #1c7486;
+  --accent-hover: #238a9e;
+  --accent-soft: #15303a;
+  --accent-line: #24505c;
+  --accent-ink: #7cc3d1;
+
+  --success: #238556;
+  --success-hover: #2a9a64;
+  --success-soft: #16291f;
+  --success-line: #2a4a38;
+  --success-ink: #7fcca2;
+
+  --danger: #c0392b;
+  --danger-hover: #d24a3b;
+  --danger-soft: #331b1b;
+  --danger-line: #5a2c2c;
+  --danger-ink: #f0a3a3;
+
+  --warning: #b8760d;
+  --warning-hover: #cc8517;
+  --warning-soft: #2e2413;
+  --warning-line: #54421f;
+  --warning-ink: #e8c27a;
+
+  --info-soft: #172534;
+  --info-line: #2b4560;
+  --info-ink: #9dbfe6;
 }
 
-html.light {
-  color-scheme: light;
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: 'Outfit', 'Inter', sans-serif;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'tnum' 0;
 }
 
-/* Animación para el modal */
+/* Números alineados en tablas y horarios */
+.tabular, table td, table th {
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.01em;
+}
+
+/* Foco visible y sobrio para teclado */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input, select, textarea {
+  color: var(--ink);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-4);
+}
+
+option {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+/* Autocompletado del navegador: respetar los colores del tema */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--surface) inset !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Aparición sutil de modales */
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.2s ease-out;
-} 
-
-/* Sobrescribir estilos de autocompletado en navegadores (autofill) - Modo Oscuro */
-html.dark input:-webkit-autofill,
-html.dark input:-webkit-autofill:hover, 
-html.dark input:-webkit-autofill:focus, 
-html.dark input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
-  -webkit-text-fill-color: #ffffff !important;
-  transition: background-color 5000s ease-in-out 0s;
+  animation: fadeIn 0.15s ease-out;
 }
 
-/* Autocompletado - Modo Claro */
-html:not(.dark) input:-webkit-autofill,
-html:not(.dark) input:-webkit-autofill:hover, 
-html:not(.dark) input:-webkit-autofill:focus, 
-html:not(.dark) input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
-  -webkit-text-fill-color: #0f172a !important;
-  transition: background-color 5000s ease-in-out 0s;
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeIn { animation: none; }
 }
 
-/* ==========================================================================
-   ESTILOS GLOBALES PARA MODO CLARO (html:not(.dark))
-   ========================================================================== */
-
-/* Fondo general y contenedor principal de páginas */
-html:not(.dark) body,
-html:not(.dark) .min-h-screen.bg-slate-950 {
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 45%, #eff6ff 100%) !important;
-  color: #0f172a !important;
-}
-
-/* Luces de fondo ambientales / glow blobs */
-html:not(.dark) .blur-\[120px\] {
-  opacity: 0.22 !important;
-}
-
-/* Encabezados sticky */
-html:not(.dark) header.bg-slate-900\/40,
-html:not(.dark) header {
-  background-color: rgba(255, 255, 255, 0.82) !important;
-  border-bottom-color: rgba(226, 232, 240, 0.85) !important;
-}
-
-html:not(.dark) header p.text-slate-400 {
-  color: #64748b !important;
-}
-
-/* Tarjetas y paneles que tenían bg-slate-900 */
-html:not(.dark) div.bg-slate-900\/60,
-html:not(.dark) div.bg-slate-900\/40,
-html:not(.dark) div.bg-slate-900\/80,
-html:not(.dark) section.bg-slate-900\/40,
-html:not(.dark) section.bg-slate-900\/60 {
-  background-color: rgba(255, 255, 255, 0.92) !important;
-  border-color: #e2e8f0 !important;
-  color: #0f172a !important;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.03) !important;
-}
-
-/* Modales y cuadros de diálogo */
-html:not(.dark) .bg-slate-900.border-slate-800.rounded-xl,
-html:not(.dark) .bg-slate-900.border-slate-800.rounded-2xl,
-html:not(.dark) .bg-slate-900.border.border-slate-800 {
-  background-color: #ffffff !important;
-  border-color: #e2e8f0 !important;
-  color: #0f172a !important;
-  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05) !important;
-}
-
-/* Encabezados sticky internos dentro de modales */
-html:not(.dark) .sticky.bg-slate-900 {
-  background-color: #ffffff !important;
-  border-bottom-color: #e2e8f0 !important;
-}
-
-/* Bordes en modo claro */
-html:not(.dark) .border-slate-800,
-html:not(.dark) .border-slate-850,
-html:not(.dark) .border-white\/5,
-html:not(.dark) .border-white\/10 {
-  border-color: #e2e8f0 !important;
-}
-
-/* Textos secundarios en modo claro */
-html:not(.dark) p.text-slate-400,
-html:not(.dark) span.text-slate-400,
-html:not(.dark) div.text-slate-400 {
-  color: #64748b !important;
-}
-
-html:not(.dark) p.text-slate-350,
-html:not(.dark) span.text-slate-350,
-html:not(.dark) div.text-slate-350 {
-  color: #475569 !important;
-}
-
-html:not(.dark) p.text-slate-300,
-html:not(.dark) span.text-slate-300,
-html:not(.dark) div.text-slate-300 {
-  color: #334155 !important;
-}
-
-/* Inputs, selects y textareas */
-html:not(.dark) input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
-html:not(.dark) select,
-html:not(.dark) textarea {
-  background-color: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  color: #0f172a !important;
-}
-
-html:not(.dark) input::placeholder,
-html:not(.dark) textarea::placeholder {
-  color: #94a3b8 !important;
-}
-
-/* Opciones de select */
-html:not(.dark) option {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-}
-
-/* Tablas en modo claro */
-html:not(.dark) table {
-  color: #0f172a !important;
-}
-
-html:not(.dark) th {
-  color: #475569 !important;
-  border-color: #e2e8f0 !important;
-}
-
-html:not(.dark) td {
-  border-color: #f1f5f9 !important;
-}
-
-html:not(.dark) tr:hover {
-  background-color: rgba(241, 245, 249, 0.5) !important;
-}
-
-/* Ocultar resplandores oscuros en modo claro para fondos completamente limpios */
-html:not(.dark) .blur-\[120px\],
-html:not(.dark) .blur-\[50px\],
-html:not(.dark) .blur-\[100px\] {
-  opacity: 0 !important;
-}
-
-/* En modo claro, los encabezados con clase text-white deben ser oscuros salvo que tengan degradado */
-html:not(.dark) h1.text-white:not(.text-transparent):not(.bg-clip-text),
-html:not(.dark) h2.text-white:not(.text-transparent):not(.bg-clip-text),
-html:not(.dark) h3.text-white:not(.text-transparent):not(.bg-clip-text),
-html:not(.dark) h4.text-white:not(.text-transparent):not(.bg-clip-text) {
-  color: #0f172a !important;
-}
-
-html:not(.dark) p.font-black.text-white,
-html:not(.dark) p.font-bold.text-white,
-html:not(.dark) span.font-extrabold.text-white {
-  color: #0f172a !important;
-}
-
-/* Contenedores secundarios bg-white/5 y bg-white/10 */
-html:not(.dark) div.bg-white\/5 {
-  background-color: #f8fafc !important;
-  border-color: #e2e8f0 !important;
-}
-
-html:not(.dark) div.bg-white\/10 {
-  background-color: #f1f5f9 !important;
-  border-color: #e2e8f0 !important;
-}
-
-/* Botones secundarios con bg-white/5 o bg-slate-950/40 en modo claro */
-html:not(.dark) button.bg-white\/5,
-html:not(.dark) button.bg-white\/10,
-html:not(.dark) button.bg-slate-950\/40,
-html:not(.dark) a.bg-white\/5,
-html:not(.dark) a.bg-white\/10,
-html:not(.dark) a.bg-slate-950\/40 {
-  background-color: #f8fafc !important;
-  border-color: #cbd5e1 !important;
-  color: #0f172a !important;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05) !important;
-}
-
-html:not(.dark) button.bg-white\/5:hover,
-html:not(.dark) button.bg-white\/10:hover,
-html:not(.dark) button.bg-slate-950\/40:hover,
-html:not(.dark) a.bg-white\/5:hover,
-html:not(.dark) a.bg-white\/10:hover,
-html:not(.dark) a.bg-slate-950\/40:hover {
-  background-color: #f1f5f9 !important;
-  color: #0f172a !important;
-}
-
-/* Contrastes de texto claro sobre fondos que ahora son claros */
-html:not(.dark) label {
-  color: #000000 !important;
-}
-
-html:not(.dark) .text-slate-250,
-html:not(.dark) .text-slate-200,
-html:not(.dark) .text-slate-100 {
-  color: #1e293b !important;
-}
-
-html:not(.dark) .bg-slate-900 h1:not(.text-transparent):not(.bg-clip-text),
-html:not(.dark) .bg-slate-900 h2:not(.text-transparent):not(.bg-clip-text),
-html:not(.dark) .bg-slate-900 h3:not(.text-transparent):not(.bg-clip-text),
-html:not(.dark) .bg-slate-900 h4:not(.text-transparent):not(.bg-clip-text) {
-  color: #0f172a !important;
-}
-
-/* Plan Premium destacado en la página de inicio */
-html:not(.dark) .border-blue-500.bg-slate-900 {
-  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%) !important;
-  border-color: #3b82f6 !important;
-}
-
-html:not(.dark) .border-blue-500.bg-slate-900 > div > h3,
-html:not(.dark) .border-blue-500.bg-slate-900 > div > p {
-  color: #0f172a !important;
-}
-
-html:not(.dark) .border-blue-500.bg-slate-900 ul li span {
-  color: #1e293b !important;
-}
-
-/* Modales y tarjetas con fondos oscuros específicos */
-html:not(.dark) .bg-slate-950\/80 {
-  background-color: #ffffff !important;
-  border-color: #e2e8f0 !important;
-  color: #0f172a !important;
-}
-
-/* Enlaces de retorno (ej. Volver al inicio) que tenían text-white */
-html:not(.dark) a.inline-flex.text-white,
-html:not(.dark) a.text-white:not([class*="bg-"]):not([class*="btn"]):not([class*="from-"]):not([class*="shadow-"]) {
-  color: #334155 !important;
-}
-
-html:not(.dark) a.inline-flex.text-white:hover,
-html:not(.dark) a.text-white:not([class*="bg-"]):not([class*="btn"]):not([class*="from-"]):not([class*="shadow-"]):hover {
-  color: #0f172a !important;
-}
-
-html:not(.dark) .from-blue-950\/80.to-slate-900\/90 {
-  background-image: linear-gradient(to bottom, #eff6ff, #ffffff) !important;
-  border-color: #3b82f6 !important;
-  color: #0f172a !important;
-}
-
-html:not(.dark) .from-blue-900\/80.to-indigo-950\/80 {
-  background-image: linear-gradient(to right, #2563eb, #3730a3) !important;
-  border-color: rgba(37, 99, 235, 0.3) !important;
-}
-
-html:not(.dark) .from-emerald-950\/80.to-teal-950\/80 {
-  background-image: linear-gradient(to right, #059669, #0f766e) !important;
-  border-color: rgba(5, 150, 105, 0.3) !important;
+/* Con sesión iniciada la navegación es una barra lateral fija de 15rem (ver Navbar) */
+@media (min-width: 64rem) {
+  html.con-sidebar #root {
+    padding-left: 15rem;
+  }
 }

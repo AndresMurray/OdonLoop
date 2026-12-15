@@ -2,7 +2,7 @@ import { CONTACT_EMAIL, DIAS_PRUEBA, linkWhatsAppVentas } from '../config/market
 
 const Seccion = ({ titulo, children }) => (
   <section className="space-y-2">
-    <h2 className="text-base font-bold text-slate-900 dark:text-white">{titulo}</h2>
+    <h2 className="text-base font-semibold text-ink">{titulo}</h2>
     {children}
   </section>
 );
@@ -15,7 +15,7 @@ const Lista = ({ items }) => (
 
 /** Texto completo de los Términos y Condiciones (se usa al activar la cuenta y en /terminos). */
 const TerminosContenido = () => (
-  <div className="space-y-6 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+  <div className="space-y-6 text-sm leading-relaxed text-ink-3">
     <Seccion titulo="1. Qué es OdonLoop">
       <p>
         OdonLoop es un sistema online de gestión para consultorios odontológicos: agenda y turnos online, recordatorios,
@@ -42,7 +42,7 @@ const TerminosContenido = () => (
     </Seccion>
 
     <Seccion titulo="4. Aclaración legal: Historia Clínica">
-      <p className="font-semibold text-slate-900 dark:text-white">
+      <p className="font-semibold text-ink">
         El seguimiento del paciente, el odontograma y las demás funciones de OdonLoop no constituyen una Historia Clínica con validez legal.
       </p>
       <p>
@@ -101,9 +101,9 @@ const TerminosContenido = () => (
     <Seccion titulo="11. Contacto y ley aplicable">
       <p>
         Por cualquier consulta escribinos a{' '}
-        <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-blue-700 dark:text-blue-300 hover:underline">{CONTACT_EMAIL}</a>{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-accent-ink hover:underline">{CONTACT_EMAIL}</a>{' '}
         o por{' '}
-        <a href={linkWhatsAppVentas('Hola, tengo una consulta sobre los términos de OdonLoop')} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-700 dark:text-blue-300 hover:underline">WhatsApp</a>.
+        <a href={linkWhatsAppVentas('Hola, tengo una consulta sobre los términos de OdonLoop')} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent-ink hover:underline">WhatsApp</a>.
         Estos términos se rigen por las leyes de la República Argentina.
       </p>
     </Seccion>

@@ -1,17 +1,15 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Card, CardHeader, CardTitle, CardContent } from '../components/Card';
 import Button from '../components/Button';
 import Input from '../components/Input';
 import Alert from '../components/Alert';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { User, Save, ArrowLeft, Edit2, X, Key } from 'lucide-react';
+import { User, Save, Edit2, X, Key } from 'lucide-react';
 import { getMiPerfil, actualizarMiPerfil } from '../api/odontologoService';
 import { changePassword } from '../api/passwordService';
 
 const PerfilOdontologoPage = () => {
-  const navigate = useNavigate();
   const [perfil, setPerfil] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -192,19 +190,19 @@ const PerfilOdontologoPage = () => {
 
   const getEstadoBadge = (estado) => {
     const estilos = {
-      activo: 'bg-green-100 text-green-800',
-      pendiente: 'bg-yellow-100 text-yellow-800',
-      suspendido: 'bg-red-100 text-red-800'
+      activo: 'bg-success-soft text-success-ink',
+      pendiente: 'bg-warning-soft text-warning-ink',
+      suspendido: 'bg-danger-soft text-danger-ink'
     };
-    return estilos[estado] || 'bg-gray-100 text-gray-800';
+    return estilos[estado] || 'bg-subtle text-ink';
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 flex flex-col relative overflow-hidden text-white">
+      <div className="min-h-screen bg-canvas flex flex-col text-ink">
         <Navbar />
         <div className="flex-grow flex items-center justify-center relative z-10">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-cyan-400"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-accent-line"></div>
         </div>
         <Footer />
       </div>
@@ -212,10 +210,7 @@ const PerfilOdontologoPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 flex flex-col relative overflow-hidden text-white">
-      {/* Background decorations / Glowing blobs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none z-0"></div>
-      <div className="absolute bottom-[-10%] left-[15%] w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none z-0"></div>
+    <div className="min-h-screen bg-canvas flex flex-col text-ink">
 
       <Navbar />
       
@@ -225,21 +220,13 @@ const PerfilOdontologoPage = () => {
           <div className="mb-6 space-y-3">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
               <div className="flex items-center gap-3 sm:gap-4">
-                <Button
-                  variant="secondary"
-                  onClick={() => navigate('/home-odontologo')}
-                  className="flex-shrink-0"
-                >
-                  <ArrowLeft className="w-4 h-4 sm:mr-2" />
-                  <span className="hidden sm:inline">Volver</span>
-                </Button>
-                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-400">Mi Perfil</h1>
+                <h1 className="text-2xl font-semibold text-ink">Mi perfil</h1>
               </div>
               
               {!editando ? (
                 <Button onClick={() => setEditando(true)} className="w-full sm:w-auto">
                   <Edit2 className="w-4 h-4 mr-2" />
-                  Editar Perfil
+                  Editar perfil
                 </Button>
               ) : (
                 <div className="flex gap-2">
@@ -277,7 +264,7 @@ const PerfilOdontologoPage = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <User className="w-5 h-5" />
-                  Datos Personales
+                  Datos personales
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -285,7 +272,7 @@ const PerfilOdontologoPage = () => {
                   <>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                        <label className="block text-sm font-medium text-ink-2 mb-1">Nombre</label>
                         <Input
                           name="first_name"
                           value={formData.first_name}
@@ -294,7 +281,7 @@ const PerfilOdontologoPage = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Apellido</label>
+                        <label className="block text-sm font-medium text-ink-2 mb-1">Apellido</label>
                         <Input
                           name="last_name"
                           value={formData.last_name}
@@ -304,16 +291,16 @@ const PerfilOdontologoPage = () => {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                      <label className="block text-sm font-medium text-ink-2 mb-1">Email</label>
                       <Input
                         value={perfil?.email || ''}
                         disabled
-                        className="bg-gray-100"
+                        className="bg-subtle"
                       />
-                      <p className="text-xs text-gray-500 mt-1">El email no se puede modificar</p>
+                      <p className="text-xs text-ink-3 mt-1">El email no se puede modificar</p>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Teléfono</label>
+                      <label className="block text-sm font-medium text-ink-2 mb-1">Teléfono</label>
                       <Input
                         name="telefono"
                         value={formData.telefono}
@@ -322,7 +309,7 @@ const PerfilOdontologoPage = () => {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Fecha de Nacimiento</label>
+                      <label className="block text-sm font-medium text-ink-2 mb-1">Fecha de nacimiento</label>
                       <Input
                         type="date"
                         name="fecha_nacimiento"
@@ -331,38 +318,38 @@ const PerfilOdontologoPage = () => {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Dirección del consultorio</label>
+                      <label className="block text-sm font-medium text-ink-2 mb-1">Dirección del consultorio</label>
                       <textarea
                         name="consultorio"
                         value={formData.consultorio}
                         onChange={handleInputChange}
                         rows="2"
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                        className="w-full px-3 py-2 border border-line-strong rounded-md shadow-sm focus:ring-accent focus:border-accent"
                         placeholder="Ej: Av. Corrientes 1234, Piso 3, CABA"
                       />
-                      <p className="text-xs text-gray-500 mt-1">Se incluirá en los recordatorios de turnos</p>
+                      <p className="text-xs text-ink-3 mt-1">Se incluirá en los recordatorios de turnos</p>
                     </div>
                   </>
                 ) : (
                   <>
                     <div className="flex justify-between py-2 border-b">
-                      <span className="text-gray-600">Nombre completo</span>
+                      <span className="text-ink-3">Nombre completo</span>
                       <span className="font-medium">{perfil?.nombre_completo || '-'}</span>
                     </div>
                     <div className="flex justify-between py-2 border-b">
-                      <span className="text-gray-600">Email</span>
+                      <span className="text-ink-3">Email</span>
                       <span className="font-medium">{perfil?.email || '-'}</span>
                     </div>
                     <div className="flex justify-between py-2 border-b">
-                      <span className="text-gray-600">Teléfono</span>
+                      <span className="text-ink-3">Teléfono</span>
                       <span className="font-medium">{perfil?.telefono || '-'}</span>
                     </div>
                     <div className="flex justify-between py-2 border-b">
-                      <span className="text-gray-600">Fecha de Nacimiento</span>
+                      <span className="text-ink-3">Fecha de nacimiento</span>
                       <span className="font-medium">{formatearFecha(perfil?.fecha_nacimiento)}</span>
                     </div>
                     <div className="flex justify-between py-2">
-                      <span className="text-gray-600">Consultorio</span>
+                      <span className="text-ink-3">Consultorio</span>
                       <span className="font-medium text-right max-w-[60%]">{perfil?.consultorio || '-'}</span>
                     </div>
                   </>
@@ -375,16 +362,16 @@ const PerfilOdontologoPage = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Key className="w-5 h-5" />
-                  Cambiar Contraseña
+                  Cambiar contraseña
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 {!mostrarCambioPassword ? (
                   <div>
-                    <p className="text-gray-600 mb-4">Modificá tu contraseña de acceso al sistema</p>
+                    <p className="text-ink-3 mb-4">Modificá tu contraseña de acceso al sistema</p>
                     <Button onClick={() => setMostrarCambioPassword(true)}>
                       <Key className="w-4 h-4 mr-2" />
-                      Cambiar Contraseña
+                      Cambiar contraseña
                     </Button>
                   </div>
                 ) : (
@@ -397,8 +384,8 @@ const PerfilOdontologoPage = () => {
                     
                     <div className="space-y-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                          Contraseña Actual
+                        <label className="block text-sm font-medium text-ink-2 mb-1">
+                          Contraseña actual
                         </label>
                         <Input
                           type="password"
@@ -411,8 +398,8 @@ const PerfilOdontologoPage = () => {
                       </div>
                       
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                          Nueva Contraseña
+                        <label className="block text-sm font-medium text-ink-2 mb-1">
+                          Nueva contraseña
                         </label>
                         <Input
                           type="password"
@@ -422,12 +409,12 @@ const PerfilOdontologoPage = () => {
                           placeholder="Ingresá tu nueva contraseña"
                           disabled={cambiandoPassword}
                         />
-                        <p className="text-xs text-gray-500 mt-1">Mínimo 8 caracteres</p>
+                        <p className="text-xs text-ink-3 mt-1">Mínimo 8 caracteres</p>
                       </div>
                       
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                          Confirmar Nueva Contraseña
+                        <label className="block text-sm font-medium text-ink-2 mb-1">
+                          Confirmar nueva contraseña
                         </label>
                         <Input
                           type="password"
@@ -473,11 +460,11 @@ const PerfilOdontologoPage = () => {
             {/* Información de la cuenta */}
             <Card>
               <CardHeader>
-                <CardTitle>Información de la Cuenta</CardTitle>
+                <CardTitle>Información de la cuenta</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex justify-between py-2">
-                  <span className="text-gray-600">Fecha de alta</span>
+                  <span className="text-ink-3">Fecha de alta</span>
                   <span className="font-medium">{formatearFecha(perfil?.fecha_alta?.split('T')[0])}</span>
                 </div>
               </CardContent>

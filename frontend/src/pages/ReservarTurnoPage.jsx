@@ -27,14 +27,14 @@ const linkCalendario = (turno, odontologo) => {
   return `https://calendar.google.com/calendar/render?${params}`;
 };
 
-const CAMPO = 'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-white/10 dark:bg-slate-950/60 dark:text-white';
-const TARJETA = 'rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-slate-900/60 dark:shadow-none';
+const CAMPO = 'w-full rounded-lg border border-line-strong bg-surface px-4 py-3 text-ink placeholder:text-ink-3 focus:outline-none focus:ring-2 focus:ring-accent';
+const TARJETA = 'rounded-lg border border-line bg-surface shadow-sm';
 
 const Aviso = ({ titulo, texto }) => (
   <div className={`${TARJETA} p-8 text-center space-y-2`}>
-    <CalendarCheck className="w-10 h-10 mx-auto text-slate-400" />
-    <p className="text-lg font-bold">{titulo}</p>
-    {texto && <p className="text-slate-500 dark:text-slate-400">{texto}</p>}
+    <CalendarCheck className="w-10 h-10 mx-auto text-ink-3" />
+    <p className="text-lg font-semibold">{titulo}</p>
+    {texto && <p className="text-ink-3">{texto}</p>}
   </div>
 );
 
@@ -126,11 +126,11 @@ const ReservarTurnoPage = () => {
   const iniciales = nombreOd.split(' ').map((p) => p[0]).slice(0, 2).join('');
 
   return (
-    <div className="min-h-screen bg-slate-950 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 flex flex-col text-white">
+    <div className="min-h-screen bg-canvas flex flex-col text-ink">
       <Navbar />
       <main className="flex-grow w-full max-w-3xl mx-auto px-4 py-8 md:py-12 space-y-6">
         {estado === 'cargando' && (
-          <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-blue-500" /></div>
+          <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-accent-ink" /></div>
         )}
         {estado === 'no-existe' && <Aviso titulo="No encontramos a este profesional" texto="Revisá que el link esté completo." />}
         {estado === 'error' && <Aviso titulo="No pudimos cargar los turnos" texto="Probá de nuevo en unos minutos." />}
@@ -139,21 +139,21 @@ const ReservarTurnoPage = () => {
           <>
             {/* Profesional */}
             <div className={`${TARJETA} p-6 flex items-center gap-4`}>
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-xl font-black text-slate-50 shrink-0">
+              <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center text-xl font-semibold text-white shrink-0">
                 {iniciales}
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-blue-300">Turnos online</p>
-                <h1 className="text-2xl font-black">{nombreOd}</h1>
+                <p className="text-xs font-semibold uppercase tracking-widest text-accent-ink">Turnos online</p>
+                <h1 className="text-2xl font-semibold">{nombreOd}</h1>
                 {odontologo.especialidad && (
-                  <p className="flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300"><Stethoscope className="w-4 h-4" />{odontologo.especialidad}</p>
+                  <p className="flex items-center gap-1.5 text-sm text-ink-3"><Stethoscope className="w-4 h-4" />{odontologo.especialidad}</p>
                 )}
                 {odontologo.consultorio && (
                   <a
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(odontologo.consultorio)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-sm text-slate-600 hover:text-blue-700 dark:text-slate-300 dark:hover:text-blue-300"
+                    className="flex items-center gap-1.5 text-sm text-ink-3 hover:text-accent-ink"
                   >
                     <MapPin className="w-4 h-4" />{odontologo.consultorio}
                   </a>
@@ -165,31 +165,31 @@ const ReservarTurnoPage = () => {
             {reserva && (
               <div className={`${TARJETA} p-6 md:p-8 space-y-5`}>
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-8 h-8 text-emerald-500 shrink-0" />
+                  <CheckCircle2 className="w-8 h-8 text-success-ink shrink-0" />
                   <div>
-                    <h2 className="text-2xl font-black">¡Listo, {form.nombre}! Tu turno quedó reservado</h2>
-                    <p className="text-slate-600 dark:text-slate-300">
+                    <h2 className="text-2xl font-semibold">¡Listo, {form.nombre}! Tu turno quedó reservado</h2>
+                    <p className="text-ink-3">
                       {fmtDia(reserva.turno.fecha_hora)} · {fmtHora(reserva.turno.fecha_hora)} hs
                     </p>
                   </div>
                 </div>
                 {reserva.email && (
-                  <p className="text-sm text-slate-600 dark:text-slate-300">Te mandamos la confirmación a <strong>{reserva.email}</strong> y un recordatorio el día anterior.</p>
+                  <p className="text-sm text-ink-3">Te mandamos la confirmación a <strong>{reserva.email}</strong> y un recordatorio el día anterior.</p>
                 )}
                 <a
                   href={linkCalendario(reserva.turno, odontologo)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-slate-50 font-bold rounded-xl px-5 py-3 transition-colors"
+                  className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg px-5 py-3 transition-colors"
                 >
                   <CalendarPlus className="w-5 h-5" />
                   Agregar a mi calendario
                 </a>
-                <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-2 dark:border-amber-400/30 dark:bg-amber-500/10">
-                  <p className="text-sm font-bold text-amber-900 dark:text-amber-200">Si no podés ir, cancelalo desde este link (guardalo):</p>
+                <div className="rounded-lg border border-warning-line bg-warning-soft p-4 space-y-2">
+                  <p className="text-sm font-semibold text-warning-ink">Si no podés ir, cancelalo desde este link (guardalo):</p>
                   <div className="flex flex-col sm:flex-row gap-2">
                     <input readOnly value={linkCancelar} className={`${CAMPO} text-xs font-mono py-2`} onFocus={(e) => e.target.select()} />
-                    <button onClick={copiarLinkCancelar} className="inline-flex items-center justify-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-slate-50 font-bold rounded-xl px-4 py-2 text-sm cursor-pointer">
+                    <button onClick={copiarLinkCancelar} className="inline-flex items-center justify-center gap-1.5 bg-warning hover:bg-warning-hover text-white font-semibold rounded-lg px-4 py-2 text-sm cursor-pointer">
                       <Copy className="w-4 h-4" />{copiado ? '¡Copiado!' : 'Copiar'}
                     </button>
                   </div>
@@ -207,16 +207,16 @@ const ReservarTurnoPage = () => {
             {/* Elegir horario */}
             {!reserva && !turnoElegido && turnos.length > 0 && (
               <div className={`${TARJETA} p-6 space-y-5`}>
-                <h2 className="text-xl font-black flex items-center gap-2"><CalendarCheck className="w-5 h-5 text-blue-600 dark:text-blue-400" />Elegí día y horario</h2>
-                {errores.general && <p className="rounded-xl bg-amber-50 text-amber-900 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-200 dark:border-amber-400/30 px-4 py-3 text-sm">{errores.general}</p>}
+                <h2 className="text-xl font-semibold flex items-center gap-2"><CalendarCheck className="w-5 h-5 text-accent-ink" />Elegí día y horario</h2>
+                {errores.general && <p className="rounded-lg bg-warning-soft text-warning-ink border border-warning-line px-4 py-3 text-sm">{errores.general}</p>}
                 <div className="flex gap-2 overflow-x-auto pb-1">
                   {dias.map(([k, lista]) => (
                     <button
                       key={k}
                       onClick={() => setDia(k)}
-                      className={`shrink-0 rounded-xl border px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${k === diaActivo
-                        ? 'border-blue-600 bg-blue-600 text-slate-50'
-                        : 'border-slate-300 bg-white text-slate-700 hover:border-blue-400 dark:border-white/10 dark:bg-slate-950/40 dark:text-slate-200'}`}
+                      className={`shrink-0 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${k === diaActivo
+                        ? 'border-accent bg-accent text-white'
+                        : 'border-line-strong bg-surface text-ink-2 hover:border-accent-line'}`}
                     >
                       {fmtDiaCorto(lista[0].fecha_hora)}
                     </button>
@@ -227,7 +227,7 @@ const ReservarTurnoPage = () => {
                     <button
                       key={t.id}
                       onClick={() => { setTurnoElegido(t); setErrores({}); }}
-                      className="rounded-xl border border-slate-300 bg-white py-3 font-bold text-slate-800 hover:border-blue-500 hover:bg-blue-50 dark:border-white/10 dark:bg-slate-950/40 dark:text-white dark:hover:bg-blue-500/10 transition-colors cursor-pointer"
+                      className="rounded-lg border border-line-strong bg-surface py-3 font-semibold text-ink hover:border-accent hover:bg-accent-soft transition-colors cursor-pointer"
                     >
                       {fmtHora(t.fecha_hora)}
                     </button>
@@ -239,31 +239,31 @@ const ReservarTurnoPage = () => {
             {/* Datos del paciente */}
             {!reserva && turnoElegido && (
               <form onSubmit={reservar} className={`${TARJETA} p-6 space-y-4`}>
-                <button type="button" onClick={() => setTurnoElegido(null)} className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 dark:text-blue-300 cursor-pointer">
+                <button type="button" onClick={() => setTurnoElegido(null)} className="inline-flex items-center gap-1 text-sm font-semibold text-accent-ink cursor-pointer">
                   <ArrowLeft className="w-4 h-4" />Cambiar horario
                 </button>
-                <p className="flex items-center gap-2 text-lg font-black">
-                  <Clock className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <p className="flex items-center gap-2 text-lg font-semibold">
+                  <Clock className="w-5 h-5 text-accent-ink" />
                   {fmtDia(turnoElegido.fecha_hora)} · {fmtHora(turnoElegido.fecha_hora)} hs
                 </p>
-                {errores.general && <p className="rounded-xl bg-red-50 text-red-800 border border-red-200 dark:bg-red-500/10 dark:text-red-200 dark:border-red-400/30 px-4 py-3 text-sm">{errores.general}</p>}
+                {errores.general && <p className="rounded-lg bg-danger-soft text-danger-ink border border-danger-line px-4 py-3 text-sm">{errores.general}</p>}
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div>
                     <input required placeholder="Nombre" value={form.nombre} onChange={cambiar('nombre')} className={CAMPO} autoComplete="given-name" />
-                    {errores.nombre && <p className="text-sm text-red-600 mt-1">{errores.nombre}</p>}
+                    {errores.nombre && <p className="text-sm text-danger-ink mt-1">{errores.nombre}</p>}
                   </div>
                   <div>
                     <input required placeholder="Apellido" value={form.apellido} onChange={cambiar('apellido')} className={CAMPO} autoComplete="family-name" />
-                    {errores.apellido && <p className="text-sm text-red-600 mt-1">{errores.apellido}</p>}
+                    {errores.apellido && <p className="text-sm text-danger-ink mt-1">{errores.apellido}</p>}
                   </div>
                 </div>
                 <div>
                   <input required type="tel" placeholder="WhatsApp (ej. 2262 15 512345)" value={form.telefono} onChange={cambiar('telefono')} className={CAMPO} autoComplete="tel" />
-                  {errores.telefono && <p className="text-sm text-red-600 mt-1">{errores.telefono}</p>}
+                  {errores.telefono && <p className="text-sm text-danger-ink mt-1">{errores.telefono}</p>}
                 </div>
                 <div>
                   <input type="email" placeholder="Email (opcional, para la confirmación y el recordatorio)" value={form.email} onChange={cambiar('email')} className={CAMPO} autoComplete="email" />
-                  {errores.email && <p className="text-sm text-red-600 mt-1">{errores.email}</p>}
+                  {errores.email && <p className="text-sm text-danger-ink mt-1">{errores.email}</p>}
                 </div>
                 <input placeholder="Motivo de la consulta (opcional)" value={form.motivo} onChange={cambiar('motivo')} maxLength={200} className={CAMPO} />
                 {/* Campo trampa para bots: invisible para las personas */}
@@ -275,17 +275,17 @@ const ReservarTurnoPage = () => {
                 <button
                   type="submit"
                   disabled={enviando}
-                  className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-slate-50 font-bold rounded-2xl py-4 disabled:opacity-60 cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg py-4 disabled:opacity-60 cursor-pointer"
                 >
                   {enviando ? <Loader2 className="w-5 h-5 animate-spin" /> : <CheckCircle2 className="w-5 h-5" />}
                   Confirmar turno
                 </button>
-                <p className="text-xs text-center text-slate-500 dark:text-slate-400">No necesitás crear una cuenta. Tus datos solo los ve el consultorio.</p>
+                <p className="text-xs text-center text-ink-3">No necesitás crear una cuenta. Tus datos solo los ve el consultorio.</p>
               </form>
             )}
 
-            <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-              Turnos online con <Link to="/" className="font-semibold text-blue-700 dark:text-blue-300 hover:underline">OdonLoop</Link>
+            <p className="text-center text-xs text-ink-3">
+              Turnos online con <Link to="/" className="font-semibold text-accent-ink hover:underline">OdonLoop</Link>
             </p>
           </>
         )}

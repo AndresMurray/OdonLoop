@@ -19,7 +19,7 @@ router.subscribe(({ location }) => {
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ThemeProvider>
-      <Suspense fallback={<div className="min-h-screen bg-slate-950" />}>
+      <Suspense fallback={<div className="min-h-screen bg-canvas" />}>
         <RouterProvider router={router} />
       </Suspense>
     </ThemeProvider>
