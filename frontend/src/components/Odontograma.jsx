@@ -474,7 +474,7 @@ const Odontograma = React.forwardRef(({ odontograma = [], onChange, onNuevoOdont
           <div data-no-pdf className="flex justify-center mb-4">
             <button
               onClick={abrirModalPermanentes}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all bg-ink-4 text-ink hover:bg-hover shadow-sm text-sm"
+              className="flex items-center gap-2 h-9 px-3 rounded-md font-medium transition-colors bg-surface border border-line-strong text-ink hover:bg-hover text-sm"
               title="Marcar piezas permanentes como ausentes"
             >
               <XCircle size={16} />
@@ -539,7 +539,7 @@ const Odontograma = React.forwardRef(({ odontograma = [], onChange, onNuevoOdont
           <div data-no-pdf className="flex justify-center mb-4">
             <button
               onClick={abrirModalTemporales}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all bg-surface border border-line-strong text-ink hover:bg-hover text-sm"
+              className="flex items-center gap-2 h-9 px-3 rounded-md font-medium transition-colors bg-surface border border-line-strong text-ink hover:bg-hover text-sm"
               title="Marcar piezas temporales como ausentes"
             >
               <XCircle size={16} />

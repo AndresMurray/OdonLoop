@@ -64,55 +64,56 @@ const TratamientoMenu = ({
       <>
         {/* Backdrop semi-transparente */}
         <div 
-          className="fixed top-0 left-0 right-0 bottom-0 bg-black/30 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-ink/30 flex items-center justify-center p-4"
           style={{ zIndex: 9998 }}
           onClick={onClose}
         >
         <div 
           ref={menuRef}
-          className="bg-white rounded-xl shadow-2xl border-2 border-gray-300 p-4 w-[340px] max-w-[90vw] max-h-[70vh] overflow-y-auto"
+          className="bg-surface rounded-lg shadow-lg border border-line p-4 w-[320px] max-w-[90vw] max-h-[80vh] overflow-y-auto text-ink"
           style={{ zIndex: 9999 }}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex justify-between items-center mb-4 pb-3 border-b-2 border-gray-200">
-            <h3 className="font-bold text-base text-gray-800">Estados de la Pieza</h3>
+          <div className="flex justify-between items-center mb-3">
+            <h3 className="font-semibold text-base text-ink">Estados de la pieza</h3>
             <button 
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-700 p-1.5 rounded-full hover:bg-gray-100 transition-colors"
+              className="text-ink-3 hover:text-ink p-1.5 rounded-md hover:bg-hover transition-colors"
               title="Cerrar"
+              aria-label="Cerrar"
             >
               <X size={18} />
             </button>
           </div>
 
-          <div className="text-xs text-gray-600 mb-3 italic">
+          <div className="text-xs text-ink-3 mb-3">
             Podés seleccionar varios estados
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {estadosPieza.map(estado => {
               const isSelected = estadosSeleccionados.includes(estado.value);
               return (
                 <button
                   key={estado.value}
                   onClick={() => handleToggleEstado(estado.value)}
-                  className={`w-full text-left px-4 py-3 rounded-lg border-2 transition-all ${
+                  className={`w-full text-left px-3 py-2.5 rounded-md border transition-colors ${
                     isSelected 
-                      ? 'bg-blue-50 border-blue-400' 
-                      : 'bg-white border-gray-200 hover:border-gray-300'
+                      ? 'bg-accent-soft border-accent-line' 
+                      : 'bg-surface border-line hover:bg-hover'
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    <div className={`flex-shrink-0 w-5 h-5 rounded border-2 flex items-center justify-center mt-0.5 ${
+                    <div className={`flex-shrink-0 w-4 h-4 rounded border flex items-center justify-center mt-0.5 ${
                       isSelected 
-                        ? 'bg-blue-500 border-blue-500' 
-                        : 'border-gray-300'
+                        ? 'bg-accent border-accent' 
+                        : 'border-line-strong bg-surface'
                     }`}>
-                      {isSelected && <Check size={14} className="text-white" />}
+                      {isSelected && <Check size={12} className="text-white" />}
                     </div>
                     <div className="flex-1">
                       <div className={`font-semibold text-sm ${estado.color}`}>{estado.label}</div>
-                      <div className="text-xs text-gray-600 mt-0.5">{estado.description}</div>
+                      <div className="text-xs text-ink-3 mt-0.5">{estado.description}</div>
                     </div>
                   </div>
                 </button>
@@ -120,13 +121,13 @@ const TratamientoMenu = ({
             })}
           </div>
 
-          <div className="mt-4 pt-3 border-t-2 border-gray-200 flex gap-2">
+          <div className="mt-3 pt-3 border-t border-line flex gap-2">
             <button
               onClick={() => {
                 setEstadosSeleccionados([]);
                 onSelect({ estadoPieza: [] });
               }}
-              className="w-full px-4 py-2.5 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition-colors text-sm font-semibold border-2 border-red-200"
+              className="w-full h-9 px-3 rounded-md border border-line-strong bg-surface text-danger-ink hover:bg-danger-soft transition-colors text-sm font-medium"
             >
               Limpiar todos
             </button>
@@ -143,75 +144,77 @@ const TratamientoMenu = ({
     <>
       {/* Backdrop semi-transparente */}
       <div 
-        className="fixed top-0 left-0 right-0 bottom-0 bg-black/30 flex items-center justify-center p-4"
+        className="fixed inset-0 bg-ink/30 flex items-center justify-center p-4"
         style={{ zIndex: 9998 }}
         onClick={onClose}
       >
       <div 
         ref={menuRef}
-        className="bg-white rounded-xl shadow-2xl border-2 border-gray-300 p-4 w-[340px] max-w-[90vw] max-h-[70vh] overflow-y-auto"
+        className="bg-surface rounded-lg shadow-lg border border-line p-4 w-[320px] max-w-[90vw] max-h-[80vh] overflow-y-auto text-ink"
         style={{ zIndex: 9999 }}
         onClick={(e) => e.stopPropagation()}
       >
-      <div className="flex justify-between items-center mb-4 pb-3 border-b-2 border-gray-200">
-        <h3 className="font-bold text-base text-gray-800">
-          Seleccionar estado
+      <div className="flex justify-between items-center mb-3">
+        <h3 className="font-semibold text-base text-ink">
+          Estado de la cara
         </h3>
         <button 
           onClick={onClose}
-          className="text-gray-400 hover:text-gray-700 p-1.5 rounded-full hover:bg-gray-100 transition-colors"
+          className="text-ink-3 hover:text-ink p-1.5 rounded-md hover:bg-hover transition-colors"
           title="Cerrar"
+          aria-label="Cerrar"
         >
           <X size={18} />
         </button>
       </div>
 
-      <div className="space-y-3">
-        <button
-          onClick={() => handleEstadoSelect('pendiente')}
-          className="w-full px-5 py-4 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all font-semibold text-base shadow-md hover:shadow-lg transform hover:scale-[1.02]"
-        >
-          Pendiente (Azul)
-        </button>
-        
-        <button
-          onClick={() => handleEstadoSelect('realizado')}
-          className="w-full px-5 py-4 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-all font-semibold text-base shadow-md hover:shadow-lg transform hover:scale-[1.02]"
-        >
-          Realizado (Rojo)
-        </button>
-
-        <button
-          onClick={() => handleEstadoSelect('realizado_filtrado')}
-          className="w-full px-5 py-4 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-all font-semibold text-base shadow-md hover:shadow-lg transform hover:scale-[1.02] ring-4 ring-blue-500"
-        >
-          🔴Realizado Filtrado (Rojo + Borde Azul)
-        </button>
-
-        <div className="mt-3 pt-3 border-t-2 border-gray-200">
+      <div className="space-y-1.5">
+        {[
+          { valor: 'pendiente', texto: 'Pendiente', detalle: 'Se marca en azul', muestra: 'bg-blue-500' },
+          { valor: 'realizado', texto: 'Realizado', detalle: 'Se marca en rojo', muestra: 'bg-red-500' },
+          { valor: 'realizado_filtrado', texto: 'Realizado filtrado', detalle: 'Rojo con borde azul', muestra: 'bg-red-500 ring-2 ring-blue-500 ring-offset-1' },
+        ].map((op) => (
           <button
-            onClick={() => {
-              onSelect({
-                tipo: 'absceso',
-                estado: 'activo'
-              });
-            }}
-            className="w-full px-5 py-4 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition-all font-semibold text-base shadow-md hover:shadow-lg transform hover:scale-[1.02]"
+            key={op.valor}
+            type="button"
+            onClick={() => handleEstadoSelect(op.valor)}
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md border border-line bg-surface hover:bg-hover text-left transition-colors"
           >
-            Absceso/Fístula
+            <span className={`w-4 h-4 rounded-sm shrink-0 ${op.muestra}`} aria-hidden="true" />
+            <span className="flex-1">
+              <span className="block text-sm font-medium text-ink">{op.texto}</span>
+              <span className="block text-xs text-ink-3">{op.detalle}</span>
+            </span>
           </button>
-        </div>
+        ))}
 
-        <div className="mt-4 pt-3 border-t-2 border-gray-200 flex gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            onSelect({
+              tipo: 'absceso',
+              estado: 'activo'
+            });
+          }}
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md border border-line bg-surface hover:bg-hover text-left transition-colors"
+        >
+          <span className="w-4 h-4 rounded-sm shrink-0 bg-yellow-500" aria-hidden="true" />
+          <span className="flex-1">
+            <span className="block text-sm font-medium text-ink">Absceso / fístula</span>
+            <span className="block text-xs text-ink-3">Se marca en amarillo</span>
+          </span>
+        </button>
+
+        <div className="mt-3 pt-3 border-t border-line flex gap-2">
           <button
             onClick={() => onSelect(null)}
-            className="flex-1 px-4 py-2.5 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition-colors text-sm font-semibold border-2 border-red-200"
+            className="flex-1 h-9 px-3 rounded-md border border-line-strong bg-surface text-danger-ink hover:bg-danger-soft transition-colors text-sm font-medium"
           >
             Limpiar
           </button>
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-sm font-semibold border-2 border-gray-200"
+            className="flex-1 h-9 px-3 rounded-md border border-line-strong bg-surface text-ink hover:bg-hover transition-colors text-sm font-medium"
           >
             Cancelar
           </button>

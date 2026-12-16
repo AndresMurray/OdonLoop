@@ -1,107 +1,146 @@
 import logging
+from datetime import date
+from html import escape
+
 from django.core.mail import EmailMessage
 from django.conf import settings
 
 logger = logging.getLogger(__name__)
 
-def send_html_email(subject, recipient_list, title, body_paragraphs, button_text=None, button_url=None, reply_to=None):
+# Paleta del rediseño (misma que el frontend)
+TINTA = '#16202a'
+TINTA_2 = '#3b4651'
+TINTA_3 = '#5b6672'
+LINEA = '#e3e6ea'
+FONDO = '#f4f5f7'
+SUPERFICIE = '#ffffff'
+SUTIL = '#f8f9fa'
+ACENTO = '#0e5e6f'
+FUENTE = "'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif"
+FUENTE_MONO = "'IBM Plex Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
+
+
+def construir_html_email(subject, title, body_paragraphs, button_text=None, button_url=None):
     """
-    Envía un correo electrónico con diseño HTML premium adaptado a OdonLoop.
-    
-    :param subject: Asunto del correo.
-    :param recipient_list: Lista de destinatarios (emails).
-    :param title: Título principal dentro del cuerpo del mail.
-    :param body_paragraphs: Lista de párrafos o viñetas (que inicien con • o -).
-    :param button_text: Texto opcional para un botón de acción destacado.
-    :param button_url: URL opcional para el botón de acción.
-    :param reply_to: Opcional, lista de direcciones para responder.
+    Arma el HTML del correo con la estética de OdonLoop.
+
+    Todo el texto se escapa: los párrafos son texto plano (pueden incluir
+    nombres que escribió un paciente en la reserva pública).
     """
     body_html = ""
     in_list = False
-    
+
     for p in body_paragraphs:
         p = p.strip()
         if not p:
             continue
-        
-        # Procesar viñetas
+
+        # Viñetas
         if p.startswith('•') or p.startswith('-'):
             if not in_list:
-                body_html += '<ul style="margin: 0 0 20px 0; padding-left: 20px; color: #cbd5e1; font-size: 15px; line-height: 1.6;">'
+                body_html += f'<ul style="margin:0 0 16px 0;padding-left:20px;color:{TINTA_2};font-size:15px;line-height:1.6;">'
                 in_list = True
-            item_text = p[1:].strip()
-            body_html += f'<li style="margin-bottom: 8px;">{item_text}</li>'
+            body_html += f'<li style="margin-bottom:6px;">{escape(p[1:].strip())}</li>'
+            continue
+
+        if in_list:
+            body_html += '</ul>'
+            in_list = False
+
+        # Código de verificación (número de 4 dígitos o más)
+        if p.isdigit() and len(p) >= 4:
+            body_html += (
+                f'<div style="margin:20px 0;padding:16px;text-align:center;background-color:{SUTIL};'
+                f'border:1px solid {LINEA};border-radius:6px;font-family:{FUENTE_MONO};font-size:28px;'
+                f'font-weight:500;letter-spacing:8px;color:{TINTA};">{escape(p)}</div>'
+            )
         else:
-            if in_list:
-                body_html += '</ul>'
-                in_list = False
-            
-            # Detectar código de verificación (número largo de 4+ dígitos)
-            if p.isdigit() and len(p) >= 4:
-                body_html += f'<div style="text-align: center; margin: 24px 0; padding: 16px; background-color: #090d16; border: 1px solid #1e293b; border-radius: 8px; font-size: 32px; font-weight: bold; letter-spacing: 6px; color: #3b82f6;">{p}</div>'
-            else:
-                body_html += f'<p style="margin: 0 0 16px 0; font-size: 15px; line-height: 1.6; color: #cbd5e1;">{p}</p>'
-                
+            body_html += f'<p style="margin:0 0 16px 0;font-size:15px;line-height:1.6;color:{TINTA_2};">{escape(p)}</p>'
+
     if in_list:
         body_html += '</ul>'
-        
-    # Construir HTML del botón si se proveen ambos campos
+
     button_html = ""
     if button_text and button_url:
         button_html = f"""
-        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 24px 0;">
+        <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin:8px 0 8px 0;">
           <tr>
-            <td align="center">
-              <a href="{button_url}" target="_blank" style="display: inline-block; background-color: #3b82f6; color: #ffffff; font-size: 15px; font-weight: bold; text-decoration: none; padding: 12px 28px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2); transition: all 0.2s;">
-                {button_text}
-              </a>
+            <td style="border-radius:6px;background-color:{ACENTO};">
+              <a href="{escape(button_url, quote=True)}" target="_blank" style="display:inline-block;padding:11px 22px;font-family:{FUENTE};font-size:15px;font-weight:500;color:#ffffff;text-decoration:none;border-radius:6px;">{escape(button_text)}</a>
             </td>
           </tr>
         </table>
+        <p style="margin:12px 0 0 0;font-size:12px;line-height:1.5;color:{TINTA_3};">
+          Si el botón no funciona, copiá este enlace en tu navegador:<br>
+          <a href="{escape(button_url, quote=True)}" target="_blank" style="color:{ACENTO};word-break:break-all;">{escape(button_url)}</a>
+        </p>
         """
 
-    # Template HTML completo
-    html_content = f"""<!DOCTYPE html>
-<html>
+    return f"""<!DOCTYPE html>
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{subject}</title>
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>{escape(subject)}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#090d16;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#f8fafc;padding:40px 10px;">
-  <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;background-color:#0f172a;border:1px solid #1e293b;border-radius:16px;overflow:hidden;">
-    <!-- Header/Brand -->
+<body style="margin:0;padding:0;background-color:{FONDO};font-family:{FUENTE};color:{TINTA};">
+  <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation" style="background-color:{FONDO};">
     <tr>
-      <td style="padding:32px 32px 16px 32px;text-align:center;">
-        <span style="font-size:26px;font-weight:900;letter-spacing:-1px;color:#3b82f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-          Odon<span style="color:#22d3ee;">Loop</span>
-        </span>
-      </td>
-    </tr>
-    
-    <!-- Body Content -->
-    <tr>
-      <td style="padding:16px 32px 32px 32px;">
-        <h2 style="font-size:20px;font-weight:800;margin-top:0;margin-bottom:16px;color:#ffffff;letter-spacing:-0.5px;">
-          {title}
-        </h2>
-        {body_html}
-        {button_html}
-      </td>
-    </tr>
-    
-    <!-- Footer -->
-    <tr>
-      <td style="padding:24px 32px;background-color:#0b0f19;border-top:1px solid #1e293b;text-align:center;font-size:12px;color:#64748b;line-height:1.5;">
-        <p style="margin:0;margin-bottom:6px;">© 2026 OdonLoop. Todos los derechos reservados.</p>
-        <p style="margin:0;">Este es un mensaje automático, por favor no respondas a este correo.</p>
+      <td align="center" style="padding:32px 12px;">
+        <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation" style="max-width:560px;">
+          <!-- Marca -->
+          <tr>
+            <td style="padding:0 4px 16px 4px;">
+              <table border="0" cellpadding="0" cellspacing="0" role="presentation">
+                <tr>
+                  <td width="26" height="26" align="center" valign="middle" style="width:26px;height:26px;background-color:{ACENTO};border-radius:6px;font-family:{FUENTE};font-size:14px;font-weight:600;line-height:26px;color:#ffffff;">O</td>
+                  <td style="padding-left:8px;font-family:{FUENTE};font-size:16px;font-weight:600;color:{TINTA};">OdonLoop</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Contenido -->
+          <tr>
+            <td style="background-color:{SUPERFICIE};border:1px solid {LINEA};border-radius:8px;padding:28px 28px 24px 28px;">
+              <h1 style="margin:0 0 16px 0;font-family:{FUENTE};font-size:20px;font-weight:600;line-height:1.3;color:{TINTA};">{escape(title)}</h1>
+              {body_html}
+              {button_html}
+            </td>
+          </tr>
+
+          <!-- Pie -->
+          <tr>
+            <td style="padding:16px 4px 0 4px;font-size:12px;line-height:1.5;color:{TINTA_3};">
+              <p style="margin:0 0 4px 0;">Este es un mensaje automático de OdonLoop.</p>
+              <p style="margin:0;">© {date.today().year} OdonLoop</p>
+            </td>
+          </tr>
+        </table>
       </td>
     </tr>
   </table>
 </body>
 </html>
 """
-    # Enviar correo
+
+
+def send_html_email(subject, recipient_list, title, body_paragraphs, button_text=None, button_url=None, reply_to=None):
+    """
+    Envía un correo con el diseño HTML de OdonLoop.
+
+    :param subject: Asunto del correo.
+    :param recipient_list: Lista de destinatarios (emails).
+    :param title: Título principal dentro del cuerpo del mail.
+    :param body_paragraphs: Lista de párrafos o viñetas (que inicien con • o -). Texto plano.
+    :param button_text: Texto opcional para un botón de acción destacado.
+    :param button_url: URL opcional para el botón de acción.
+    :param reply_to: Opcional, lista de direcciones para responder.
+    """
+    html_content = construir_html_email(subject, title, body_paragraphs, button_text, button_url)
+
     try:
         email_msg = EmailMessage(
             subject=subject,

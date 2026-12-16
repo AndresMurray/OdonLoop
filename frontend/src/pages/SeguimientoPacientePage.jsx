@@ -581,18 +581,17 @@ const SeguimientoPacientePage = () => {
       {/* Header */}
       <header className="px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-3">
-              <Button
-                variant="ghost"
-                size="sm"
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+            <div className="min-w-0">
+              <button
+                type="button"
                 onClick={() => navigate('/mis-pacientes')}
-                className="shrink-0"
+                className="mb-1 inline-flex items-center gap-1 text-sm text-ink-3 hover:text-ink cursor-pointer"
               >
-                <ArrowLeft className="w-4 h-4 mr-1" />
-                Volver
-              </Button>
-              <div className="min-w-0">
+                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                Pacientes
+              </button>
+              <div>
                 <h1 className="text-2xl font-semibold text-ink">
                   {loadingPaciente ? 'Cargando…' : paciente ? `Seguimiento de ${paciente.nombre_completo}` : 'Seguimiento'}
                 </h1>
@@ -750,7 +749,7 @@ const SeguimientoPacientePage = () => {
                     variant="outline"
                     size="sm"
                     onClick={() => setMostrarEditarPaciente(true)}
-                    className="text-success-ink border-success-line hover:bg-success-soft shrink-0"
+                    className="shrink-0"
                   >
                     <Pencil className="w-4 h-4 mr-2" />
                     Editar
